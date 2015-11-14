@@ -16,7 +16,14 @@ Basically there are four things you need to do if you want to do this project:
 * [Why we can't use wicd-curses anymore](No more wicd-curses) - As much as I love those textual console based programs, the folks at Raspberry Pi have finally set things up such that what they got works better.  Which sucks because you need to log in the GUI to turn the WiFi on.
 * [Installing Tmux](Tmux) - Just because we can't use Wicd-curses, doesn't mean we can't still use the console.  I also recommend getting [htop](htop).
 * [Installing Vim](Vim) - [Nano](Nano) is great, but old habits die hard.  Give me Vim!
+* [Installing Ruby](Ruby) - A lot of people like using [Python](Python), I'll cover that as well as [Java](Java) and [C and C++](C and C++), but Ruby is kind of a big deal, especially if you use [Jekyll](Jekyll) for GitHub pages.
+* [Installing Node](Node) - Node is back for Raspberry Pi!
+* [HTML5 Canvas](HTML5 Canvas) - This is the part that I love about [HTML5](HTML5 and CSS3). It's also why I've started using [Codepen](http://codepen.io/jrcharney/).
+* [Haml](Haml) and [Sass](Sass) - It's difficult to choose what preprocessors I want to use.  Personally, I like to write my HTML and CSS directy, but with Haml, Sass, and Coffeescript being popular options on CodePen and Jekyll being popular here at Github, it is likely in my best interest to learn how to use these things and to show others where's a good place to learn them. 
 
 ## What we won't cover
-* [Cross Compiling](Cross Compling) - At least not yet.  Everyone says it's faster this way, but people explain this like it was rocket science.  I'd like to explain this without the overhead or the bigheadedness.
+* [Cross Compiling](Cross Compiling) - At least not yet.  Everyone says it's faster this way, but people explain this like it was rocket science.  I'd like to explain this without the overhead or the bigheadedness.
 * Using SDR to Broadcast - Firstly you need a HAM Radio license to do it, and secondly broadcasting over emergency systems is illegal.  It's OK to listen, not OK to record without a warrant, not OK to broadcast without a license.
+* [Ruby on Rails](Ruby on Rails) - At least not yet. Lot's of people still like to use Rails for MVC and Agile style development.
+* [MEAN Stack](MEAN) - At least not yet. I'm not a fan of using Angluar.js.  Express is nice.  And I would like to look into [Coffeescript](Coffeescript) along with [JSON](JSON), [JQuery](JQuery), and maybe [MongoDB](MongoDB), but a lot of it seems like a lot of stuff that isn't [KISSable](Keep It Simple Stupid).
+* [LAMP Stack](LAMP) - LAMP is so last decade, what with [NGinx](NGinx), [Node](Node), and [Jekyll](Jekyll).
