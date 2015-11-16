@@ -24,7 +24,7 @@ Basically there are four things you need to do if you want to do this project:
 * [BitCoin](BitCoin) - Eventually. I was thinking more [DogeCoin](DogeCoin). So wow. Many fun.
 * [Spotify](Spotify) - There used to be a command line program for playing music with the streaming service, but Spotify changed their protocol. We'll save a spot here for when it comes back some day.
 * [Robots](Robots) - Someday. It would be fun.
-* [Internet of Things](Internet of Things) (IoT) - Infrared is quite insecure.  The trend these days is automation with WiFi and the best part is that it is a lot cheaper than you think! We'll save a place in this project for IoT.
+* [Internet of Things](Internet of Things) (IoT) - Infrared is quite insecure.  The trend these days is automation with WiFi and the best part is that it is a lot cheaper than you think! We'll save a place in this project for IoT. We could start a RIoT! (Raspberry Pi + IoT = RIoT)
 * And as always, all sorts of Linux stuff, especially for text processing and information retrieval.
 
 ## What we won't cover
