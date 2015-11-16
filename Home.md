@@ -20,6 +20,12 @@ Basically there are four things you need to do if you want to do this project:
 * [Installing Node](Node) - Node is back for Raspberry Pi!
 * [HTML5 Canvas](HTML5 Canvas) - This is the part that I love about [HTML5](HTML5 and CSS3). It's also why I've started using [Codepen](http://codepen.io/jrcharney/).
 * [Haml](Haml) and [Sass](Sass) - It's difficult to choose what preprocessors I want to use.  Personally, I like to write my HTML and CSS directy, but with Haml, Sass, and Coffeescript being popular options on CodePen and Jekyll being popular here at Github, it is likely in my best interest to learn how to use these things and to show others where's a good place to learn them. 
+* [Tor Browser](Tor) - The anonymity software has a browser now.  Hopefully it will be good enough to use on Raspberry Pi.  [There are plans](https://trac.torproject.org/projects/tor/ticket/12631).  I've giving Tor Browser a try because Firefox gave Raspberry Pi the awful IceWeasel Browser and Chrome (even Chromium) are too resource hungry.
+* [BitCoin](BitCoin) - Eventually. I was thinking more [DogeCoin](DogeCoin). So wow. Many fun.
+* [Spotify](Spotify) - There used to be a command line program for playing music with the streaming service, but Spotify changed their protocol. We'll save a spot here for when it comes back some day.
+* [Robots](Robots) - Someday. It would be fun.
+* [Internet of Things](Internet of Things) (IoT) - Infrared is quite insecure.  The trend these days is automation with WiFi and the best part is that it is a lot cheaper than you think! We'll save a place in this project for IoT.
+* And as always, all sorts of Linux stuff, especially for text processing and information retrieval.
 
 ## What we won't cover
 * [Cross Compiling](Cross Compiling) - At least not yet.  Everyone says it's faster this way, but people explain this like it was rocket science.  I'd like to explain this without the overhead or the bigheadedness.
