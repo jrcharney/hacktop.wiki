@@ -1,0 +1,1 @@
+The last part in our setup series is setting up the software that wasn't included.
