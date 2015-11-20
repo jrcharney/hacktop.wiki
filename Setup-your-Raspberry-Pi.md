@@ -35,7 +35,22 @@ I've burned a version of Raspbian based on Debian Jessie on it.
 19. **Finish** - If you are in Advanced options still, use the right arrow key and move to Back then press enter to select.  If you are at the top level menu, use the right arrow key and move to Finish to complete this process. You will be asked to reboot now. Close anything else that is open and select `Yes.`
 20. **Update and Upgrade** - After the reboot, login. You should be in the text console.  We have some work still to do. `sudo apt-get update && sudo apt-get upgrade -y` to install and update software.
 
+## Enable Wifi
 Here is where I stop because I don't know whether or not I should install wicd-curses.  There is too much disinformation going on right now.  [This page](https://github.com/RetroPie/RetroPie-Setup/wiki/Setting-Up-Wifi) has a list of methods. I hate using GUIs and from experience doing methods 2 and 3 SUCK. I'm trying to find out what program method 1 uses.
+
+Sadly, we'll have to use method number one...so.
+
+21. **Right click on the network icon.**
+22. **Click on "WiFi Networks (dhcpcdui) Settings"**
+23. **Select from Configure "interface" then select "wlan0"**
+24. **Keep "Automatically configure empty options" checked**
+25. **Click Apply**
+26. **Click Close**
+
+If that doesn't work, unplug the Wifi Dongle and Plug it back in.
+
+27. **Select a network.**
+28. **Enter the Wifi Password**
 
 Proceed to [Download the Missing Parts &raquo;](Download the Missing Parts)
 
