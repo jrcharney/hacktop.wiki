@@ -201,7 +201,7 @@ You should find time to occasionally back up your file system image by using `dd
 2. `dd if=/dev/sdd bs="16M" | xz > bill_clinton.img.xz`  Do not do this with a live system! You will have a bad time!
 
 ## Partition Expansion
-Don't worry about that.  It's covered in [**Setup your Raspberry Pi](Setup your Raspberry Pi)
+Don't worry about that.  It's covered in [**Setup your Raspberry Pi**](Setup your Raspberry Pi)
 
 ## See Also
 * [cross compiled](Cross-Compiling for the Cowardly Coder)
