@@ -56,6 +56,7 @@ If that doesn't work, unplug the Wifi Dongle and Plug it back in.
 Probably the one thing everyone doesn't seem to bring up on most of their tutorials is a **FIRMWARE UPDATE**
 29. `sudo apt-get update && sudo apt-get upgrade`
 30. `sudo rpi-update` to upgrade the firmware!
+31. If no errors appeared, reboot the Raspberry Pi.
 
 Proceed to [Download the Missing Parts &raquo;](Download the Missing Parts)
 
