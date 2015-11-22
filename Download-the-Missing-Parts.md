@@ -10,10 +10,10 @@ However, there are a few important kitchen sink parts that should be upgraded fr
 
 You can, and probably should, upgrade the following, but not through `apt-get`:
 
-1. [Python](Python) - Upgrade Python to the latest stable.  A must do if you are doing any GPIO stuff or Node.
-2. [Node](Node) - Dependent on Python, Node is a Javascript engine that was written in C++ that allows you to do all sorts of things just by writing stuff in a familiar language: JavaScript. Install this if you want to make a webserver in at least 10 lines of code.
-3. [Vim](Vim) and [Mercurial](Mercurial) - A lot of people like [Nano](Nano), but I'm a Vim person and there's a lot of nice things Vim has.  Let's use Nano for command line from now on when we aren't using a really nice terminal.
-4. [Ruby](Ruby) - An awesome programming language that many Raspberry Pi programs use. If only the people at Raspberry Pi would UPGRADE to the newest stable!  That's what we'll have to do here, especially since we can't remove the old stuff. We will use `rbenv` instead of RVM this time.
-5. [Qt5](Qt) - [Software Defined Radio](Software Defined Radio) hackers know what I'm talking about. Especially with GQRX's demands.
+1. **[Python](Python)** - Upgrade Python to the latest stable.  A must do if you are doing any GPIO stuff or Node.
+2. **[Node](Node)** - Dependent on Python, Node is a Javascript engine that was written in C++ that allows you to do all sorts of things just by writing stuff in a familiar language: JavaScript. Install this if you want to make a webserver in at least 10 lines of code.
+3. **[Vim](Vim)** - A lot of people like [Nano](Nano), but I'm a Vim person and there's a lot of nice things Vim has.  Let's use Nano for command line from now on when we aren't using a really nice terminal.
+4. **[Ruby](Ruby)** - An awesome programming language that many Raspberry Pi programs use. If only the people at Raspberry Pi would UPGRADE to the newest stable!  That's what we'll have to do here, especially since we can't remove the old stuff. We will use `rbenv` instead of RVM this time.
+5. **[Qt5](Qt)** - [Software Defined Radio](Software Defined Radio) hackers know what I'm talking about. Especially with GQRX's demands.
 
 ## External Sources
