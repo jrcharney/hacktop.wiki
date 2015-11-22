@@ -1,5 +1,3 @@
-**SUGGESTION:**  Install tmux after you've installed [Ruby](Ruby).
-
 **TMUX**, or Terminal MUltipleXer, is an important utility if you are a die hard console user.
 
 ## Installation
