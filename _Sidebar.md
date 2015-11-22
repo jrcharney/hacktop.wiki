@@ -13,3 +13,13 @@
    * [Vim](Vim)
    * [Ruby](Ruby)
    * [Qt5](Qt)
+
+**Typical Utilities**
+
+* [Downloading and extracting with curl and tar](curl and tar)
+* [Browsing with ls and cat](ls and cat)
+* [Searching with grep and find](grep and find)
+* [Filtering with sed and awk](sed and awk)
+* [Piping with less, pv, and tee](less, pv, and tee)
+* [Monitor your system with htop](htop)
+* [Multiplex with tmux](tmux)
