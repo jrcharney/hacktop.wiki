@@ -4,21 +4,16 @@ For your convenience, just clone this repo. Not right now. I still need to write
 
 First you might want to `sudo apt-get update && sudo apt-get upgrade` if you haven't already.  Hopefully you remembered to do a firmware update if this is your first time.
 
-However, there are three important kitchen sink parts that should be upgraded from what is given and in the following order.
+However, there are a few important kitchen sink parts that should be upgraded from what is given and in the following order.  But first, let me note what shouldn't be upgraded.
 
-1. Python
-2. Node
-3. Ruby
+[GCC](GCC) - As of November 2015, version 4.9.2 of the GNU Compiler Collection is installed by default with Raspbian.  It is not necessary to upgrade to 5.2 as 4.9.2 is quite stable, has full C++11 support and partial C++14 support.  Unless you are a developer for GCC, don't upgrade this.  Unless a serious bug is reported that the Raspbian distro leader release, don't do GCC on your own.
 
-## Python
-[Python](Python) is relatively kept up to date. However, it probably would be worth looking into.  This section is still under construction.
+You can, and probably should, upgrade the following, but not through `apt-get`:
 
-## Node
-[Node](Node) is not installed with Raspberry Pi, but lot of new development has been happening with it.  I recommend getting this from the Node.js website.
-
-## Ruby
-[Ruby](Ruby) is comes with Raspberry Pi but the version used with it is quite old.  Fortunately RVM will be there to let us use multiple versions.  We want to use this newer version with [Jekyll] later.  I recommend getting this from the RVM website.
-
-We can't remove the old version because of all the the stuff because of all the other things the Raspberry Pi uses that rely on it.  However, we can install multiple versions.
+1. [Python](Python) - Upgrade Python to the latest stable.  A must do if you are doing any GPIO stuff or Node.
+2. [Node](Node) - Dependent on Python, Node is a Javascript engine that was written in C++ that allows you to do all sorts of things just by writing stuff in a familiar language: JavaScript. Install this if you want to make a webserver in at least 10 lines of code.
+3. [Ruby](Ruby) - An awesome programming language that many Raspberry Pi programs use. If only the people at Raspberry Pi would UPGRADE to the newest stable!  That's what we'll have to do here, especially since we can't remove the old stuff.
+4. [Vim](Vim) and [Mercurial](Mercurial) - A lot of people like [Nano](Nano), but I'm a Vim person and there's a lot of nice things Vim has.  Let's use Nano for command line from now on when we aren't using a really nice terminal.
+5. [Qt5](Qt) - [Software Defined Radio](Software Defined Radio) hackers know what I'm talking about. Especially with GQRX's demands.
 
 ## External Sources
