@@ -18,6 +18,7 @@ $ git merge                                 # merge it
 $ cd src
 $ make distclean                 # Only do this if you've built Vim before. Ideally, run this when upgrading.
 $ make && sudo make install
+```
 
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
 
