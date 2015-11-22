@@ -12,10 +12,11 @@ $ cd ~/Software
 $ sudo apt-get install libncurses5-dev         
 $ curl -SL http://downloads.sourceforge.net/project/levent/libevent/libevent-2.0/libevent-2.0.22-stable.tar.gz | tar xzv
 $ git clone https://github.com/tmux/tmux
-cd libevent-2.0.22-stable/
-./configure && make && sudo make install
-cd ../tmux/
-./configure && make && sudo make install
+$ cd libevent-2.0.22-stable/
+$ ./configure && make && sudo make install
+$ cd ../tmux/
+$ ./autogen.sh
+$ ./configure && make && sudo make install
 ```
 
 Once that is done, you can run `tmux`.
