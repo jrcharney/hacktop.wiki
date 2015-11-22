@@ -22,13 +22,81 @@ $ make && sudo make install
 
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
 
+When `vim` is done installing, it will kikely be located at `/usr/local/bin/vim`.
+
 ## ~/.vimrc
-You need a `~/.vimrc` file to set up vim correctly.  For your convenience, this file has been added to this repo for you to copy to your home directory.  Ideally, if you have adminstrative privleges, copy it to `/root` as well.
+**You need a `~/.vimrc` file to set up vim correctly!**  For your convenience, [this file](https://github.com/jrcharney/hacktop/blob/master/vim/.vimrc) has been added to this repo for you to copy to your home directory.  Ideally, if you have administrative privileges, copy it to `/root` as well.  Once you've downloaded it, you can edit it to your heart's content.
+
+Clone the hacktop repo with git or download the file directly.
+
+```
+cd ~/Software
+git clone https://github.com/jrcharney/hacktop
+cd hacktop/vim
+cp .vimrc ~
+sudo cp .vimrc /root                          # So root can use these settings.
+```
+
+From there, you are all set to use Vim.   If you are new to Vim, run `vimtutor` to learn how to use it.
+
+## What about SPF13?
+**Don't!**  You can add the plug ins that SPF13 or Janus uses, but don't use them.  SPF13 and Janus screw up Vim.  The programmers didn't design (a good) uninstall script.
+
+## Suppose I ignored that last section and did it any way, or installed something that made Vim look weird in the console when StartX is not running?
+As much as I recommend not using SPF13, you just can't help but love the new features like 256 color support for consoles that have 256 color support.  However, despite this being 2015, command line environments still use 16 color support.
+
+My advice for the moment is if you install 256 color support for vim or a console, use [Nano](Nano) as your text editor.  I'm sure someone has come up with a nice solution.  I'd certainly like to see it.
+
+## Useful tips
+### Copypasta like a boss
+Here's what you need to know about a few vim commands:
+
+* `mX` means set a mark with a mark `X`.  X can be any letter a through z.
+* `d` is the start of a "delete" command, but in Vim, it really means CUT rather than delete.
+* `y` is the start of a "yank" command, or COPY.
+* `p` and `P` are the "put" commands, or PASTE.
+
+The usage of `d` and `y` commands are complex, but for simplcity, well just explain cutting or copying from a mark to the current line.  Assuming you've set a mark, you can scroll to the other line that you want to set as the place to cut or copy from.  It can be above or below the line you marked, it really doesn't matter.  If will matter if you use number in your cut/copy command, so we won't mess with that.
+
+A good way to keep thing straight is to use the buffer `d` for when you delete (cut) a set of lines, and `y` for when you yank (copy) a set of lines.  Thus.
+* `d'd` means "delete the lines from here (the current line) to where mark `d` is marked"
+* `y'y` means "yank the lines from here to where mark `y` is marked."
+
+This here is the process for deleting (cutting) a set of lines and pasting them elsewhere.
+1. `md` (mark the current line with the mark `d`.)
+2. Scroll up or down to the other line you wish to use as a boundary.
+3. `d'd` delete the lines from `d` to here.
+The lines between where `d` was marked and the line that the cursor was currently one should be removed.
+
+Now let's see how yanking (copying) works.
+This here is the process for deleting (cutting) a set of lines and pasting them elsewhere.
+1. `my` (mark the current line with the mark `y`.)
+2. Scroll up or down to the other line you wish to use as a boundary.
+3. `y'y` delete the lines from `y` to here.
+The lines between where `y` was marked and the line that the cursor is is still there.
+
+Note that these two methods DO NOT store our lines to a named buffer. Marks and buffers are not the same.
+
+Finally the putting (pasting) part.
+* Use `p` to put the cut or copied lines on the next line.
+* Use `P` to put the cut or copied on the current line. 
+
+For more information see
+* http://vim.wikia.com/wiki/Cut_or_copy_lines_without_counting_the_lines
+* http://vim.wikia.com/wiki/Copy,_cut_and_paste
 
 ## See Also
 * [Nano](Nano)
 * [Emacs](Emacs) (Don't hold your breathe to see an article about this.)
 * [Atom](Atom)
+
+* [Powerline](Powerline)
+
+* [sed](sed)
+* [awk](awk)
+* [PERL](PERL)
+* [Bash](Bash)
+* [nano](Nano)
 
 ## External Links
 * http://www.vim.org/
