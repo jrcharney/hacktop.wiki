@@ -23,8 +23,8 @@ sudo apt-get install libfontconfig1-dev libdbus-1-dev libfreetype6-dev libudev-d
                      libcups2-dev freetds-dev libsqlite0-dev libpq-dev \
                      libiodbc2-dev libmysqlclient-dev firebird-dev libpng12-dev \
                      libjpeg62-dev libgst-dev libxext-dev libxcb1 libxcb1-dev \ 
-                     libx11-xcb1 libx11-xcb-dev libxcb-keysyms1 libxcb-\
-                     keysyms1-dev libxcb-image0 libxcb-image0-dev libxcb-shm0 \
+                     libx11-xcb1 libx11-xcb-dev libxcb-keysyms1 libxcb-keysyms1-dev \ 
+                     libxcb-image0 libxcb-image0-dev libxcb-shm0 \
                      libxcb-shm0-dev libxcb-icccm4 libxcb-icccm4-dev \
                      libxcb-sync0 libxcb-sync0-dev libxcb-render-util0 \ 
                      libxcb-render-util0-dev libxcb-xfixes0-dev libxrender-dev \
