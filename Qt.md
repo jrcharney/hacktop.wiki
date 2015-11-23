@@ -109,11 +109,11 @@ Normally, when we do the `./configure && make && sudo make install` process, we 
 # The original instructions wanted all the output to be sent to files using `&>`.
 # It made more sense to pipe them through a tee command, that is `| tee`.
 # Configure (This will take a few hours on the B+.)
-$ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 | tee output
+$ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 | tee output_configure.log
 # Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2. Maybe it will be done in a few hours.)
-$ make | tee output_make
+$ make | tee output_make.log
 # Make Install (This will take a few hours on the B+.)
-# sudo make install | tee output_make_install
+# sudo make install | tee output_make_install.log
 # Edit ~/.bashrc by adding qt5 to the $PATH.
 $ echo 'export PATH="$PATH:/usr/local/qt5/bin"' >> ~/.bashrc
 # Run ~/.bashrc
