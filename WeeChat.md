@@ -10,13 +10,11 @@ There's also a couple of items I really won't mind getting from the Debian repo.
 
 ```
 cd ~/Software
-curl -SL https://weechat.org/files/src/weechat-1.1.1.tar.bz2 | tar xjv
-weechat-1.1.1
+curl -SL https://weechat.org/files/src/weechat-1.3.tar.bz2 | tar xjv
+weechat-1.3
 mkdir build && cd build
 cmake .. && make && sudo make install && sudo ldconfig
 ```
-
-
 
 ## See Also
 * [IRC](IRC)
