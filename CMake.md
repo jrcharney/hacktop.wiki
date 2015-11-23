@@ -11,6 +11,8 @@ cd cmake-3.4.0/
 ..
 ```
 
+> **Note:** Add the `-j 4` argument to `make` if you are using a Pi 2.
+
 ## Building with CMake instead of Make
 
 Building software with CMake kinda has a different set of instructions that building software with Make.
