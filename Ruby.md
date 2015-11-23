@@ -2,105 +2,113 @@
 
 You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.2.3 as of 11/22/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
 
-## Install Ruby using RVM
-The easiest way to install **RVM**, which is also the easiest way to install [Ruby on Rails](Ruby on Rails) and [JRuby](JRuby), a Ruby implementation built on top of the Java Virtual Machine.  I also really like how RVM installs missing binary components.  If you install ruby, you may notice that `gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, libgdbm-dev, autoconf, libncurses5-dev, automake, libtool, bison, libffi-dev` are installed. The details as to whether their dependencies were installed are not known.
+## Prerequirements
+**WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
 
-For this installation, we're just going to install Ruby with RVM.
+Use `apt-get` to make sure the following components are installed.
 
-**WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the RVM installation stuff might not install right within it.
-
-```
-cd ~
-gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3  # 1. Note: If this fails, try running it again.
-curl -SL https://get.rvm.io | bash -s stable --ruby        # 2. Install Ruby. Don't forget the "--ruby" part! If you don't include it, you'll just have RVM stuff installed but not Ruby.
-echo "source ~/.profile" >> ~/.bash_profile                # 3. A new version of RVM appears to create the export paths for RVM now.
-source ~/.rvm/scripts/rvm                                  # 4. Activate RVM
-rvm requirements                                           # 5. See any dependency requirements.
-
-# echo 'export PATH="$PATH:$HOME/.rvm/bin"' >> ~/.profile    # Add the RVM path to $PATH (Not necessary anymore since it's already done in an earlier step.)
-ruby --version                                             # 6. Check what version of ruby is installed if ruby is not found, something went wrong.
+``
+$ apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
 ```
 
-In lieu of using the `--rails` argument in the `curl` command, I recommend running `gem install rails` later.  This would be recommended if you are thinking about using [Jekyll](Jekyll) instead of [Ruby on Rails](Ruby on Rails).
+## Install ruby
+In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).
 
+First let's install [rbenv](https://github.com/sstephenson/rbenv)
 
-NOTE: RVM will look for these packages in apt-get: gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, libgdbm-dev, libncurses5-dev, bison, libffi-dev.
+```
+$ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+# If you use zsh, add the same `export` and `eval` commands to ~/.zshrc.
+# I'm more of a bash user. but I still did that anyway.
+$ exit                                                  # close the terminal and reopen it
+```
 
-TODO: Show how to write a ruby script end execute it.
+When open the terminal up again, check the `$PATH`.  You might notice `/home/pi/.rbenv/shims:/home/pi/.rbenv/bin` added to the path.  You might also notice that when you type `type rbenv` it returns `rbenv is a function` on the first line and a description of the code.
 
-TODO: Wasn't there some program that could make ruby programs into executable programs?
+We'll now want to install [ruby-build](https://github.com/sstephenson/ruby-build).  We'll do this a rbenv plugin.
+
+```
+$ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+```
+
+Let's see a list of the available Ruby versions.
+
+```
+$ rbenv install --list
+```
+
+The current stable as of November 2015 is Ruby 2.2.3. So let's install that.
+
+```
+$ rbenv install 2.2.3 --verbose
+```
+Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on.
+
+When it's done check which `ruby` and `irb` are used.
+
+```
+$ which ruby
+/home/pi/.rbenv/shims/ruby
+$ which irb
+/home/pi/.rbenv/shims/irb
+$ ruby --version
+ruby 2.1.5p273 (2014-11-13) [arm-linux-gnueabihf]
+$ irb --version
+irb 0.9.6(09/06/30)
+```
+
+Uh, oh. What happened?  The new global version of Ruby was not set.  If you understand the concept of scope used in programming languages especially [Bash](Bash), [C++](C++), or [Python](Python), know that there is a global scope and a local scope.  The local scope is specific to whatever smaller environment there is.  If a local scope is not set, the global scope set in the parent environment is used.
+
+Confused?  Imagine there was a company that had a boss with two departments.  Suppose that in each department, there is supposed to be a supervisor who makes his own rules that override the rules of the boss.  Suppose one of the departments didn't have a supervisor. With no supervisor set to boss people around, the employees in that department report to the boss at the next level up.  The rules the boss applies to the department that doesn't have a supervisor but the rules the supervisor of the other department apply to the other department.
+
+So back to our global and local set up.  Here's what I'm talking about.
+
+```
+$ rbenv global
+system
+$ rbenv local
+rbenv: no local version configured for this directory
+```
+
+When `rbenv global` returns `system` it means that it uses the version of Ruby that came with the system, including the really old version we're trying to tell the computer to stop using.  We'll fix that in a moment.
+
+When `rbenv local` returns `no local version configured for this directory` it means that you haven't specified a version of ruby other than the `system` or whatever we plan on changing the global version to.  This is great for project.  Let's say you wanted to use `2.2.3` for most of your projects, but `jruby` for a specific project.  If the global is set to `2.2.3`, any directory where `jruby` is not explicitly set locally will use Ruby 2.2.3.
+
+So let's fix this problem.
+
+```
+$ ruby --version
+ruby 2.1.5p273 (2014-11-13) [arm-linux-gnueabihf]
+$ irb --version
+irb 0.9.6(09/06/30)
+$ rbenv global
+system
+$ rbenv global 2.2.3
+$ rbenv global
+2.2.3
+ruby 2.2.3p173 (2015-08-18 revision 51636) [arm71-linux-eabihf]
+$ irb --version
+irb 0.9.6(09/06/30)
+```
+
+So why does IRB still output the same output? How can we be sure that IRB uses the new version of ruby?
+
+One way would be to type in an error and see what returns.
+
+```
+irb(main):001:0> version()
+NoMethodError: undevined method `version' from main:Object
+        from (irb):1
+        from /home/pi/.rbenv/versions/2.2.3/bin/irb:11:in `<main>'
+irb(main):002:0> exit()
+```
+
+Yep, we're good.
 
 ## IRB
-Much like Python, Ruby has an interactive shell called `irb`.
-
-## Rails projects
-TODO: Move this section to the [Ruby on Rails] page.
-
-If you choose to install Ruby on Rails, you can start a new rails project by running the following command.
-```
-rails new $project_dir
-```
-
-Rails projects use the Model-View-Controler (MVC) software architectual pattern.  My knowledge on Rails in quite limited at the moment.
-
-TODO: Show how to create a rails project
-
-## Install JRuby and set which Ruby as default
-TODO: Send the JRuby parts to the [JRuby] page.
-
-PREQUIREMENT: If you haven't installed [Java](Java) do so.  From Oracle would be better than whatever IcedTea stuff that came with Odroid. The Java page has instructions for that.
-
-We have Ruby and Rails installed, now it's time to install one more piece of the puzzle: [JRuby](JRuby).  But when we do it, we will also need to know how to set our default version of ruby.
-
-```
-rvm install jruby             # Download and install jruby
-rvm list                      # take note that ruby is not the current shell that irb is using.
-rvm use ruby-2.2.0 --default  # set ruby as the irb shell.  As a good measure, let's remind it to set it as the default shell.
-```
-
-We can always set JRuby as the IRB shell by using `rvm use jruby` when we need it.
-
-Before we wrap this up, close the terminal then reopen it.  Check our versions of RVM and Ruby.
-```
-rvm --version
-rvm 1.26.9 (latest) by Wayne E. Seguin <wayneeseguin@gmail.com>, Michal Papis <mpapis@gmail.com> [https://rvm.io/]
-ruby --version
-ruby 2.2.0p0 (2014-12-25 revision 49005) [armv7l-linux-eabihf]
-```
-Great!  Now let's see how the path look.
-
-```
-echo $PATH
-/usr/lib/arm-linux-gnueabihf/libfm:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin
-```
-
-I'm not sure what `/usr/lib/arm-linux-gnueabihf/libfm` does, but we'll worry about that later.  Let's open `tmux` and check our `$PATH` again.
-
-```
-tmux
-echo $PATH
-/home/odroid/.rvm/gems/ruby-2.2.0/bin:/home/odroid/.rvm/gems/ruby-2.2.0@global/bin:/home/odroid/.rvm/rubies/ruby-2.2.0/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin:/home/odroid/.rvm/bin:/home/odroid/.rvm/bin
-```
-
-Clearly, we have a problem. The `/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/odroid/.rvm/bin` is OK, it's all that other stuff that make you wonder, "Why doesn't that show up when I'm not running tmux?" and "Why does `/home/odroid/.rvm/bin` show up twice?"
-
-The second question is easy to answer.  It's because when you open Tmux, you open another shell inside that shell.  In fact if you ran `bash` inside of `bash` inside of `bash`, `/home/odroid/.rvm/bin` would show up three different times.  Understandibly, we don't want that, and we should probably fix it.  This means the instructions on this page need to be modified.  Perhaps that path we added should be exported to `~/.bashrc` instead of `~/.profile`. (It probably should.)
-
-TODO: Fix Ruby's path.
-
-The first question is a little bit more complex.  How did we get '/home/odroid/.rvm/gems/ruby-2.2.0/bin:/home/odroid/.rvm/gems/ruby-2.2.0@global/bin:/home/odroid/.rvm/rubies/ruby-2.2.0/bin` prefixed to the `$PATH`?  It's one that I should look up the answer too. So yeah, we should probably fix this. page.
-
-TODO: FIX Ruby's path on PATH.  This might be the solution but I'm have some trouble understanding what they mean. http://unix.stackexchange.com/questions/124528/rvm-tmux-duplicate-entries-in-path
-
-Other than than, `ruby`, `irb`, `rvm`, `gem`, and `jruby` should be read to use.
-
-TODO: Show examples of how to use Ruby.
-
-## Updating Ruby and the Gems
-
-To update Ruby whenever a new version comes out, run `rvm get stable`.
-
-To update the installed gems, run `gem update --system`
+Much like [Python](Python), Ruby has an interactive shell called `irb`.
 
 ## Gems worth installing
 
@@ -128,13 +136,17 @@ TODO: Explain what at gem is.
 
 ## External Links
 * https://www.ruby-lang.org/
-* http://rvm.io/
 * http://tryruby.org/
 * http://www.ruby-doc.org/
-* http://rubyonrails.org/
 * https://rubygems.org/
 * http://jruby.org/
-* https://github.com/carlhuda/janus
-* https://github.com/wayneeseguin/rvm
 * http://jekyllrb.com/
 * http://jekyllrb.com/docs/deployment-methods/
+* https://github.com/sstephenson/rbenv
+* https://github.com/sstephenson/ruby-build
+* http://typicalrunt.me/2015/01/07/installing-rbenv-on-raspberry-pi/
+
+* http://rvm.io/
+* http://rubyonrails.org/
+* https://github.com/wayneeseguin/rvm
+* https://github.com/carlhuda/janus
