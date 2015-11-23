@@ -1,19 +1,22 @@
+> **UNDER CONSTRUCTION** There's a lot of stuff that needs fixing in this.
+
 **WeeChat** is an [IRC](IRC) client created by Sébastien Helleu
 
 ## Advantages of Weechat over IRSSI
 The biggest advantage of WeeChat over IRSSI is that WeeChat not only supports plugins written in [PERL](PERL) but also C, Lua, Python, and Ruby as well.
 
 ## Installing Weechat
-Weechat requires [CMake](Cmake), [libgcrypt](libgcrypt), [GnuTLS](GnuTLS) to install. So install those first if you haven't.
+Weechat requires [CMake](Cmake),libgcrypt, GnuTLS to install. Ideally, you should install [Python](Python) and [Ruby](Ruby) first too.
 
-There's also a couple of items I really won't mind getting from the Debian repo.  GCrypt
+There's probably a few more other items.
 
 ```
-cd ~/Software
-curl -SL https://weechat.org/files/src/weechat-1.3.tar.bz2 | tar xjv
-weechat-1.3
-mkdir build && cd build
-cmake .. && make && sudo make install && sudo ldconfig
+$ sudo apt-get install guile-2.0-libs libgc1c2 liblua5.1-0 libperl5.20
+$ cd ~/Software
+$ curl -SL https://weechat.org/files/src/weechat-1.3.tar.bz2 | tar xjv
+$ weechat-1.3
+$ mkdir build && cd build
+$ cmake .. && make && sudo make install && sudo ldconfig
 ```
 
 ## See Also
