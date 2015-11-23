@@ -1,3 +1,5 @@
+> **MOAR!** This article could use more content.  Like usage.
+
 **TMUX**, or Terminal MUltipleXer, is an important utility if you are a die hard console user.
 
 ## Installation
