@@ -10,6 +10,10 @@ Secondly, I highly recommend that for this installation, you break out the old E
 
 Thirdly, the `./init-repository`, `./configure` and `sudo make install` parts of the install will take a few hours, but the `make` part will take **two days**.  Sure, you can cross-compile and get this done faster, but if you are like me and want everything done on one machine, you'll need to leave the pi running for a couple of days.  Make sure that if you do a hacktop configureation that you don't close the lid or if you use a remote connection that the connection will stay up for that length of time.
 
+
+## Installation
+Installing Qt5 will be a LOOOOOOOOOOOOOOOOOONG process. Even longer if your Pi is an older model like the Pi B.  What took two and a half days on the Pi B+, now takes about 10 hours on the Pi 2.  I really want to automate this process.
+
 Prerequired before doing this, update and upgrade your binaries, and insure that the following list of packages are installed. (Use the LXTerminal and copypasta everything.)
 
 ```
@@ -108,20 +112,21 @@ Normally, when we do the `./configure && make && sudo make install` process, we 
 ```
 # The original instructions wanted all the output to be sent to files using `&>`.
 # It made more sense to pipe them through a tee command, that is `| tee`.
-# Configure (This will take a few hours on the B+.)
+# Configure (This will take a few hours on the B+. Ditto for the Pi 2. At least a couple on the Pi 2.)
 $ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 | tee output_configure.log
-# Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2. Maybe it will be done in a few hours.)
+# Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2 and it will be done in about five hours.)
 $ make | tee output_make.log
-# Make Install (This will take a few hours on the B+.)
+# Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
 # sudo make install | tee output_make_install.log
 # Edit ~/.bashrc by adding qt5 to the $PATH.
 $ echo 'export PATH="$PATH:/usr/local/qt5/bin"' >> ~/.bashrc
 # Run ~/.bashrc
 $ source ~/.bashrc
 # And to make sure everything works, let's ask where qmake is.
+$ whereis qmake
+qmake: /usr/bin/qmake /usr/local/qt5/bin/qmake
 $ which qmake
 /usr/local/qt5/bin/qmake
-# TODO: whereis
 ```
 
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
