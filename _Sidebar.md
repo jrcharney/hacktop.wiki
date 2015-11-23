@@ -12,6 +12,7 @@
    * [Node](Node)
    * [Vim](Vim)
    * [Ruby](Ruby)
+   * [CMake](CMake)
    * [Qt5](Qt)
 
 **Typical Utilities**
