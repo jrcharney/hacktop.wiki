@@ -14,6 +14,8 @@ Thirdly, the `./init-repository`, `./configure` and `sudo make install` parts of
 ## Installation
 Installing Qt5 will be a LOOOOOOOOOOOOOOOOOONG process. Even longer if your Pi is an older model like the Pi B.  What took two and a half days on the Pi B+, now takes about 10 hours on the Pi 2.  I really want to automate this process.
 
+> Note: It hadn't dawned on my that `sudo apt-get install qt5-qmake` could have done the same thing, but I made it this far into the writing that I may as well do it the long way, especially if there's something [GQRX](GQRX) wants that the binary Qt5 QMake doesn't have.
+
 Prerequired before doing this, update and upgrade your binaries, and insure that the following list of packages are installed. (Use the LXTerminal and copypasta everything.)
 
 ```
@@ -109,6 +111,8 @@ Our work in that file is done. Press ESC, type `:wq` to save and close vim.
 
 Normally, when we do the `./configure && make && sudo make install` process, we do all that in one step.  For this install process, we don't do that.  In fact, in addition to doing each step separately, we will also write our output in each step to a separate file.  I'll have some advice for checking in on the output files later, especially since this way will be very quiet instead of that verbose list of text you probably don't understand.  Any errors can surely be Googled later.  Any failures will likely be identified by how soon these processes get done, and they should not be done very soon. In fact, they are supposed to take a while.
 
+> **UNDER CONSTRUCTION**: I need help here. Calling in backup.
+
 ```
 # The original instructions wanted all the output to be sent to files using `&>`.
 # It made more sense to pipe them through a tee command, that is `| tee`.
@@ -118,6 +122,8 @@ $ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COM
 $ make | tee output_make.log
 # Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
 # sudo make install | tee output_make_install.log
+# # Despite all advice not to add this line, I decided to add this line when not using it didn't work.
+$ echo 'export LD_LIBRARY_PATH=/usr/local/qt5/lib/' >> ~/.bashrc 
 # Edit ~/.bashrc by adding qt5 to the $PATH.
 $ echo 'export PATH="$PATH:/usr/local/qt5/bin"' >> ~/.bashrc
 # Run ~/.bashrc
@@ -126,7 +132,7 @@ $ source ~/.bashrc
 $ whereis qmake
 qmake: /usr/bin/qmake /usr/local/qt5/bin/qmake
 $ which qmake
-/usr/local/qt5/bin/qmake
+/usr/bin/qmake           # Wait a second, it should be /usr/local/qt5/bin/qmake
 ```
 
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
