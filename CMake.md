@@ -11,7 +11,7 @@ cd cmake-3.4.0/
 ..
 ```
 
-> **Note:** Add the `-j 4` argument to `make` if you are using a Pi 2.
+> **Note:** Add the `-j4` argument to `make` if you are using a Pi 2.
 
 ## Building with CMake instead of Make
 
