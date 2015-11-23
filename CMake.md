@@ -5,8 +5,8 @@ CMake will require the following software
 
 ```
 cd ~/Software
-curl -SL http://www.cmake.org/files/v3.1/cmake-3.1.1.tar.gz | tar xzv
-cd cmake-3.1.1/
+curl -SL http://www.cmake.org/files/v3.1/cmake-3.4.0.tar.gz | tar xzv
+cd cmake-3.4.0/
 ./configure && make && sudo make install && sudo ldconfig
 ..
 ```
