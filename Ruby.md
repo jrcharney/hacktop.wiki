@@ -46,6 +46,8 @@ $ rbenv install 2.2.3 --verbose
 ```
 Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on.
 
+> Update: I think I should have run `rbenv rehash` after this.  Not sure if that would have made a difference.  If it doesn't continue on with the rest of this section.  Be sure to `rbenv rehash` after you install a new version or Ruby or JRuby or if you install any new Gems.
+
 When it's done check which `ruby` and `irb` are used.
 
 ```
@@ -106,6 +108,8 @@ irb(main):002:0> exit()
 ```
 
 Yep, we're good.
+
+TODO: Do a TLDR version of these instructions.
 
 ## IRB
 Much like [Python](Python), Ruby has an interactive shell called `irb`.
