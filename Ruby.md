@@ -3,7 +3,7 @@
 You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.2.3 as of 11/22/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
 
 ## Prerequirements
-**WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
+> **WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
 
 Use `apt-get` to make sure the following components are installed.
 
@@ -46,7 +46,7 @@ $ rbenv install 2.2.3 --verbose
 ```
 Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on.
 
-> Update: I think I should have run `rbenv rehash` after this.  Not sure if that would have made a difference.  If it doesn't continue on with the rest of this section.  Be sure to `rbenv rehash` after you install a new version or Ruby or JRuby or if you install any new Gems.
+> **Update:** I think I should have run `rbenv rehash` after this step.  Not sure if that would have made a difference.  If it doesn't continue on with the rest of this section.  Be sure to `rbenv rehash` after you install a new version or Ruby or JRuby or if you install any new Gems.
 
 When it's done check which `ruby` and `irb` are used.
 
