@@ -106,33 +106,22 @@ Our work in that file is done. Press ESC, type `:wq` to save and close vim.
 Normally, when we do the `./configure && make && sudo make install` process, we do all that in one step.  For this install process, we don't do that.  In fact, in addition to doing each step separately, we will also write our output in each step to a separate file.  I'll have some advice for checking in on the output files later, especially since this way will be very quiet instead of that verbose list of text you probably don't understand.  Any errors can surely be Googled later.  Any failures will likely be identified by how soon these processes get done, and they should not be done very soon. In fact, they are supposed to take a while.
 
 ```
-# Configure (This will take a few hours)
-./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 &> output
-# Make (This will take two days)
-make &> output_make
-# Make Install (This will take a few hours)
-sudo make install &> output_make_install
-# Edit ~/.bashrc (this will be part of our next step)
-vim ~/.bashrc
-```
-
-If you've made it this far, congratulations! You are just a few steps away from using `qmake`.  You will need to edit the `~/.bashrc` file by adding these lines at the bottom.
-
-```
-# Set up Qt5
-# export LD_LIBRARY_PATH=/usr/local/qt5/lib/   # UPDATE: THIS DOES NOTHING! DON'T ADD IT! And every says "DON'T!"
-export PATH="$PATH:/usr/local/qt5/bin"
-```
-
-Save and close vim and then run this command.
-```
-source ~/.bashrc
-```
-
-And to make sure everything works, let's ask where qmake is.
-```
+# The original instructions wanted all the output to be sent to files using `&>`.
+# It made more sense to pipe them through a tee command, that is `| tee`.
+# Configure (This will take a few hours on the B+.)
+$ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 | tee output
+# Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2. Maybe it will be done in a few hours.)
+$ make | tee output_make
+# Make Install (This will take a few hours on the B+.)
+# sudo make install | tee output_make_install
+# Edit ~/.bashrc by adding qt5 to the $PATH.
+$ echo 'export PATH="$PATH:/usr/local/qt5/bin"' >> ~/.bashrc
+# Run ~/.bashrc
+$ source ~/.bashrc
+# And to make sure everything works, let's ask where qmake is.
 $ which qmake
 /usr/local/qt5/bin/qmake
+# TODO: whereis
 ```
 
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
@@ -151,7 +140,7 @@ You should be all set up to use Qt5 now.  I'm using it to get [GQRX](GQRX) runni
 
 ## Checking the output files.
 
-Once in a while you'll want to check in on those `output` files while compiling.  You can do that as it is compling, just do it in another terminal window.
+Once in a while you'll want to check in on those `output` files while compiling.  You can do that as it is compiling, just do it in another terminal window.
 
 The simplest command for checking on things is `tail`.  The `tail` command will return the last 10 lines.  You'll definitely want to do this instead of using `cat`.
 
