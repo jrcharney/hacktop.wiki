@@ -1,3 +1,5 @@
+> **Clean this mess up!** This page could use some tidying.
+
 **Vim**, or "vi improved", is my go-to text editor.  While many people prefer the simplicy of [Nano](Nano) or the extensiblity of [Emacs](Emacs), Vim has been, my preferred text editor since even before I started using [Linux](Linux).
 
 ## Before Installing Vim
