@@ -35,7 +35,7 @@ cd qt5/
 vim qtbase/configure      # This part is for the next step
 ```
 
-Next, we need to edit the `qtbase/configure`. In the command mode of vim, type `:/Qt_CFLAGS_DBUS` then press enter to jump to the line that starts with `Qt_CFLAGS_DBUS`.
+Next, we need to edit the `qtbase/configure`. In the command mode of vim, type `/QT_CFLAGS_DBUS` then press enter to jump to the line that starts with `QT_CFLAGS_DBUS`.
 
 The part of the `qtbase/configure` file we want to edit will look something like this.
 
