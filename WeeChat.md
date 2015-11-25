@@ -14,7 +14,7 @@ $ cd ~/Software
 $ curl -SL https://weechat.org/files/src/weechat-1.3.tar.bz2 | tar xjv
 $ weechat-1.3
 $ mkdir build && cd build
-$ cmake .. && make && sudo make install && sudo ldconfig
+$ cmake .. && make && sudo make install
 ```
 
 ## See Also
