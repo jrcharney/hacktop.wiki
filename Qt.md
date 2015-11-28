@@ -128,8 +128,7 @@ If you did not [Ruby](Ruby) via rbenv, you can add the qt5 path this way,
 $ echo 'export PATH="/usr/local/qt5/bin:$PATH"' >> ~/.bashrc
 ```
 
-Otherwise, open `~/.bashrc` and add the export command with a text editor.
-# This path MUST be before /usr/bin in the path or the other version of qt will be used.
+Otherwise, open `~/.bashrc` and add the export command with a text editor. This path MUST be before /usr/bin in the path or the other version of qt will be used.
 
 ```
 export PATH="/usr/local/qt5/bin:$PATH"       # This will put the qt5 path before /usr/bin but after the ~/.rbenv path
