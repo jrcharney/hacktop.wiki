@@ -143,7 +143,7 @@ $ which qmake
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
 
 ```
-cp -r ~/opt/qt5/qtbase/examples/opengl/cube ~/Sandbox
+cp -r ~/Software/qt5/qtbase/examples/opengl/cube ~/Sandbox
 cd ~/Sandbox/cube
 qmake
 make
