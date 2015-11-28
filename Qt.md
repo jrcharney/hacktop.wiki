@@ -111,8 +111,6 @@ Our work in that file is done. Press ESC, type `:wq` to save and close vim.
 
 Normally, when we do the `./configure && make && sudo make install` process, we do all that in one step.  For this install process, we don't do that.  In fact, in addition to doing each step separately, we will also write our output in each step to a separate file.  I'll have some advice for checking in on the output files later, especially since this way will be very quiet instead of that verbose list of text you probably don't understand.  Any errors can surely be Googled later.  Any failures will likely be identified by how soon these processes get done, and they should not be done very soon. In fact, they are supposed to take a while.
 
-> **UNDER CONSTRUCTION**: I need help here. Calling in backup.
-
 ```
 # The original instructions wanted all the output to be sent to files using `&>`.
 # It made more sense to pipe them through a tee command, that is `| tee`.
@@ -122,10 +120,30 @@ $ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COM
 $ make | tee output_make.log
 # Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
 $ sudo make install | tee output_make_install.log
-# If you if you did not Ruby via rbenv, you can add the qt5 path this way, 
-# otherwise, open ~/.bashrc and add the export command with a text editor.
-# This path MUST be before /usr/bin in the path or the other version of qt will be used.
+```
+
+If you did not [Ruby](Ruby) via rbenv, you can add the qt5 path this way, 
+
+```
 $ echo 'export PATH="/usr/local/qt5/bin:$PATH"' >> ~/.bashrc
+```
+
+Otherwise, open `~/.bashrc` and add the export command with a text editor.
+# This path MUST be before /usr/bin in the path or the other version of qt will be used.
+
+```
+export PATH="/usr/local/qt5/bin:$PATH"       # This will put the qt5 path before /usr/bin but after the ~/.rbenv path
+export PATH="$HOME/.rbenv/bin:$PATH"         # This still puts ~/.rbenv at the beginning where rbenv likes to be.
+eval "$(rbenv init -)"  
+# export PATH="$PATH:/usr/local/qt5/bin"     # DON'T DO THIS!
+```
+
+Remember, you just need to add that first line before those other two lines if you have a custom Ruby set up installed.
+
+And just to remind you why NOT to add that last line (which I've commented out), if you add the path for your local install after, and if your system has some binary that you don't want to use, it will pick the `/usr/bin` path first before the path that you wanted in in the `/usr/local/qt5/bin` or `/usr/local/bin`.
+
+Let's wrap this up.
+```
 # Run ~/.bashrc
 $ source ~/.bashrc
 # And to make sure everything works, let's ask where qmake is.
@@ -134,11 +152,6 @@ qmake: /usr/bin/qmake /usr/local/qt5/bin/qmake
 $ which qmake
 /usr/local/qt5/bin/qmake                          # if you get /usr/bin/qmake, you've done something wrong.
 ```
-
-> **DANGER! DO NOT ADD `LD_LIBRARY_PATH` TO `.bashrc`!** First, it is old and doesn't do anything.
-> Doing this
-> $ echo 'export LD_LIBRARY_PATH=/usr/local/qt5/lib/' >> ~/.bashrc 
-> does nothing good.  So don't.
 
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
 
