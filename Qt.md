@@ -121,19 +121,24 @@ $ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COM
 # Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2 and it will be done in about five hours.)
 $ make | tee output_make.log
 # Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
-# sudo make install | tee output_make_install.log
-# # Despite all advice not to add this line, I decided to add this line when not using it didn't work.
-$ echo 'export LD_LIBRARY_PATH=/usr/local/qt5/lib/' >> ~/.bashrc 
-# Edit ~/.bashrc by adding qt5 to the $PATH.
-$ echo 'export PATH="$PATH:/usr/local/qt5/bin"' >> ~/.bashrc
+$ sudo make install | tee output_make_install.log
+# If you if you did not Ruby via rbenv, you can add the qt5 path this way, 
+# otherwise, open ~/.bashrc and add the export command with a text editor.
+# This path MUST be before /usr/bin in the path or the other version of qt will be used.
+$ echo 'export PATH="/usr/local/qt5/bin:$PATH"' >> ~/.bashrc
 # Run ~/.bashrc
 $ source ~/.bashrc
 # And to make sure everything works, let's ask where qmake is.
 $ whereis qmake
 qmake: /usr/bin/qmake /usr/local/qt5/bin/qmake
 $ which qmake
-/usr/bin/qmake           # Wait a second, it should be /usr/local/qt5/bin/qmake
+/usr/local/qt5/bin/qmake                          # if you get /usr/bin/qmake, you've done something wrong.
 ```
+
+> **DANGER! DO NOT ADD `LD_LIBRARY_PATH` TO `.bashrc`!** First, it is old and doesn't do anything.
+> Doing this
+> $ echo 'export LD_LIBRARY_PATH=/usr/local/qt5/lib/' >> ~/.bashrc 
+> does nothing good.  So don't.
 
 So how do we know that all of this works? Well, let's compile a demo that is included with this project in our `~/Sandbox` folder.
 
