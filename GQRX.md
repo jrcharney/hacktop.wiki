@@ -36,10 +36,15 @@ Let's start with a shopping list.
 #### The kinky world of adapter sexuality
 
 > Girls who are boys
+>
 > Who like boys to be girls
+>
 > Who do boys like they're girls
+>
 > Who do girls like they're boys
+>
 > Always should be someone, you really love
+>
 > -- "Girls and Boys" by Blur from *Parklife* (1994)
 
 The assembly instructions should be as they were in the order presented in the shopping list.  If you use heterosexual adapters (one side male the other side female, M-F) as opposed to homosexual adapters (M-M/F-F), make sure you're adapters are consistent.  When I made mine, it was in a heterosexual configuration, but I'm sure a homosexual configuration will work.  The SMA connector's sexes are switched.
