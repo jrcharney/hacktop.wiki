@@ -83,8 +83,9 @@ There are other instructions for SSL and SASL.  If you are using Freenode, you d
 
 Oh! One more thing, Free Node will ask you to identify yourself with a password with your since you already gave them a `username`.  Use this command to do it automatically everytime.
 
-`/set irc.server.freenode.command "/msg nickserv identify oobergoober"
-
+```
+/set irc.server.freenode.command "/msg nickserv identify oobergoober"
+```
 
 Other things to note:
 * Many commands can be comma separated
