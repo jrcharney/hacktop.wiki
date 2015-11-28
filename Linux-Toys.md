@@ -18,3 +18,23 @@ fortune-mod fortune-min librecode0
 ```
 fortune      # add -s for short fortunes!
 ```
+
+***
+
+## ddate
+
+ddate is a Discordian Calendar! FNORD!
+
+### Instalation
+
+```
+sudo apt-get install ddate
+```
+
+### Usage
+
+```
+ddate
+```
+
+> Careful! Don't run `dd`! It's not the same as `ddate`. It's much worse!
