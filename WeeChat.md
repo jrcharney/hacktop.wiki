@@ -88,7 +88,7 @@ Oh! One more thing, Free Node will ask you to identify yourself with a password 
 
 Other things to note:
 * Many commands can be comma separated
-* You can autojoin channels using `/set irc.server.freenode.autojoin "#raspberrypi,##rtlsdr" which is equivalent to running `/j #rasberrypi` and `/j ##rtlsdr`
+* You can autojoin channels using `/set irc.server.freenode.autojoin "#raspberrypi,##rtlsdr"` which is equivalent to running `/j #rasberrypi` and `/j ##rtlsdr`
 * You can blank an option by setting the value to `null`. (example: `/set irc.server.freenode.nicks null`)
 * You can create options by adding an option to then end of a server command.  I assume those will disappear if you set them to `null`. (example: `/set irc.server.freenode.dooble "dooble,dooble_de_doo"`)
 
