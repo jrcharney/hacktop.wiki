@@ -52,6 +52,11 @@ If that doesn't work, unplug the Wifi Dongle and Plug it back in.
 27. **Select a network.**
 28. **Enter the Wifi Password**
 
+### Actually Method 4 is OK.
+You can use Wicd Curses.  That concern about frequency scaling is if you are running your pi on a battery.  If you really want a text interface for wifi, I recommnd installing Wicd Curses.
+
+> TOOD: How?
+
 ## Do a firmware update!
 Probably the one thing everyone doesn't seem to bring up on most of their tutorials is a **FIRMWARE UPDATE**
 29. `sudo apt-get update && sudo apt-get upgrade`
