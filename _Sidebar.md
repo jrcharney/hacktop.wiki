@@ -5,7 +5,6 @@
    * [SD Card Formatting and Image Mounting](https://github.com/jrcharney/hacktop/wiki/Install-the-Software#sd-card-formatting-and-image-mounting)
 3. [Setup your Raspberry Pi](Setup your Raspberry Pi)
    * [Enable WiFi](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#enable-wifi)
-     * Wicd Curses
    * [Do a firmware update!](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#do-a-firmware-update)
 4. [Download the Missing Parts](Download the Missing Parts)
    * [Clone this repo](Git)
@@ -15,7 +14,8 @@
    * [Ruby](Ruby)
    * [CMake](CMake)
    * [Qt5](Qt)
-   * [fbterm](fbterm)
+   * [wicd-curses](wicd-curses)
+   * [fbterm](fbterm) (256 colors without X!)
 
 **Typical Utilities**
 
