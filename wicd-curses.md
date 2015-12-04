@@ -71,6 +71,8 @@ Then reboot using `sudo reboot`.
 
 Still no luck?  Try running `startx`.  `dhcpcd` might do something to make it run, like add a file I don't know about.  I'm not sure, but something happened after that to make it all work.  Regardless, when you leave `startx` and start in the console next time, everything works, even in `wicd-curses`.
 
+> OH COME ON! Still having trouble with this issue. Help me out.
+
 ## wavemon
 
 As I stated before, `wavemon` is a useful tool for checking the status of network signals.  Generally, you'll want to run this program as root to scan for networks when you press `F3`.
