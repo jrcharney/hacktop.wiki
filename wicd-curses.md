@@ -73,6 +73,8 @@ Still no luck?  Try running `startx`.  `dhcpcd` might do something to make it ru
 
 > OH COME ON! Still having trouble with this issue. Help me out.
 
+OK, how about this, after start up if things are running, reboot again and see if it works.  (Use `sudo wavemon`).  Yeah, this seems to be effective.  For some reason, it doesn't want to play nice the first time around. You got to give it another reboot to make things happen apparently.
+
 ## wavemon
 
 As I stated before, `wavemon` is a useful tool for checking the status of network signals.  Generally, you'll want to run this program as root to scan for networks when you press `F3`.
