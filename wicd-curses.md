@@ -39,6 +39,13 @@ sudo wavemon
 
 If you hit `F2` by default, you may notice nothing happening at all. Where's the fun hackery graph everybody talks about? For that, go to Preferences (`F7`) and on the Level Scales, toggle `Random signals` to the `On` setting, then select `Save configuration`.  After this the Info screen (`F1`) and Level histogram (`F2`) will start to look more exciting. 
 
+## horst
+
+> TODO: Write something about horst
+
 ## External Links
 * https://launchpad.net/wicd
 * http://blog.ubidots.com/setup-wifi-on-raspberry-pi-using-wicd
+* https://inconsolation.wordpress.com/tag/wireless/
+* https://github.com/uoaerg/wavemon
+* http://br1.einfach.org/tech/horst/
