@@ -1,0 +1,44 @@
+**wicd-curses** is an ncurses textual interface for managing networks.  It is my preferred network manager.  The default backend program for network managment on the Raspberry Pi 2 is `dhcpcd` which when `startx` is run, can be manipulated with the `dhcpcdui` widget that is in the upper right corner.  A lot of people like using the Gnome Network Manager.  I hate it!  If you must tinker with the Wi-Fi settings, use `dhcpcdui` or `wicd-curses`.
+
+## Installation
+I recommend getting the package from the Raspbian repository.  But install [Python](Python) first.  Much of the Wicd stuff uses Python.
+
+```
+sudo apt-get install wavemon wicd-cli wicd-curses
+```
+
+You may have noticed I added `wavemon` and `wicd-cli` to the list of things to install.  `wicd-cli` provides a command line interface for `wicd` in case `wicd-curses` fails.  `wavemon` offers an ncurses interface of the wifi connection, sort of like [htop](htop) does for processes.  Eventually, it would be nice to write up a little widget script to use with [tmux](tmux).
+
+Once it is installed, restart the computer in the text console.  If `startx` is launched at the beginning, this will be a problem.
+
+In some cases after restart, you may need to unplug and replug the Wi-Fi dongle to get it to pick up stuff.
+
+## Setting up Wi-Fi for a PSK network.
+
+For best security, your router (which is not your Raspberry Pi 2) should have a password set up that you know about enabled.  This feature is sometimes called the PSK (Password Security Key).  We will explain that set up here.
+
+1. `sudo wicd-curses` (The `sudo` part may be important.)
+2. If you don't see a list of networks, type `SHIFT+P` and make sure that on the General Settings tab, in the Network Interfaces, the Wireless Interface is set to `wlan0`.  Also worth making sure is making sure that on the External Programs tab, in the DHCP Client section, that `dhcpcd` is an available option and next to the selected option which should be `Automatic (recommended)`. Press `F10` to submit those settings.
+3. `SHIFT+R` to refresh the list of networks.  As I stated previously, if you don't see anything, you may want to unplug and replug in your Wi-Fi dongle, but close `wicd-curses` before you do this then reopen `wicd-curses`.
+4. Browse through the list of available networks using the up and down arrow keys and select the network you usually connect to using the right arrow key.  We need to configure this network to be used by default when we're around it.
+5. Scroll down the list of fields to select `[ ] Automatically connect to this network`, hit the spacebar to check the field so that it looks like this: `[X] Automatically connect to this network`
+6. Scroll down the type of encryption that is used.  It might not look like a field, but that row with the `vvv` in it is a drop down menu. Press the space bar to select the encryption type.  In most cases, it might be `WPA 1/2 (Passphrase)`. Scroll down to the option you need and press Enter.
+7. Scroll down the the `Key:` or `Preshared key:` field and enter your PSK.
+8. Press `F10` to submit these settings.
+9. Press `Shift+C` to connect to the selected network.
+
+> ERROR! wicd-curses crashes and won't reopen to let me fix the problem!  The solution: Reboot.  I rebooted it and it seem to accept the options when I started it up the second time around.
+
+## wavemon
+
+As I stated before, `wavemon` is a useful tool for checking the status of network signals.  Generally, you'll want to run this program as root to scan for networks when you press `F3`.
+
+```
+sudo wavemon
+```
+
+If you hit `F2` by default, you may notice nothing happening at all. Where's the fun hackery graph everybody talks about? For that, go to Preferences (`F7`) and on the Level Scales, toggle `Random signals` to the `On` setting, then select `Save configuration`.  After this the Info screen (`F1`) and Level histogram (`F2`) will start to look more exciting. 
+
+## External Links
+* https://launchpad.net/wicd
+* http://blog.ubidots.com/setup-wifi-on-raspberry-pi-using-wicd
