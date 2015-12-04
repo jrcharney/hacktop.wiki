@@ -53,7 +53,7 @@ If that doesn't work, unplug the Wifi Dongle and Plug it back in.
 28. **Enter the Wifi Password**
 
 ### Actually Method 4 is OK.
-You can use Wicd Curses.  That concern about frequency scaling is if you are running your pi on a battery.  If you really want a text interface for wifi, I recommend installing Wicd Curses.
+You can use Wicd Curses.  That concern about frequency scaling is if you are running your pi on a battery.  If you really want a text interface for wifi, I recommend installing [wicd-curses](wicd-curses).
 
 ```
 $ sudo apt-get install wicd-curses
@@ -70,5 +70,6 @@ Probably the one thing everyone doesn't seem to bring up on most of their tutori
 Proceed to [Download the Missing Parts &raquo;](Download the Missing Parts)
 
 ## External sources
-https://www.raspberrypi.org/documentation/configuration/raspi-config.md
-https://www.raspberrypi.org/documentation/configuration/config-txt.md
+* https://www.raspberrypi.org/documentation/configuration/raspi-config.md
+* https://www.raspberrypi.org/documentation/configuration/config-txt.md
+* http://blog.ubidots.com/setup-wifi-on-raspberry-pi-using-wicd
