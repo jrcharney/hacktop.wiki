@@ -29,6 +29,48 @@ For best security, your router (which is not your Raspberry Pi 2) should have a 
 
 > ERROR! wicd-curses crashes and won't reopen to let me fix the problem!  The solution: Reboot.  I rebooted it and it seem to accept the options when I started it up the second time around.
 
+## wicd-cli
+
+If `wicd-curses` isn't playing nicely, try `wicd-cli`.  `wicd-cli` is a scriptable command-line only "client" for `wicd`.
+
+While most of the properties I would still recommend using `wicd-curses` to use for setting, if `wicd-curses` is being cantankerous, you can try using these commands.
+
+```
+# Scan for wireless networks
+$ sudo wicd-cli -y -S
+# See the list of wireless networks that -y -S found.  Their position will remain static unless you run -y -S again.
+$ sudo wicd-cli -y -l
+# Do both a -y -S and -y -l at the same time.
+$ sudo wicd-cli -y -S -l
+# From the list of networks found, use the index from that list (in the # column) see details about a network connection.
+# Assume 3 is the third item on the list.
+$ sudo wicd-cli -y -n 3 -d
+# Connect to the third network on the list.
+$ sudo wicd-cli -y -n 3 -c
+# Do a combination of those last two commands.
+$ sudo wicd-cli -y -n 3 -d -c
+```
+
+If none of that still works, edit `/etc/wpa_supplicant/wpa_supplicant.conf`.
+
+```
+sudo vim /etc/wpa_supplicant/wpa_supplicant.conf
+```
+
+Add this to the end and make sure you don't make any spelling errors.
+
+```
+network={
+        ssid="yournetwork"
+        psk="yournetworkpassword"
+        key_mgmt=WPA-PSK
+        }
+```
+
+Then reboot using `sudo reboot`.
+
+Still no luck?  Try running `startx`.  `dhcpcd` might do something to make it run, like add a file I don't know about.  I'm not sure, but something happened after that to make it all work.  Regardless, when you leave `startx` and start in the console next time, everything works, even in `wicd-curses`.
+
 ## wavemon
 
 As I stated before, `wavemon` is a useful tool for checking the status of network signals.  Generally, you'll want to run this program as root to scan for networks when you press `F3`.
