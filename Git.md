@@ -2,6 +2,19 @@
 
 Git is what powers this website.  There are alternatives like [Mercurial](Mercurial), Subversion, and Concurrent Subversion System (CVS), however Git is currently the king at the moment.
 
+## Sorry, no add-apt-repository
+
+One of the many things that grinds my gears about any Linux repository is that sometimes the software that should be installed that is stable and won't break anything else if in install it is never installed because the folks who wrote the script to fetch packages never get them from new sources.
+
+Sadly, Raspbian happens to be one of those distros as it's version of [apt-get](apt) doesn't come with `add-apt-repository`.  If it had, these are the instructions I would have gave for downloading the most recent stable version of Git. (A must have that I'll just have to figure out some other time.)  You still have git, by the way, just not a better nicer version of it.
+
+```
+$ sudo add-apt-repository ppa:git-core/ppa
+$ sudo apt-get update
+$ sudo apt-get install git
+$ git --version                                  # git version 2.6.4
+```
+
 ## Setting Up Git
 Installing Git has pretty much been done for you on most Debian or Fedora based Linux distro.  All that really needs to be done is the set up for a `.gitconfig` file in your home directory.
 
@@ -60,3 +73,5 @@ TODO: Can I also change the name of a project?
 ## External links
 * https://git-scm.com/
 * http://try.github.com/ - Learn Git
+* http://tecadmin.net/install-git-on-ubuntu/
+* https://launchpad.net/~git-core/+archive/ubuntu/ppa
