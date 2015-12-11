@@ -1,8 +1,15 @@
+> **THIS ARTICLE IS NOT COMPLETE.** Sadly I had interest in finishing it, but I need to evaulate where I need to fix this. BRB.
+
 > **BATTERIES NOT INCLUDED!** This project will requires some hardware.  It's easy to get. 
 
 **GQRX** is the **Software Defined Radio** (SDR) program that [Linux](Linux) users use.  Windows users have a nicer program called SDR# ("SDR Sharp"), but a lot of people write a lot of open source code for SDR programs, which makes GQRX the program to use.
 
 This article will also cover **GNURadio** which is a requirement of GQRX.  If you haven't installed [Qt5](Qt), please see the instructions for that too.
+
+It should be noted that this project will **NOT** allow you to broadcast, just listen. If you want to broadcast, which these instructions will not provide the instructions for broadcasting, get a license to broadcast.
+
+> **LEGAL WARNING!** Do not use abuse these instructions to eavesdrop on private networks, military satellites, or pirate cable TV broadcasts.  As tempting as that last one might sound, there are laws against all of that.  These instructions are meant to be used for public networks like police radio or airport tower broadcasts.  You know. Stuff your tax dollars pay for that the law says that you have the right to listen into, just don't abuse the information that is aired to wreck stuff or steal from others, because that's wrong to begin with.  Heck, that's probably why everything is on an 800 MHz system and hecka-expensive.  Recording conversations without consent or letting all the parties you are spying on know about it is illegal.  Tapping into the military satellites intentionally is a trip to federal pound-me-in-the-ass prison, so use an app that tracks the position of satellites so you don't intercept them.  And of course, tapping into copyright satellite broadcasts is illegal.  On the other hand, if any of that stuff belongs to Comcast, screw them.  Especially since they've been breaking alot of laws lately against customers.  (Remember, the guys who run the FCC are the same rotten people who run the Broadcast Industry.  They are in office for their own selfish intentions not to serve the American public like they are supposed to.  Why else do you think it took an extra FIVE YEARS for smart phones to get to consumers?  Android scared the hell out of Apple.  You can't stop technology!  Doing so is by far more egregious than anything a hacker could ever do!
+
 
 ## Hardware Requirements!
 SDR requires an SDR dongle. (Yes, laugh. get it out of your system.)  The best part is that it only cost about $20.  So if you though buying a Raspberry Pi was a steal, this will also saitisfy your need to pinch pennies too!
@@ -53,14 +60,14 @@ I figure this would be important if you ended out buying a homosexual adapter an
 
 Regardless of how you put it together, be consistent.
 
-#### Enough of the Freud, let's get the instructuions.
+#### Enough of the Freud, let's get the instructions.
 
 1. Plug the USB extension cord into the the USB plug on the Pi.
 2. Plug the SDR's USB into the USB extension cord.
 3. Plug the MCX-SMA adapter plug into the SDR's MCX port.  The adapter's MCX side must be male.
 4. Screw the MCX-SMA adapter and the SMA-BNC adapter together at the SMA port and plug.  It doesn't matter what sex they are so as long as one is male and one is female.
 5. Screw the antenna with the BNC connector onto the SMA-BNC adapter.  The adapters's BNC side must be male as the antenna's side more than likely will be female.
-6. Stick a piece of rough side industrial Velcro to the back of the SDR. (The back is the side that will stick to the soft side of the Velcro on the lid.)  Remember: Softside should go on the lid of the lapdock. Also, Antenna points UP!
+6. Stick a piece of rough side industrial Velcro to the back of the SDR. (The back is the side that will stick to the soft side of the Velcro on the lid.)  Remember: Soft side should go on the lid of the lapdock. Also, Antenna points UP!
 7. Wrap a couple pieces of Velcro strap around antenna. Rough side out.  Do not use any adhesive!
 8. Wrap a piece of Velcro strap around the USB extension cable.  This will keep the cable stable and from moving around.
 9. Stick the entire thing to the back of the lapdock.
@@ -72,8 +79,11 @@ Now, onto the Software!
 ## GNU Radio
 Assuming you have Qt5 installed, and the other stuff that that requires we can install GNURadio.
 
-Most people recommend the binary installation `sudo apt-get install gnuradio`).  However, because I want to do some more specialized stuff with SDR, we
+Most people recommend the binary installation `sudo apt-get install gnuradio`).  However, because I want to do some more specialized stuff with SDR, such as decrypting encrypted signals, which is legal if you are trying to listen to police radio, not so much if you are breaking into military stuff which I do not advocate and will get you a visit from the Federal Government even if you do so by accident. (I checked with someone who works in the military.  They already know about that and [they'd really rather you didn't touch their stuff](https://www.youtube.com/watch?v=AVtTLRKQNWQ).)
 
+OK, enough with the chit-chat!  Let's get coding.
+
+As attractive as [PyBombs](http://gnuradio.org/redmine/projects/pybombs/wiki) and 
 
 ## GQRX 
 GQRX provides a graphical user interface for GNU Radio.  This is the part that requires the Qt5 install.
@@ -85,5 +95,7 @@ GQRX provides a graphical user interface for GNU Radio.  This is the part that r
 
 ## External Links
 * http://gqrx.dk/
-
+* http://gnuradio.org/
+* https://github.com/gnuradio/gnuradio
 * http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGRFromSource
+* http://gnuradio.org/redmine/projects/gnuradio/wiki/BuildGuide
