@@ -125,6 +125,22 @@ TODO: Explain what at gem is.
 * less
 * commonjs
 
+## Github Pages
+
+OK, so you want to tinker with Github pages.  Browser aside, this shout still be possible.  The Github and Jekyll guys came up with a gem that installs all the ruby stuff you need for doing that.  It comes with Coffescript, Sass, Yaml, and a bunch of other gems.  But for some reason it didn't come with Haml
+
+Simly just run this command in bash.
+
+```
+gem install github-pages
+```
+
+Alternatively, add this line to your project's Gemfile.
+
+```
+gem 'github-pages'
+```
+
 ## See Also
 * [Ruby on Rails](Ruby on Rails)
 * [JRuby](JRuby)
@@ -144,8 +160,6 @@ TODO: Explain what at gem is.
 * http://www.ruby-doc.org/
 * https://rubygems.org/
 * http://jruby.org/
-* http://jekyllrb.com/
-* http://jekyllrb.com/docs/deployment-methods/
 * https://github.com/sstephenson/rbenv
 * https://github.com/sstephenson/ruby-build
 * http://typicalrunt.me/2015/01/07/installing-rbenv-on-raspberry-pi/
@@ -154,3 +168,12 @@ TODO: Explain what at gem is.
 * http://rubyonrails.org/
 * https://github.com/wayneeseguin/rvm
 * https://github.com/carlhuda/janus
+
+## Github pages/Jekyll links
+* http://jekyllrb.com/
+* http://jekyllrb.com/docs/deployment-methods/
+* https://github.com/jekyll/jekyll
+* https://github.com/jekyll/jekyll-coffeescript
+* https://github.com/noct/jekyll-sass
+* https://github.com/samvincent/jekyll-haml
+* https://github.com/zroger/jekyll-less
