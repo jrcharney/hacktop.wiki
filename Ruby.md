@@ -44,7 +44,7 @@ The current stable as of November 2015 is Ruby 2.2.3. So let's install that.
 ```
 $ rbenv install 2.2.3 --verbose
 ```
-Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on.
+Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on. Also, if there are binary packages missing, install those `rbenv` will tell you which ones are missing. Be sure to `sudo apt-get install` them.
 
 > **Update:** I think I should have run `rbenv rehash` after this step.  Not sure if that would have made a difference.  If it doesn't continue on with the rest of this section.  Be sure to `rbenv rehash` after you install a new version or Ruby or JRuby or if you install any new Gems.
 
@@ -127,9 +127,9 @@ TODO: Explain what at gem is.
 
 ## Github Pages
 
-OK, so you want to tinker with Github pages.  Browser aside, this shout still be possible.  The Github and Jekyll guys came up with a gem that installs all the ruby stuff you need for doing that.  It comes with Coffescript, Sass, Yaml, and a bunch of other gems.  But for some reason it didn't come with Haml
+OK, so you want to tinker with Github pages.  Browser aside, this shout still be possible.  The Github and Jekyll guys came up with a gem that installs all the ruby stuff you need for doing that.  It comes with Coffescript, Sass, Yaml, and a bunch of other gems.  But for some reason it didn't come with Haml or Bundler.
 
-Simly just run this command in bash.
+Simply just run this command in Bash.
 
 ```
 gem install github-pages
@@ -138,8 +138,26 @@ gem install github-pages
 Alternatively, add this line to your project's Gemfile.
 
 ```
-gem 'github-pages'
+$ gem 'github-pages'
 ```
+
+As I previously stated, Bundler does not come with the 'github-pages' gems.  I'd recommend installing it to manage your gems.
+
+```
+$ gem install bundler
+$ bundle init                           # Creates the Gemfile file.
+$ echo 'gem "rspec"' >> Gemfile         # Adds the rspec gem to the gem file.
+$ bundle install                        # Creates the Gemfile.lock file.
+$ bundle exec rspec                     # Execute (run) rspec
+```
+
+Of course, you will need to add the `Gemfile` and `Gemfile.lock` to your github repo.
+
+```
+git add Gemfile Gemfile.lock
+```
+
+As usual, `commit` then `push`.
 
 ## See Also
 * [Ruby on Rails](Ruby on Rails)
@@ -177,3 +195,5 @@ gem 'github-pages'
 * https://github.com/noct/jekyll-sass
 * https://github.com/samvincent/jekyll-haml
 * https://github.com/zroger/jekyll-less
+* https://github.com/bundler/bundler/
+* http://rspec.info/
