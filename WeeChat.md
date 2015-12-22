@@ -8,6 +8,31 @@ The biggest advantage of WeeChat over IRSSI is that WeeChat not only supports pl
 ## Installing Weechat
 Weechat requires [CMake](Cmake),[libgcrypt, GnuTLS](Security Stuff) to install. Ideally, you should install [Python](Python) and [Ruby](Ruby) first too if you want to tinker with plugins.
 
+### Binaries Method (recommended).
+
+Evidently, I hadn't though about installing WeeChat using the `deb` method, which is used by `apt-get`.  It crossed my mind when I was working with Linux Mint on another computer and saw that Weechat had their own method to installing binaries.  I'll need to write a page to remind myself to look for PPA files (assuming Raspbian supports that sort of thing) before diving head first into the binary territory.
+
+```
+$ sudo apt-get install pkg-config libncursesw5-dev libcurl4-gnutls-dev zlib1g-dev libgcrypt20-dev libgnutls28-dev
+$ sudo apt-get install apt-transport-https
+$ sudo apt-key adv --keyserver keys.gnupg.net --recv-keys 11E9DE8848F2B65222AA75B8D1820DB22A11534E
+$ sudo bash -c "echo 'deb https://weechat.org/raspbian jessie main' >/etc/apt/sources.list.d/weechat.list"
+$ sudo bash -c "echo 'deb-src https://weechat.org/raspbian jessie main' >>/etc/apt/sources.list.d/weechat.list"
+$ sudo apt-get update
+$ sudo apt-get install weechat-curses weechat-plugins
+```
+
+`weechat-plugins` is optional, but highly recommended.  Because the current version of Raspbian came with a version of [Ruby](Ruby), there is a good chance that the version that you installed will likely be ignored in favor of the version that is in the Debian Jessie repo. In a perfect world, Matz would learn how to create a `/etc/apt/sources.list.d/ruby.list` file such that updating ruby would be easy rather than having to put up with RVM or Rbenv.
+
+# Alternatively for the development version, use this as the last line above instead.  I don't recommend doing this unless you plan on doing something with it.  Theirs also a source repo but I'm not going to post that here.
+
+```
+$ sudo apt-get install weechat-devel-curses weechat-devel-plugins
+```
+
+### Source method
+Initially, I had done it this way, but now I recommend the binary instructions.  This way does include some plugin features.
+
 ```
 $ sudo apt-get install pkg-config libncursesw5-dev libcurl4-gnutls-dev zlib1g-dev libgcrypt20-dev libgnutls28-dev
 $ cd ~/Software
@@ -133,3 +158,4 @@ Other things to note:
 * https://github.com/weechat/weechat
 * https://wiki.archlinux.org/index.php/WeeChat
 * https://weechat.org/files/doc/devel/weechat_quickstart.en.html
+* https://weechat.org/download/debian/#instructions
