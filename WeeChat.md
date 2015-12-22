@@ -24,7 +24,7 @@ $ sudo apt-get install weechat-curses weechat-plugins
 
 `weechat-plugins` is optional, but highly recommended.  Because the current version of Raspbian came with a version of [Ruby](Ruby), there is a good chance that the version that you installed will likely be ignored in favor of the version that is in the Debian Jessie repo. In a perfect world, Matz would learn how to create a `/etc/apt/sources.list.d/ruby.list` file such that updating ruby would be easy rather than having to put up with RVM or Rbenv.
 
-> Alternatively for the development version, use this as the last line above instead.  I don't recommend doing this unless you plan on doing something with it.  Theirs also a source repo but I'm not going to post that here.
+Alternatively for the development version, use this as the last line above instead.  I don't recommend doing this unless you plan on doing something with it.  Theirs also a source repo but I'm not going to post that here.
 
 ```
 $ sudo apt-get install weechat-devel-curses weechat-devel-plugins
