@@ -14,7 +14,7 @@ $ screenfetch
 
 ```
 $ cd ~/Software
-$ git clone * https://github.com/KittyKatt/screenFetch
+$ git clone https://github.com/KittyKatt/screenFetch
 $ cd screenFetch
 $ sudo ln -s ./screenfetch-dev /usr/local/bin/screenfetch 
 $ screenfetch
