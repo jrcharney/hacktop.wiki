@@ -30,3 +30,4 @@ $ screenfetch
 
 ## External links
 * https://github.com/KittyKatt/screenFetch
+* https://tuxtweaks.com/2013/12/install-screenfetch-linux/
