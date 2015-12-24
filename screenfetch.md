@@ -6,6 +6,7 @@ There are two ways to install `screenfetch` on Raspbian.
 ### The binaries method (recommended)
 
 ```
+$ sudo apt-get install scrot lsb-release
 $ sudo apt-get install screenfetch
 $ screenfetch
 ```
@@ -13,6 +14,7 @@ $ screenfetch
 ### The source method
 
 ```
+$ sudo apt-get install scrot lsb-release
 $ cd ~/Software
 $ git clone https://github.com/KittyKatt/screenFetch
 $ cd screenFetch
@@ -22,6 +24,7 @@ $ screenfetch
 
 ## See Also
 * [Scrot](Scrot)
+* [lsb_release](lsb_release)
 * [Archey](Archey)
 * The `uname -a` command.
 
