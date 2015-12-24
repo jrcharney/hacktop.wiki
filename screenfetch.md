@@ -7,6 +7,7 @@ A popular application, particularly among the ricing and demoscene communities i
 
 ```
 $ sudo apt-get install screenfetch
+$ screenfetch
 ```
 
 ### The source method
@@ -15,9 +16,14 @@ $ sudo apt-get install screenfetch
 $ cd ~/Software
 $ git clone * https://github.com/KittyKatt/screenFetch
 $ cd screenFetch
-$ ./screenfetch-dev
-
+$ sudo ln -s ./screenfetch-dev /usr/local/bin/screenfetch 
+$ screenfetch
 ```
+
+## See Also
+* [Scrot](Scrot)
+* [Archey](Archey)
+* The `uname -a` command.
 
 ## External links
 * https://github.com/KittyKatt/screenFetch
