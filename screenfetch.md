@@ -1,7 +1,7 @@
 A popular application, particularly among the ricing and demoscene communities is an app called **screenfetch**. Screenfetch allows you to neatly, and stylishly view the information about your computer system with an ASCII art logo of your distro as well.
 
 ## Installation
-* There are two ways to install `screenfetch` on Raspbian.
+There are two ways to install `screenfetch` on Raspbian.
 
 ### The binaries method (recommended)
 
