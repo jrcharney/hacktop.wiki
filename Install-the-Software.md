@@ -4,7 +4,7 @@
 
 Also, I still haven't done any cross compiling work. So don't take any of my advice on Cross Compiling just yet.
 
-Click here for the TLDR version of these instructions.
+**[Click here](Install the Software#tldr) for the TLDR version of these instructions.**
 
 ***
 
