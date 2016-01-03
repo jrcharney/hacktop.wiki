@@ -4,6 +4,7 @@
 
 Also, I still haven't done any cross compiling work. So don't take any of my advice on Cross Compiling just yet.
 
+Click here for the TLDR version of these instructions.
 
 ***
 
@@ -190,7 +191,67 @@ where `kodos_linux_armhf-20150121.img` is the name of the image file you created
 
 If it works when plug it in, there should be what looks like a file system set up on the device.
 
-If you are read to move on to the next step: [**Setup your Raspberry Pi &raquo;**](Setup your Raspberry Pi)
+**If you are read to move on to the next step: [**Setup your Raspberry Pi &raquo;**](Setup your Raspberry Pi)**
+
+> Not sure if it will make a difference in performance, but try to put the MicroSD Card into the MicroSD-to-SD adapter.  Maybe it is the MicroSD card reader on my computer, but for some reason the SD reader runs faster. 
+
+## TLDR
+
+* Install `pv` to see what's going on.
+* Do a `sudo echo` before any `dd | pv | dd` command.
+* You might want to do this in a terminal multiplexer `tmux` such that the longer steps are done at the same time.
+
+```
+# 1. Go to https://www.raspberrypi.org/downloads/raspbian/
+# 2. Get the latest stable image. It will take about 15 minutes to download.
+#    It will likely download faster if you get it via torrent.
+#    I really wanted to share curl instructions, but everytime I did that it sucked.
+# 3. Once it is downloaded, if you did it via zip file do this command.
+unzip 2015-11-21-raspbian-jessie.zip
+
+# 4. While that's going on, in another terminal do the formatting.
+# 5. Display the list of drives.
+df -hT
+
+# 6. Insert MicroSD card into the slot.  If a window opens, close it.
+df -hT
+
+# 7. unmount the new drive and any of its partitions that weren't there 
+#    the first time we ran `df -hT`, in which our example is /dev/sdd
+sudo umount /dev/sdd*
+
+# 8. Format the card before buring the image. Using the command below.
+#    Block sectors (`bs`) can be high. If you get a message stating 
+#    it is a read-only file system, take the card out and go back to step 5.
+#    This will take about 90 minutes even at its highest speed.
+sudo echo ""; sudo dd if=/dev/zero bs=1G | pv | sudo dd of=/dev/sdd bs=1G
+
+# 9.  When the you see this message show up
+#	dd: error writing ‘/dev/sdd’: No space left on device
+#     Don't do anything until the rest of the message shows up.
+#     It should look something like this for a 64 GB card.
+#	0+477121 records in
+#	0+477120 records out
+#	62537072640 bytes (63 GB) copied, 5462.24 s, 11.4 MB/s
+#	58.2GB 1:31:02 [10.9MB/s]
+#     When that shows up, you must run the `sync` command next
+sync
+
+# 9. Remove the card from the SD slot and put it back in.
+#    If a window doesn't pop up that's OK.
+#    If `df -hT` or `ls -l /dev/sdd*` don't show anything, that's OK too.
+#    Everything should go back to working normally once we finish this next part.
+#    If not, you can restart the computer later when you are done.
+
+# 10. When the image is done downloading ad the disk is formatted,
+#     we can burn (mount) the image to the microSD card.
+#     Block sizes are much smaller now.
+sudo echo ""; sudo dd if=2015-11-21-raspbian-jessie.img bs=4M | pv | sudo dd of=/dev/sdd bs=4M
+
+# 11. Sync, remove, and plug it into the raspberry pi.
+#     Proceed to the next page of the full instructions if you are doing a Rasbpian install.
+sync
+```
 
 ## Backing up your system.
 `dd` may be a dangerous command but it is also an important command to use.
