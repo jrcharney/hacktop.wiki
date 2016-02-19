@@ -12,6 +12,9 @@ $ apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadl
 ```
 
 ## Install ruby
+
+> **UPDATE**. Ignore what I said about rbenv.  It doesn't make ruby visible to any application like [Weechat] that could use it for plugins. **THIS SECTION WILL NEED A REWRITE!**
+
 In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).
 
 First let's install [rbenv](https://github.com/sstephenson/rbenv)
