@@ -15,8 +15,33 @@ $ apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadl
 
 > **UPDATE**. Ignore what I said about rbenv.  It doesn't make ruby visible to any application like [Weechat] that could use it for plugins. **THIS SECTION WILL NEED A REWRITE!**
 
-In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).
+In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).  However rbenv is just as bad.  The whole "shims" system is a sham.  You try to install other software like [weechat] plugins and it will try to install Debian/Ubuntu/Linux Mint/Raspbian's really old version of Ruby (1.9.3) Never mind that as of this last update Ruby's latest stable is 2.3.0.
 
+This leaves us with [chruby](https://github.com/postmodern/chruby) as the Ruby manager. It's also important to note that [ruby-install](https://github.com/postmodern/ruby-install), the installer that complements `chruby` is decoupled and separate from chruby, so we will need to install that too.
+
+I'm not sure why the postmodern guys would suggest doing a download of a `.zip` file when it is so much easier just to CLONE IT and do a `git pull` for upgrades later!  
+
+So we're going to tweak those instructions.
+
+```
+$ cd ~/Software
+$ git clone https://github.com/postmodern/chruby
+$ git clone https://github.com/postmodern/ruby-install
+$ cd chruby
+$ sudo make install
+$ cd ..
+$ cd ruby-install
+$ sudo make install
+$ ruby-install --latest ruby              # 2.3.0, installs to /home/pi/.rubies alon gwith the other things
+# INSTALL EVERYTHING ELSE AS GEMS!
+```
+
+```
+$ ruby-install --latest jruby             # 9.0.5.0, also install the oracle version of java to replace icedtea
+$ ruby-install --latest rbx               # 3.14, install rubinus
+```
+
+** DON NOT LISTEN TO ANYTHING BE LOW THE LINE IT WILL BE DELETED **
 First let's install [rbenv](https://github.com/sstephenson/rbenv)
 
 ```
@@ -180,7 +205,11 @@ As usual, `commit` then `push`.
 * http://tryruby.org/
 * http://www.ruby-doc.org/
 * https://rubygems.org/
+* https://github.com/postmodern/chruby
+* https://github.com/postmodern/ruby-install
 * http://jruby.org/
+* http://rubinius.com/
+* https://github.com/rubinius/rubinius
 * https://github.com/sstephenson/rbenv
 * https://github.com/sstephenson/ruby-build
 * http://typicalrunt.me/2015/01/07/installing-rbenv-on-raspberry-pi/
