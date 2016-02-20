@@ -32,55 +32,23 @@ $ sudo make install
 $ cd ..
 $ cd ruby-install
 $ sudo make install
-$ ruby-install --latest ruby              # 2.3.0, installs to /home/pi/.rubies alon gwith the other things
+$ ruby-install ruby 2.3.0              # Using "--latest" is useless! Be literal with the version! Installs to /home/pi/.rubies along with the other things
+$ chruby 2.3.0                           # Set ruby to this version to use manually
+$ echo "ruby-2.3.0" > ~/.ruby-version    # Set ruby to this version to use automatically
+$ sudo reboot                            # Confirm the changes made by chruby
 # INSTALL EVERYTHING ELSE AS GEMS!
 ```
 
+**DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL**
+
+If you using [Java] with Ruby using jRuby, I highly recommend you install ORACLE'S VERSION of Java, not OpenJDK.  Oracle's is more up to date.  But if you do it using `ruby-install`, it will not stop, not even with CTRL+C and try to install the older OpenJDK from Raspbian.  You'll need to CTRL+Z then open `htop` to kill the 'apt-get' process, and then delete all the latest items that were recorded in `/var/log/apt/history.log` with `sudo apt-get remove` to roll back the stuff you didn't want to install in the first place.
 ```
 $ ruby-install --latest jruby             # 9.0.5.0, also install the oracle version of java to replace icedtea
 $ ruby-install --latest rbx               # 3.14, install rubinus
 ```
 
-** DON NOT LISTEN TO ANYTHING BE LOW THE LINE IT WILL BE DELETED **
-First let's install [rbenv](https://github.com/sstephenson/rbenv)
-
-```
-$ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
-$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
-$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-# If you use zsh, add the same `export` and `eval` commands to ~/.zshrc.
-# I'm more of a bash user. but I still did that anyway.
-$ exit                                                  # close the terminal and reopen it
-```
-
-When open the terminal up again, check the `$PATH`.  You might notice `/home/pi/.rbenv/shims:/home/pi/.rbenv/bin` added to the path.  You might also notice that when you type `type rbenv` it returns `rbenv is a function` on the first line and a description of the code.
-
-We'll now want to install [ruby-build](https://github.com/sstephenson/ruby-build).  We'll do this a rbenv plugin.
-
-```
-$ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
-```
-
-Let's see a list of the available Ruby versions.
-
-```
-$ rbenv install --list
-```
-
-The current stable as of November 2015 is Ruby 2.2.3. So let's install that.
-
-```
-$ rbenv install 2.2.3 --verbose
-```
-Ruby versions will be installed into a directory of the same name under `~/.rbenv/versions`.  In our case, it will be `~/.rbenv/versions/ruby-2.2.3`.  This step will likely take an hour or two at most.  Add the `--verbose` argument so we can see what is going on. Also, if there are binary packages missing, install those `rbenv` will tell you which ones are missing. Be sure to `sudo apt-get install` them.
-
-> **Update:** I think I should have run `rbenv rehash` after this step.  Not sure if that would have made a difference.  If it doesn't continue on with the rest of this section.  Be sure to `rbenv rehash` after you install a new version or Ruby or JRuby or if you install any new Gems.
-
-When it's done check which `ruby` and `irb` are used.
-
-```
 $ which ruby
-/home/pi/.rbenv/shims/ruby
+/home/pi/.rubies/ruby-2.3.0/bin/ruby
 $ which irb
 /home/pi/.rbenv/shims/irb
 $ ruby --version
