@@ -1,5 +1,7 @@
 > TODO: Expand this article
 
+> **UPDATE**: Yeah, that really wasn't working out.  Using the [i3] window manager and [urxvt] seems to be the better deal.
+
 *fbterm* or Frame Buffer Terminal is a terminal that is usually uses by multilanguage support with some other program called fcitx.  However, it also provides 256 terminal color support AND you can add a background image.
 
 ## Installation
