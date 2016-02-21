@@ -21,7 +21,7 @@ This leaves us with [chruby](https://github.com/postmodern/chruby) as the Ruby m
 
 I'm not sure why the postmodern guys would suggest doing a download of a `.zip` file when it is so much easier just to CLONE IT and do a `git pull` for upgrades later!  
 
-So we're going to tweak those instructions.
+So we're going to tweak those instructions.  We're also going to do what we can to make the newer version of 
 
 ```
 $ cd ~/Software
@@ -32,16 +32,23 @@ $ sudo make install
 $ cd ..
 $ cd ruby-install
 $ sudo make install
-$ ruby-install ruby 2.3.0              # Using "--latest" is useless! Be literal with the version! Installs to /home/pi/.rubies along with the other things
+$ sudo ruby-install --system ruby 2.3.0  # See the note below about this step.
 $ chruby 2.3.0                           # Set ruby to this version to use manually
 $ echo "ruby-2.3.0" > ~/.ruby-version    # Set ruby to this version to use automatically
 $ sudo reboot                            # Confirm the changes made by chruby
 # INSTALL EVERYTHING ELSE AS GEMS!
 ```
 
+It appears `ruby-install` still has some issues. Namely, using `--latest` is useless! If you use `--latest` it will install the oldest version of the newer Ruby versions can install rather than the newest version that you wanted. **Be literal with the version!** The second point about this step is that it will install any version of ruby to `/home/pi/.rubies/` along with the other things.  This is OK if you are developing for Ruby, but if you are trying to upgrade from 1.9.3, and tell all the future software to use the newer version of ruby, you will need to use the `--system` arugment to put this newer version in `/usr/local/` where it will override the 1.9.3. version in `/usr/`, assuming that in your `$PATH` variable, `/usr/local/bin` appears before `/usr/bin`, which it should!  If you don't use the `--system` variable, it will add to the path `/home/pi/.rubies/2.3.0/bin` before `/usr/local/bin` and `/usr/bin`.  If you use the `--system` variable, you might need to use `sudo` before `ruby-install`.
+
+We can't remove the older version of Ruby (1.9.3) because of the stuff that Raspbian depends on it, but we can trick it into using a newer version.  Hopefully **DEBIAN** will come to its senses as this is a problem that effects Ubuntu and Linux Mint as well.  So if you are installing `ruby` with the chruby/ruby-install setup,  you'll defintely want to use `sudo ruby-install`.
+
 **DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL**
 
 If you using [Java] with Ruby using jRuby, I highly recommend you install ORACLE'S VERSION of Java, not OpenJDK.  Oracle's is more up to date.  But if you do it using `ruby-install`, it will not stop, not even with CTRL+C and try to install the older OpenJDK from Raspbian.  You'll need to CTRL+Z then open `htop` to kill the 'apt-get' process, and then delete all the latest items that were recorded in `/var/log/apt/history.log` with `sudo apt-get remove` to roll back the stuff you didn't want to install in the first place.
+
+> **WARNING** DON'T FOLLOW ANY OF THE INSTRUCTIONS BELOW THIS BOX! I'm still writing up some better stuff. 2/20/16
+
 ```
 $ ruby-install --latest jruby             # 9.0.5.0, also install the oracle version of java to replace icedtea
 $ ruby-install --latest rbx               # 3.14, install rubinus
