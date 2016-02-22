@@ -1,4 +1,5 @@
-Welcome to the exciting world of the Raspberry Pi Hacktop.  OK, maybe it's that excting. 
+Welcome to the exciting world of the Raspberry Pi Hacktop.  OK, maybe it's not that exciting. 
+
 # How to build a Pi Hacktop
 ## Introduction
 For I time I used an Odroid U3, but when that burned out, I decided to stick with using Raspberry Pis.  This current set of instructions is for the Raspberry Pi 2, which will also work for the older Raspberry Pi B+.  For the Raspberry Pi B, which is older than those two, a bit of modification will be required.
@@ -6,7 +7,8 @@ For I time I used an Odroid U3, but when that burned out, I decided to stick wit
 The Raspberry Pi 2 is quad core where previously the Pi B+ and Pi B were single core.  The Pi B+ is a bit more powerful than the Pi B and added a couple more USB ports.  The shape of the Pi B+ was inherited to the Pi 2 which makes the enclosure for the Pi B+ forward compatible with the Pi 2.
 
 ## What you'll need for this project
-Note: Currencies are in US Dollars. Prices may vary depending on vender. YMMV.
+
+> **Note:** Currencies are in US Dollars. Prices may vary depending on vender. YMMV.
 
 * **Raspberry Pi 2 or B+** - This will cost about $25 to $35 depending on where you get it. If you have a Pi B, you can still construct the hacktop.
 * **A Raspberry Pi 2/B+ enclosure** - Likely $5 to $8. The enclosures for the Pi 2 and the Pi B+ are compatible with each other. If you have a Pi B, then Pi B enclosure.
@@ -21,7 +23,7 @@ Note: Currencies are in US Dollars. Prices may vary depending on vender. YMMV.
 * **10 to 12 inch HDMI male (HDMI type A male) to microHDMI female (HDMI type D female) cable.** We will call this cable **"Cable B"**. (See note below.)
 * **6 to 8 inch microUSB male to USB male (USB male A) cable.**  We will call this cable **"Cable C"**. (See note below.)
 
-TOOD: Add links.
+TODO: Add links.
 
 The last three items on this list will be hard to find, but it is important that you do not go on to eBay to get them.  With things like ["Rubber Duck"](https://hakshop.myshopify.com/collections/usb-rubber-ducky/products/usb-rubber-ducky-deluxe) devices that could easily be embedded into questionable products, most of them becoming more Chinese in origin, especially for computers, as a security caution, it would be best to stick with a reputable dealer either in the United States or within your own country. (Assuming your country isn't being a jerk about electronic privacy.  A trip to [EFF.org](https://eff.org/) might help.)  I'm trying to think of where is a good spot to get these items.
 
