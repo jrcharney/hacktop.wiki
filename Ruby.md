@@ -1,6 +1,6 @@
 **Ruby** is a is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
 
-You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.2.3 as of 11/22/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
+You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.3.0 as of 12/25/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
 
 ## Prerequirements
 > **WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
@@ -8,7 +8,7 @@ You may have noticed that like with [Python](Python) that Ruby was installed on 
 Use `apt-get` to make sure the following components are installed.
 
 ```
-$ apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
+$ sudo apt-get install autoconf bison build-essential libssl-dev libyaml-dev libreadline6-dev zlib1g-dev libncurses5-dev libffi-dev libgdbm3 libgdbm-dev
 ```
 
 ## Install ruby
@@ -39,7 +39,7 @@ $ sudo reboot                            # Confirm the changes made by chruby
 # INSTALL EVERYTHING ELSE AS GEMS!
 ```
 
-It appears `ruby-install` still has some issues. Namely, using `--latest` is useless! If you use `--latest` it will install the oldest version of the newer Ruby versions can install rather than the newest version that you wanted. **Be literal with the version!** The second point about this step is that it will install any version of ruby to `/home/pi/.rubies/` along with the other things.  This is OK if you are developing for Ruby, but if you are trying to upgrade from 1.9.3, and tell all the future software to use the newer version of ruby, you will need to use the `--system` arugment to put this newer version in `/usr/local/` where it will override the 1.9.3. version in `/usr/`, assuming that in your `$PATH` variable, `/usr/local/bin` appears before `/usr/bin`, which it should!  If you don't use the `--system` variable, it will add to the path `/home/pi/.rubies/2.3.0/bin` before `/usr/local/bin` and `/usr/bin`.  If you use the `--system` variable, you might need to use `sudo` before `ruby-install`.
+It appears `ruby-install` still has some issues. Namely, using `--latest` is useless! If you use `--latest` it will install the oldest version of the newer Ruby versions can install rather than the newest version that you wanted. **Be literal with the version!** The second point about this step is that it will install any version of ruby to `/home/pi/.rubies/` along with the other things.  This is OK if you are developing for Ruby, but if you are trying to upgrade from 1.9.3, and tell all the future software to use the newer version of ruby, you will need to use the `--system` arugment to put this newer version in `/usr/local/` where it will override the 1.9.3. version in `/usr/`, assuming that in your `$PATH` variable, `/usr/local/bin` appears before `/usr/bin`, which it should!  If you don't use the `--system` variable, it will add to the path `/home/pi/.rubies/2.3.0/bin` before `/usr/local/bin` and `/usr/bin`.
 
 We can't remove the older version of Ruby (1.9.3) because of the stuff that Raspbian depends on it, but we can trick it into using a newer version.  Hopefully **DEBIAN** will come to its senses as this is a problem that effects Ubuntu and Linux Mint as well.  So if you are installing `ruby` with the chruby/ruby-install setup,  you'll defintely want to use `sudo ruby-install`.
 
