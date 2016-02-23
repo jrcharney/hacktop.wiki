@@ -1,6 +1,6 @@
 # SD Card formatting and image mounting
 
-**UPDATE:** I need to update this article.  Apparently setting a low `bs` setting matters if you are using a magnetic device (classic hard drive).  On SD Cards, It's OK to set up up high, in fact, I encourage it! Setting `bs=4M` on for the `dd` command will take SIX HOURS (for a 64GB microSD Class 10/U-1) to format and hours to mount the image. So `bs=1G` to get it done in about 15 minutes if you are using a 32GB or 64GB microSD card.  The rest of the details are in this article which I will edit later.
+> **UPDATE:** I need to update this article.  Apparently setting a low `bs` setting matters if you are using a magnetic device (classic hard drive).  On SD Cards, It's OK to set up up high, in fact, I encourage it! Setting `bs=4M` on for the `dd` command will take SIX HOURS (for a 64GB microSD Class 10/U-1) to format and hours to mount the image. So `bs=1G` to get it done in about 15 minutes if you are using a 32GB or 64GB microSD card.  The rest of the details are in this article which I will edit later.
 
 Also, I still haven't done any cross compiling work. So don't take any of my advice on Cross Compiling just yet.
 
