@@ -268,7 +268,7 @@ Don't worry about that.  It's covered in [**Setup your Raspberry Pi**](Setup you
 
 # Doing this in Windows
 
-> **NOTE:** These instructions are for mounting an .iso image to an SD card if you are using Windows.
+> **NOTE:** These instructions are for mounting an ~.iso~ .img image to an SD card if you are using Windows.
 
 I'll admit most of my audience is still using Windows.  And for that reason, this section will deal with that issue.  However, one of the many reasons I like to use Linux over Windows is that Windows doesn't work well with devices that have multiple partitions, which is just about any Linux system which has a small partition for the boot directory and a large partition where all your stuff is kept.  Guess which partition Windows will only mount because it doesn't know any better?
 
