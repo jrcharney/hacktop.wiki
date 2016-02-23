@@ -6,6 +6,8 @@ Also, I still haven't done any cross compiling work. So don't take any of my adv
 
 **[Click here](Install the Software#tldr) for the TLDR version of these instructions.**
 
+**[Click here](Install the Software#doing this in windows) for the Windows version of these instructions**
+
 ***
 
 ## Download the image
@@ -195,7 +197,7 @@ If it works when plug it in, there should be what looks like a file system set u
 
 > Not sure if it will make a difference in performance, but try to put the MicroSD Card into the MicroSD-to-SD adapter.  Maybe it is the MicroSD card reader on my computer, but for some reason the SD reader runs faster. 
 
-## TLDR
+# TLDR
 
 * Install `pv` to see what's going on.
 * Do a `sudo echo` before any `dd | pv | dd` command.
@@ -263,6 +265,28 @@ You should find time to occasionally back up your file system image by using `dd
 
 ## Partition Expansion
 Don't worry about that.  It's covered in [**Setup your Raspberry Pi**](Setup your Raspberry Pi)
+
+# Doing this in Windows
+
+> **NOTE:** These instructions are for mounting an .iso image to an SD card if you are using Windows.
+
+I'll admit most of my audience is still using Windows.  And for that reason, this section will deal with that issue.  However, one of the many reasons I like to use Linux over Windows is that Windows doesn't work well with devices that have multiple partitions, which is just about any Linux system which has a small partition for the boot directory and a large partition where all your stuff is kept.  Guess which partition Windows will only mount because it doesn't know any better?
+
+On the other hand, if you are in that situation where Windows is your only option, consider using this method.
+
+For burning our Raspbian .iso to our MicroSD card, we need three things:
+1. An Class 10/U1 Micro USB card, preferibly at least 32 GB or larger. (I usually use a 64 GB)
+2. A Micro SD USB card reader. I have some kind of 5-in-1 card reader made by Gear Head that was $6 at Micro Center.  You can also use the Micro SD card reader on your computer but I recommend using some sort of method were you can stick the Micro SD card into an SD card adapter because for some reason it seems to work better.
+3. A copy of the Raspbian .iso either downloaded from a .zip file a zip file thorough a .torrent file.  I prefer [Deluge] as my BitTorrent Client.
+4. A mounting utility such as [UNetbootin](https://unetbootin.github.io/) In this tutorial, I'll be using UNetbootin.
+
+With our items at hand, let's proceed to the assembly.
+
+1. Set up Unetbootin to look like this. Assume `E:\` is where our Micro SD card is. ![UNetbootin Screenshot 1](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/unetbootin.png)
+2. Press OK. If the window says it is "(Not Responding)" that's OK. It is still working. It will finish up soon.
+3. When you get to this screen, Press Exit. *DO NOT* press reboot! That option is if you are trying to run Linux from a thumbdrive on the current computer.  You'll be putting this into a Raspberry Pi. ![UNetbootin Screenshot 2](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/unetbootin2.png)
+4. Remove the Micro SD Card. Proceed to the next set of instructions: [**Setup your Raspberry Pi &raquo;**](Setup your Raspberry Pi)
+
 
 ## See Also
 * [cross compiled](Cross-Compiling for the Cowardly Coder)
