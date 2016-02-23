@@ -6,7 +6,7 @@ Also, I still haven't done any cross compiling work. So don't take any of my adv
 
 **[Click here](Install the Software#tldr) for the TLDR version of these instructions.**
 
-**[Click here](Install the Software#doing this in windows) for the Windows version of these instructions**
+**[Click here](Install the Software#doing-this-in-windows) for the Windows version of these instructions**
 
 ***
 
