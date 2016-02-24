@@ -14,26 +14,67 @@ I'm hoping that these instructions will be no more difficult or different than t
 
 I've burned a version of Raspbian based on Debian Jessie on it.
 
-1. **Run raspi-config** - Open an LX Terminal, resize the window a bit first, and run `sudo raspi-config`. Arrow keys will let you choose an option. Enter will select it.
-2. **Expand the file system.** - If if you opened another tab in the LX Terminal and type into the terminal `df -h` you would notice that `/dev/root` only has a file size of 3.9 GB.  But you bought a 64 GB microSD card. So you should expand the file system, otherwise your computer will think you have 4GB instead whatever size your SD card is. Mine is 64GB. Select `Expand Filesystem`.  Your file system should be resized to the correct size after it runs so press Enter again to select OK.  You'll get a prompt saying that this change will not apply until the next reboot.
-3. **Change the user password** - On Raspberry Pi, You can change the password but you can NOT change the user name. If you are working on some secret security thing, go ahead and change the password. The default password is `raspberry`. Select "Change the User Password". You will be told to press OK again. Enter the new password and enter it again to confirm it.  WRITE IT DOWN somewhere.  I'll probably make a post on my Tumblr explaining how to make a password notebook later. Sites that call themselves "password wallets" are STUPID, and can be hacked.  They are also terrible ideas as once a cybercrook has your password wallet password, they have access to your other passwords.  So keep your passwords in meatspace and use a notebook!
-4. **Change the Boot Options.** - Select "Boot Options". I didn't like that I when I started up my that it did an auto-login and launched the Graphical User Interface (GUI).  I prefer to do that myself and I am savvy enough to know how to use the Command Line Interface (CLI) or Console.  So select "Console".  The GUI takes a while to boot up and can be resource intensive on the Raspberry Pi.  But if you need it, you can run `startx` later.
-5. **Set the Internationalisation Options** - Why is internationalization spelled internationalisation? Because British people!  Select "Internationalisation Options". I've made note of this in the past about how if you are an American using a Raspberry Pi, you'll want to change the Locale, Timezone, and especially the Keyboard Layout. (See Steps 4 through 10 of the old instructions).  Keep in mind, these recommendations are for someone living in the United States. YMMV.
-6. **Change Locale** - Use the spacebar to deselect any option that was set by default, which was likely just `en_GB.UTF-8 UTF-8`, but scroll through the entire list to be sure.  Select `en_US.UTF-8 UTF-8` and press enter. If you get another prompt asking what the default local for the system environment should be, select `en_US.UTF-8` and press Enter.
-7. **Change the Timezone.** - Repeat Step 5 again and select "Change Timezone". Since I live in the United States, I will want to select `US`. Elsewhere in the Americas, pick `America`. Since I live in St. Louis, Missouri, I will want to select `Central`.  Daylight Savings time settings are automatically set based on the geographic location database, which is why there are options for Arizona, Indiana, Alaska, and Hawaii. Remember, the Raspberry Pi does not come with a clock battery, so in order for it to sync, it music connect to the Internet.  We will cover this later.
-8. **Change the Keyboard Layout.** - Probably the most important step.  Repeat Step 5 and select "Change Keyboard Layout". Select 'Generic 105-key (Intl) PC' then press Enter. Scroll to the bottom and select `Other` then press Enter. Select `English (US)` then press Enter. Select `English (US) - English (international AltGr dead keys)` (DO NOT `English (US) - English (US, international AltGr dead keys)`!) then press Enter. Select `The default for the keyboard layout` and press Enter. Select `No compose key` then press Enter. Select `No` then press Enter. If we need to fix anything, we can use `sudo dpkg-reconfigure keyboard-configuration` later.
-9. **Skip "Enable Camera"** - Unless you have the Camera Accessory, you don't need to do anything with it.
-10. **Skip "Add to Rastrack"** - You don't need to register your geocoordinates with the Rastrack map unless you want to. If you are paranoid about privacy, you would definitely not want to do this anyway.
-11. **Skip "Overclock".** - Unless you know what you are doing, you definitely don't want to mess with this.
-12. **Set Advanced Settings** - Select "Advanced Options".
-13. **Enable Overscan** - Select "Overscan" and then select "Enable". the [Advanced Options](https://www.raspberrypi.org/documentation/configuration/raspi-config.md) section of the `raspi-config` documentation can better explain it.  It is likely enabled by default, but just to make sure do it anyway unless you have problems with borders or image shape on the screen you are using.
-14. **Change the hostname.** - Repeat step 12. You should definitely change your Pi's hostname especially if you own more than one Raspberry Pi.  This is helpful if you need to find it on your home router's list of connected devices. You'll be prompted as to what characters you can use. Press Enter then enter the new name. The default was 'raspberrypi'. Press Enter to submit.
-15. **Set the Memory Split**. The memory split determines how much of the memory the Graphics Processing Unit (GPU) will get. The rest will go to the Central Processing Unit (CPU). Repeat step 12 and select "Memory Split". The default for Raspberry Pi has been 64 MB indicated by the value `64`.  But the Pi B+ had 512 MB. The Pi 2 has 1 GB, or 1024 MB, so it is probably OK to give the GPU just a little more, which is why I'm setting it to `128`.  I would assume that using `0` would mean use the default, even so, I want to give a little more to the GPU this time around. I enter `128` and press Enter.
-16. **Skip over SSH, Device Tree, SPI, I2C, and Serial**.  Only SSH, Device Tree, and Serial should be enabled (`Enable`, `Yes` and `Yes`).  Those are turned on by default. Don't touch the others unless you know how to use them. Device tree is enabled for Raspbian and NOOBS distributions. Check the documentation of other distributions for details.
-17. **Skip Setting Audio**. It should be set to `Auto` meaning if that if there is any sound it will go through HDMI (or for my Hacktop, the speakers on it) and go through to the audio jack on the Raspberry Pi when that is plugged in.
-18. **DO NOT RUN UPDATE YET!** This should have been the first thing that should have been done, but it wasn't.  So do this after we reboot.**
-19. **Finish** - If you are in Advanced options still, use the right arrow key and move to Back then press enter to select.  If you are at the top level menu, use the right arrow key and move to Finish to complete this process. You will be asked to reboot now. Close anything else that is open and select `Yes.`
-20. **Update and Upgrade** - After the reboot, login. You should be in the text console.  We have some work still to do. `sudo apt-get update && sudo apt-get upgrade -y` to install and update software.
+1.    **Run raspi-config** - Open an LX Terminal, resize the window a bit first, and run `sudo raspi-config`. Arrow keys will let you choose an option. Enter will select it.
+
+2.    **Expand the file system.** - If if you opened another tab in the LX Terminal and type into the terminal `df -h` you would notice that `/dev/root` only has a file size of 3.9 GB.  But you bought a 64 GB microSD card. So you should expand the file system, otherwise your computer will think you have 4GB instead whatever size your SD card is. Mine is 64GB. Select `Expand Filesystem`.  Your file system should be resized to the correct size after it runs so press Enter again to select OK.  You'll get a prompt saying that this change will not apply until the next reboot.
+
+3.    **Change the user password** - On Raspberry Pi, You can change the password but you can NOT change the user name. If you are working on some secret security thing, go ahead and change the password. The default password is `raspberry`. Select "Change the User Password". You will be told to press OK again. Enter the new password and enter it again to confirm it.  WRITE IT DOWN somewhere.
+
+    I'll probably make a post on my Tumblr explaining how to make a password notebook later. Sites that call themselves "password wallets" are STUPID, and can be hacked.  They are also terrible ideas as once a cybercrook has your password wallet password, they have access to your other passwords.  So keep your passwords in meatspace and use a notebook!
+
+4.    **Change the Boot Options.** - Select "Boot Options". I didn't like that I when I started up my that it did an auto-login and launched the Graphical User Interface (GUI).  I prefer to do that myself and I am savvy enough to know how to use the Command Line Interface (CLI) or Console.  So select "Console".  The GUI takes a while to boot up and can be resource intensive on the Raspberry Pi.  But if you need it, you can run `startx` later.
+
+5.    **Wait for Network at Boot** - Set to "Slow".  It will at least try to connect to the internet.  But if it has issues, you can always unplug and replug in the Wifi dongle.
+
+6.    **Set the Internationalisation Options** - Why is internationalization spelled internationalisation? Because British people!  Select "Internationalisation Options". I've made note of this in the past about how if you are an American using a Raspberry Pi, you'll want to change the Locale, Timezone, and especially the Keyboard Layout.  Keep in mind, these recommendations are for someone living in the United States. YMMV.
+
+7.    **Change Locale** - Use the spacebar to deselect any option that was set by default, which was likely just `en_GB.UTF-8 UTF-8`, but scroll through the entire list to be sure.  Select `en_US.UTF-8 UTF-8` and press enter. If you get another prompt asking what the default local for the system environment should be, select `en_US.UTF-8` and press Enter.
+
+8.    **Change the Timezone.** - Repeat Step 6 again and select "Change Timezone". Since I live in the United States, I will want to select `US`. Elsewhere in the Americas, pick `America`. Since I live in St. Louis, Missouri, I will want to select `Central`.  Daylight Savings time settings are automatically set based on the geographic location database, which is why there are options for Arizona, Indiana, Alaska, and Hawaii. Remember, the Raspberry Pi does not come with a clock battery, so in order for it to sync, it music connect to the Internet.  We will cover this later.
+
+9.     **Change the Keyboard Layout.** - Probably the most important step.  Repeat Step 6 and select "Change Keyboard Layout". Select 'Generic 105-key (Intl) PC' then press Enter.
+
+    Scroll to the bottom and select `Other` then press Enter. Select `English (US)` then press Enter.
+
+    Select `English (US) - English (international AltGr dead keys)` (DO NOT `English (US) - English (US, international AltGr dead keys)`!) then press Enter.
+
+    Select either `The default for the keyboard layout` or if you use accent characters for writing notes in Spanish, French, or Portugese, select `Right Alt (AltGr)` to use the right Alt key to use special characters, and press Enter.
+
+    Select `No compose key` then press Enter. Select `No` then press Enter.
+
+    Select No for using `Ctrl+Alt+Bksp` to terminate the X server.  It's not analogous to Window's `Ctrl+Alt+Del`.
+
+    If we need to fix anything, we can use `sudo dpkg-reconfigure keyboard-configuration` later.
+
+10.    **Skip "Enable Camera"** - Unless you have the Camera Accessory, you don't need to do anything with it.
+
+11.    **Skip "Add to Rastrack"** - You don't need to register your geocoordinates with the Rastrack map unless you want to. If you are paranoid about privacy, you would definitely not want to do this anyway.
+
+12.    **Skip "Overclock".** - Unless you know what you are doing, you definitely don't want to mess with this.
+
+13.    **Set Advanced Settings** - Select "Advanced Options".
+
+14.    **Enable Overscan** - Select "Overscan" and then select "Enable". The [Advanced Options](https://www.raspberrypi.org/documentation/configuration/raspi-config.md) section of the `raspi-config` documentation can better explain it.  It is likely enabled by default, but just to make sure do it anyway unless you have problems with borders or image shape on the screen you are using.
+
+15.    **Change the hostname.** - Repeat step 13. You should definitely change your Pi's hostname especially if you own more than one Raspberry Pi.  This is helpful if you need to find it on your home router's list of connected devices. You'll be prompted as to what characters you can use. Press Enter then enter the new name. The default was 'raspberrypi'. Press Enter to submit.  I set my to 'Hacktop'.
+
+16.    **Set the Memory Split**. The memory split determines how much of the memory the Graphics Processing Unit (GPU) will get. The rest will go to the Central Processing Unit (CPU). Repeat step 13 and select "Memory Split". The default for Raspberry Pi has been 64 MB indicated by the value `64`.  But the Pi B+ had 512 MB. The Pi 2 has 1 GB, or 1024 MB, so it is probably OK to give the GPU just a little more, which is why I'm setting it to `128`.  I would assume that using `0` would mean use the default, which is fine if you are running the pi headless. But since this project requires a monitor, and the Pi 2 has plenty to share, let's set it to `256`. This should give the GPU more than enough memory to work with. Press Enter.  This will add `gpu_mem=256` to the bottom of `/boot/config.txt`, by the way.
+
+17.    **Skip over SSH, Device Tree, SPI, I2C, and Serial**.  Only SSH, Device Tree, and Serial should be enabled (`Enable`, `Yes` and `Yes`).  Those are turned on by default. Don't touch the others unless you know how to use them.
+
+    Device tree is enabled for Raspbian and NOOBS distributions. Check the documentation of other distributions for details.  Basically the SPI and I2C settings determine if the [GPIO] pins for [SPI](https://www.raspberrypi.org/documentation/hardware/raspberrypi/spi/README.md) (pins 19, 21, 23, 24, and 26),  I2C (pins 3 and 5) are enabled with their respective kernel modules.  You should leave them on espeically if you want to do anything with the GPIO.
+
+    I'm not exactly sure what Serial does, but for the most part the documentation says something about "This allows you to disable/enable shell and kernel messages from the serial connection".  I'll have to ask someone about that later.
+
+18.   **Skip Setting Audio**. If we need to, Step 13 and select "Audio". It should be set to `Auto` meaning if that if there is any sound it will go through HDMI (or for my Hacktop, the speakers on it) and go through to the audio jack on the Raspberry Pi when that is plugged in.  I might be a little bit wrong about this as configuring audio is kind of a crapshoot.  I'll have to look into this later.
+
+19.    :new: **Don't touch GL Driver**  Something new added to the Feburary 2016 update.  This is for an experimental desktop GL driver.  It sounds like something OpenGL related.  One more item to look up later.
+
+20.    :warning: **DO NOT RUN UPDATE YET!** This should have been the first thing that should have been done, but it wasn't.  So do this after we reboot.**
+
+21.    **Finish** - If you are in Advanced options still, use the right arrow key and move to Back then press enter to select.  If you are at the top level menu, use the right arrow key and move to Finish to complete this process. You will be asked to reboot now. Close anything else that is open and select `Yes.`
+
+22. **Update and Upgrade** - After the reboot, login. You should be in the text console.  We have some work still to do. `sudo apt-get update && sudo apt-get upgrade -y` to install and update software.  Of course you'll want to get Wifi set up first.
 
 ## Enable Wifi
 Here is where I stop because I don't know whether or not I should install wicd-curses.  There is too much disinformation going on right now.  [This page](https://github.com/RetroPie/RetroPie-Setup/wiki/Setting-Up-Wifi) has a list of methods. I hate using GUIs and from experience doing methods 2 and 3 SUCK. I'm trying to find out what program method 1 uses.
