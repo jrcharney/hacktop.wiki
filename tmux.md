@@ -7,7 +7,7 @@
 You will likely want to install [CMake] boefore doing this.  Also install the following
 
 ```
-autoconf m4 automake libtool libltdl-dev libssl-dev gawk
+autoconf automake gawk m4 libncurses5 libncurses5-dev libtool libltdl-dev libssl-dev ncurses-base ncurses-bin ncurses-term libtinfo5 libtinfo-dev
 ```
 
 You don't need `gettext` unless you have some internationalization needs.
@@ -19,7 +19,6 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 ```
 $ cd ~/Software
-$ sudo apt-get install libncurses5-dev
 $ git clone https://github.com/libevent/libevent
 $ git clone https://github.com/tmux/tmux
 $ cd libevent/
