@@ -118,7 +118,7 @@ That last step might not be necessary, but I think it is good to run anyway beca
 **Python 3**.  A lot of code is still written in Python 2 which is why we have both versions installed, but to truly get rid of Python 2, we need people to start using Python 3.  Python 3 won't have this problem if a Python 4 ever comes out.
 
 ## GPIO
-While other languages can work with [GPIO], especially [Ruby] and [Node], Raspberry Pi likes Python.
+While other languages can work with [GPIO](GPIO), especially [Ruby](Ruby) and [Node](Name), Raspberry Pi likes Python.
 
 ## External Links
 * https://www.raspberrypi.org/documentation/usage/python/more.md
