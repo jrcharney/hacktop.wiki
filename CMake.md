@@ -5,9 +5,12 @@ CMake will require the following software
 
 ```
 cd ~/Software
-curl -SL https://cmake.org/files/v3.4/cmake-3.4.0.tar.gz | tar xzv
-cd cmake-3.4.0/
-./configure && make && sudo make install && sudo ldconfig
+git clone https://cmake.org/cmake.git
+cd cmake
+
+curl -SL https://cmake.org/files/v3.4/cmake-3.5.0-rc3.tar.gz | tar xzv
+cd cmake-3.5.0-rc3/
+./configure && make && sudo make install
 ..
 ```
 
@@ -19,21 +22,18 @@ Building software with CMake kinda has a different set of instructions that buil
 
 Make is pretty much your standard software for building software, and the instructions of using it generally look like this.
 ```
-./configure && make && sudo make install && sudo ldconfig
+./configure && make && sudo make install
 ```
 
 What happens here
 * `./configure` run a script that executes configuration. Some software projects don't have this.
 * 'make` which is the command that tells the software to look for a __makefile__ in the current diretory and use it to build software.  This file contains a list of `gcc` and/or `g++` commands for the most part.  A makefile allows for the person who downloads the software to automate this process rather than compile each file individually, much like a shell script.
 * `sudo make install` is often the third and final step of the `./configure && make && sudo make install` trio.  It executes the `install` command that may be in the make file to move the software that we built into some place like `/usr/local`.  Because that directory is outside of the home directory, root access is required, hence the `sudo` command.
-* `sudo ldconfig` isn't really required, per-se, but I just add it so the `ld.so.conf` file checks and updates any libraries and headers it may encounter. 
-
-TODO: Do I really need to do that forth step?
 
 CMake projects are constructed a bit differently.  Generally you have to creat the `build/` directory, go to it, and then run a `cmake` command to execute the makefile in the parent directory like so.
 ```
 mkdir build && cd build
-cmake .. && make && sudo make install && sudo ldconfig
+cmake .. && make && sudo make install
 ```
 Basically, `cmake` replaces the need to create a `configure` script by making one.
 
