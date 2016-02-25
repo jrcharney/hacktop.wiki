@@ -1,4 +1,4 @@
-> **MOAR!** This article could use more content.  Like usage.
+> :wrench: **MOAR!** This article could use more content.  Like usage.
 
 **TMUX**, or Terminal MUltipleXer, is an important utility if you are a die hard console user.
 
@@ -6,7 +6,7 @@
 
 You will likely want to install [CMake](CMake) boefore doing this.  Also install the following
 
-> TODO: This list may need a review, espeically after I decided to try downloading ncurses 6.0 from source.
+> :wrench: TODO: This list may need a review, espeically after I decided to try downloading ncurses 6.0 from source.
 
 ```
 autoconf automake gawk m4 libncurses5 libncurses5-dev libtool libltdl-dev libssl-dev ncurses-base ncurses-bin ncurses-term libtinfo5 libtinfo-dev
@@ -21,13 +21,15 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 > :information_source: **Note:**  You can only add the `-j4` argumet if you are using a Raspberry Pi 2.
 
+> :information_source: **Note:**  Following installing `libevent`, you MUST run `sudo ldconfig`.  Check to make sure that `ldconfig -p | grep -i 'libevent'` to make sure it's added.  If you forget, don't worry.  You don't need to recompile.  Alternatively, you could reboot later.
+
 ```
 $ cd ~/Software
 $ curl -SL http://invisible-mirror.net/archives/ncurses/ncurses-6.0.tar.gz | tar xzv
 $ git clone https://github.com/libevent/libevent
 $ git clone https://github.com/tmux/tmux
 $ cd libevent/
-$ ./autogen.sh && ./configure && make -j4 && sudo make install
+$ ./autogen.sh && ./configure && make -j4 && sudo make install && sudo ldconfig
 $ cd ncurses-6.0
 $ ./configure && make -j4 && sudo make install
 $ cd ../tmux/
@@ -54,3 +56,4 @@ While you can go to the GNU Savannah and use  `git clone git://git.savannah.gnu.
 * https://github.com/libevent/libevent
 * https://tmux.github.io/
 * https://github.com/tmux/tmux
+* https://www.linuxquestions.org/questions/linux-newbie-8/is-ldconfig-necessary-on-startup-399220/
