@@ -12,7 +12,7 @@
    * [Clone this repo](Git)
    * :up: [Python](Python)
    * :up: [CMake](CMake)
-   * [Node](Node)
+   * :up: [Node](Node)
    * [Vim](Vim)
    * [Ruby](Ruby)
    * [tmux](Tmux)
