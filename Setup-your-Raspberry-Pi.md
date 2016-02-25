@@ -102,6 +102,8 @@ For our first time, we need to do this in command line.
 
 4.    **Verify the connection.** Once that file is edited, `wpa-suplicant` should be updated automatically, but to be sure use `ifconfig wlan0` to verify the connection was made.  A successful connection should have an IPv6-style address in the 'inet6 addr' if you are configured to used IPv6 or an IPv4-style address in the `inet addr` field.
 
+    Another way to verify, as well as to figure out what your IP Address is, type `ip addr`.
+
     If it didn't connect, try `sudo ifdown wlan0 && sudo ifup wlan0`.  If it still doesn't try unplugging and replugging in the script.
 
 > TODO: I'm thinking of writing a shell script that does this later instead of installing wicd-curses. RetroPie has something like this, and it really should be included with Raspbian.
