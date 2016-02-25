@@ -9,10 +9,10 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 ```
 $ cd ~/Software
-$ sudo apt-get install libncurses5-dev         
-$ curl -SL http://downloads.sourceforge.net/project/levent/libevent/libevent-2.0/libevent-2.0.22-stable.tar.gz | tar xzv
+$ sudo apt-get install libncurses5-dev
+$ git clone https://github.com/libevent/libevent
 $ git clone https://github.com/tmux/tmux
-$ cd libevent-2.0.22-stable/
+$ cd libevent/
 $ ./configure && make && sudo make install
 $ cd ../tmux/
 $ ./autogen.sh
