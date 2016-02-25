@@ -7,14 +7,9 @@ CMake will require the following software
 cd ~/Software
 git clone https://cmake.org/cmake.git
 cd cmake
-
-curl -SL https://cmake.org/files/v3.4/cmake-3.5.0-rc3.tar.gz | tar xzv
-cd cmake-3.5.0-rc3/
-./configure && make && sudo make install
+./configure && make -j4 && sudo make install     # add -j4 to make if you are using a Pi 2.
 ..
 ```
-
-> **Note:** Add the `-j4` argument to `make` if you are using a Pi 2.
 
 ## Building with CMake instead of Make
 
