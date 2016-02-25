@@ -25,7 +25,7 @@ This will also install
 libfontconfig1-dev libice-dev libpthread-stubs0-dev libsm-dev libssl-doc libtinfo-dev libx11-dev libx11-doc libxau-dev libxcb1-dev libxdmcp-dev libxext-dev libxft-dev libxrender-dev libxss-dev libxt-dev tcl tcl-dev tcl8.6 tcl8.6-dev tk tk8.6-dev x11proto-core-dev x11proto-input-dev x11proto-kb-dev x11proto-render-dev x11proto-scrnsaver-dev x11proto-xext-dev xorg-sgml-doctools xtrans-dev
 ```
 
-Download those too!
+I think there may be a spelling error somewhere, but whatever is in this list, let `apt-get` download those too!
 
 ### Download and Make
 We'll do this for Python 2 and 3.
