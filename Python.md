@@ -10,12 +10,22 @@ Check to see if you've installed the following packages first.
 $ sudo apt-get install build-essential libc6-dev openssl zlib1g-dev
 ```
 
-If you have, don't download them. DO however download the next set of packages.
+As of the Feburary 2016 update, all those packages are installed.
+
+If you have, don't download them. DO however download the next set of packages.  These weren't installed.
 
 ```
 sudo apt-get update && sudo apt-get upgrade -y
 sudo apt-get install libncursesw5-dev libgdbm-dev libsqlite3-dev tk-dev libssl-dev 
 ```
+
+This will also install
+
+```
+libfontconfig1-dev libice-dev libpthread-stubs0-dev libsm-dev libssl-doc libtinfo-dev libx11-dev libx11-doc libxau-dev libxcb1-dev libxdmcp-dev libxext-dev libxft-dev libxrender-dev libxss-dev libxt-dev tcl tcl-dev tcl8.6 tcl8.6-dev tk tk8.6-dev x11proto-core-dev x11proto-input-dev x11proto-kb-dev x11proto-render-dev x11proto-scrnsaver-dev x11proto-xext-dev xorg-sgml-doctools xtrans-dev
+```
+
+Download those too!
 
 ### Download and Make
 We'll do this for Python 2 and 3.
