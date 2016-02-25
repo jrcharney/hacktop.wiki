@@ -32,13 +32,13 @@ I've burned a version of Raspbian based on Debian Jessie on it.
 
 8.    **Change the Timezone.** - Repeat Step 6 again and select "Change Timezone". Since I live in the United States, I will want to select `US`. Elsewhere in the Americas, pick `America`. Since I live in St. Louis, Missouri, I will want to select `Central`.  Daylight Savings time settings are automatically set based on the geographic location database, which is why there are options for Arizona, Indiana, Alaska, and Hawaii. Remember, the Raspberry Pi does not come with a clock battery, so in order for it to sync, it music connect to the Internet.  We will cover this later.
 
-9.     **Change the Keyboard Layout.** - Probably the most important step.  Repeat Step 6 and select "Change Keyboard Layout". Select 'Generic 105-key (Intl) PC' then press Enter.
+9.    **Change the Keyboard Layout.** - Probably the most important step.  Repeat Step 6 and select "Change Keyboard Layout". Select 'Generic 105-key (Intl) PC' then press Enter.
 
     Scroll to the bottom and select `Other` then press Enter. Select `English (US)` then press Enter.
 
     Select `English (US) - English (international AltGr dead keys)` (DO NOT `English (US) - English (US, international AltGr dead keys)`!) then press Enter.
 
-    Select either `The default for the keyboard layout` or if you use accent characters for writing notes in Spanish, French, or Portugese, select `Right Alt (AltGr)` to use the right Alt key to use special characters, and press Enter.
+    Select either `The default for the keyboard layout` or if you use accent characters for writing notes in Spanish, French, or Portuguese, select `Right Alt (AltGr)` to use the right Alt key to use special characters, and press Enter.
 
     Select `No compose key` then press Enter. Select `No` then press Enter.
 
@@ -74,39 +74,45 @@ I've burned a version of Raspbian based on Debian Jessie on it.
 
 21.    **Finish** - If you are in Advanced options still, use the right arrow key and move to Back then press enter to select.  If you are at the top level menu, use the right arrow key and move to Finish to complete this process. You will be asked to reboot now. Close anything else that is open and select `Yes.`
 
-22. **Update and Upgrade** - After the reboot, login. You should be in the text console.  We have some work still to do. `sudo apt-get update && sudo apt-get upgrade -y` to install and update software.  Of course you'll want to get Wifi set up first.
+22.   **Update and Upgrade** - After the reboot, login. You should be in the text console.  We have some work still to do. `sudo apt-get update && sudo apt-get upgrade -y` to install and update software.  Of course you'll want to get Wifi set up first.
 
 ## Enable Wifi
-Here is where I stop because I don't know whether or not I should install wicd-curses.  There is too much disinformation going on right now.  [This page](https://github.com/RetroPie/RetroPie-Setup/wiki/Setting-Up-Wifi) has a list of methods. I hate using GUIs and from experience doing methods 2 and 3 SUCK. I'm trying to find out what program method 1 uses.
+I really wish the folks who are working on Raspberry Pi would take a look at the [RetroPie-Setup wifi script](https://github.com/RetroPie/RetroPie-Setup/blob/master/scriptmodules/supplementary/wifi.sh) as a means to set up Wifi in a textual interface much like `raspi-config`.  Unfortunately, we don't live in such a perfect world.
 
-Sadly, we'll have to use method number one...so.
+For our first time, we need to do this in command line.
 
-21. **Right click on the network icon.**
-22. **Click on "WiFi Networks (dhcpcdui) Settings"**
-23. **Select from Configure "interface" then select "wlan0"**
-24. **Keep "Automatically configure empty options" checked**
-25. **Click Apply**
-26. **Click Close**
+1.    **Scan for WiFi networks** `sudo iwlist wlan0 scan | less -eFMXR`. I added the `less` part so that we can browse through this list.  Alternatively, we can save these results as a list.  We can do that while we browse (`sudo iwlist wlan0 scan | tee wifi_networks.txt | less -eFMXR`) or just send all that data into a file (`sudo iwlist wlan0 scan > wifi_networks.txt`) and look at it later (`cat wifi_networks.txt | less -eFMXR`)
 
-If that doesn't work, unplug the Wifi Dongle and Plug it back in.
+2.    **Pick a network you know you have access to** Let's use `FBIPartyVan` as our example.  The networks are generally the line with `ESSID:` on them.  Assuming we saved that `wifi_networks.txt` file we can look at the list a bit better using the `sed` command.  I'll write a script later that you can use to view this information better. `cat wifi_networks.txt | sed -n -e '/ESSID:/p'` 
 
-27. **Select a network.**
-28. **Enter the Wifi Password**
+3.    **Edit wpa_supplicant.conf**.  Since we don't have [Vim] installed yet, we have to use [nano] to edit this file.
 
-### Actually Method 4 is OK.
-You can use Wicd Curses.  That concern about frequency scaling is if you are running your pi on a battery.  If you really want a text interface for wifi, I recommend installing [wicd-curses](wicd-curses).
+    ```
+    $ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+    ```
 
-```
-$ sudo apt-get install wicd-curses
-```
+    The most common set up for wifi is WPA2, where you just need the network name and the password to get in.  So at the end of that file, add this.
 
-Install `wicd-curses`, if you install `wicd` it won't install the text interface that uses `ncurses`.
+    ```
+    network={
+        ssid="FBIPartyVan"
+        psk="PayNoAttentionToThatVanOutside"
+    }
+    ```
+
+4.    **Verify the connection.** Once that file is edited, `wpa-suplicant` should be updated automatically, but to be sure use `ifconfig wlan0` to verify the connection was made.  A successful connection should have an IPv6-style address in the 'inet6 addr' if you are configured to used IPv6 or an IPv4-style address in the `inet addr` field.
+
+    If it didn't connect, try `sudo ifdown wlan0 && sudo ifup wlan0`.  If it still doesn't try unplugging and replugging in the script.
+
+> TODO: I'm thinking of writing a shell script that does this later instead of installing wicd-curses. RetroPie has something like this, and it really should be included with Raspbian.
+
 
 ## Do a firmware update!
 Probably the one thing everyone doesn't seem to bring up on most of their tutorials is a **FIRMWARE UPDATE**
-29. `sudo apt-get update && sudo apt-get upgrade`
-30. `sudo rpi-update` to upgrade the firmware!
-31. If no errors appeared, reboot the Raspberry Pi. `sudo reboot`
+
+1. `sudo apt-get update && sudo apt-get upgrade`
+2. `sudo rpi-update` to upgrade the firmware!
+3. If no errors appeared, reboot the Raspberry Pi. `sudo reboot`
 
 Proceed to [Download the Missing Parts &raquo;](Download the Missing Parts)
 
