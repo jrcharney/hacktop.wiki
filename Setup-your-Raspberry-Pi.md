@@ -116,6 +116,8 @@ Probably the one thing everyone doesn't seem to bring up on most of their tutori
 2. `sudo rpi-update` to upgrade the firmware!
 3. If no errors appeared, reboot the Raspberry Pi. `sudo reboot`
 
+> Helpful Info: You can see when you installed packages by browsing `/var/log/apt/history.log` as well as the terminal log history at `/var/log/apt/term.log`.
+
 Proceed to [Download the Missing Parts &raquo;](Download the Missing Parts)
 
 ## External sources
