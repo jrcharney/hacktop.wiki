@@ -7,7 +7,7 @@
 You will likely want to install [CMake] boefore doing this.  Also install the following
 
 ```
-autoconf m4 automake libtool libltdl-dev libssl-dev
+autoconf m4 automake libtool libltdl-dev libssl-dev gawk
 ```
 
 You don't need `gettext` unless you have some internationalization needs.
