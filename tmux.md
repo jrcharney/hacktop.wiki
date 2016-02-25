@@ -19,17 +19,19 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 `tmux` requires ncurses (which as of November 2015 is currently up to date at version 5.9 when you install the `libncurses5-dev` library) and `libevent` (which is not up to date in the `apt-get` repository). We'll get tmux from Github this time.
 
+> :information_source: **Note:**  You can only add the `-j4` argumet if you are using a Raspberry Pi 2.
+
 ```
 $ cd ~/Software
 $ curl -SL http://invisible-mirror.net/archives/ncurses/ncurses-6.0.tar.gz | tar xzv
 $ git clone https://github.com/libevent/libevent
 $ git clone https://github.com/tmux/tmux
 $ cd libevent/
-$ ./autogen.sh && ./configure && make && sudo make install
+$ ./autogen.sh && ./configure && make -j4 && sudo make install
 $ cd ncurses-6.0
-$ ./configure && make && sudo make install
+$ ./configure && make -j4 && sudo make install
 $ cd ../tmux/
-$ ./autogen.sh && ./configure && make && sudo make install
+$ ./autogen.sh && ./configure && make -j4 && sudo make install
 ```
 Once that is done, you can run `tmux`.
 
