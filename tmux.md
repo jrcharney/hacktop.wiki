@@ -4,7 +4,7 @@
 
 ## Prerequirements
 
-You will likely want to install [CMake] boefore doing this.  Also install the following
+You will likely want to install [CMake](CMake) boefore doing this.  Also install the following
 
 > TODO: This list may need a review, espeically after I decided to try downloading ncurses 6.0 from source.
 
