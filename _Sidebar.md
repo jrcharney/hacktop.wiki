@@ -11,7 +11,7 @@
 4. [Download the Missing Parts](Download the Missing Parts)
    * [Clone this repo](Git)
    * :up: [Python](Python)
-   * [CMake](CMake)
+   * :up: [CMake](CMake)
    * [Node](Node)
    * [Vim](Vim)
    * [Ruby](Ruby)
