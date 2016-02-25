@@ -10,6 +10,8 @@ You will likely want to install [CMake] boefore doing this.  Also install the fo
 autoconf m4 automake libtool libltdl-dev libssl-dev
 ```
 
+You don't need `gettext` unless you have some internationalization needs.
+
 ## Installation
 While Debian does have a binary version of it, it's too old.  So let's download and install in and the software it depends on from source.
 
