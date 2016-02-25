@@ -10,7 +10,7 @@
    * [Do a firmware update!](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#do-a-firmware-update)
 4. [Download the Missing Parts](Download the Missing Parts)
    * [Clone this repo](Git)
-   * [Python](Python)
+   * :up: [Python](Python)
    * [CMake](CMake)
    * [Node](Node)
    * [Vim](Vim)
