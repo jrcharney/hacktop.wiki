@@ -32,12 +32,12 @@ We'll do this for Python 2 and 3.
 
 ```
 cd ~/Software
-curl -SL https://www.python.org/ftp/python/2.7.10/Python-2.7.10.tar.xz | tar xJv
-curl -SL https://www.python.org/ftp/python/3.5.0/Python-3.5.0.tar.xz | tar xJv
-cd Python-2.7.10
+curl -SL https://www.python.org/ftp/python/2.7.11/Python-2.7.11.tar.xz | tar xJv
+curl -SL https://www.python.org/ftp/python/3.5.1/Python-3.5.1.tar.xz | tar xJv
+cd Python-2.7.11
 ./configure && make -j 4 && sudo make install
 cd ..
-cd Python-3.5.0
+cd Python-3.5.1
 ./configure && make -j 4 && sudo make install
 ```
 
