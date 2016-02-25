@@ -2,6 +2,14 @@
 
 **TMUX**, or Terminal MUltipleXer, is an important utility if you are a die hard console user.
 
+## Prerequirements
+
+You will likely want to install [CMake] boefore doing this.  Also install the following
+
+```
+autoconf m4 automake libtool libltdl-dev libssl-dev
+```
+
 ## Installation
 While Debian does have a binary version of it, it's too old.  So let's download and install in and the software it depends on from source.
 
@@ -13,6 +21,7 @@ $ sudo apt-get install libncurses5-dev
 $ git clone https://github.com/libevent/libevent
 $ git clone https://github.com/tmux/tmux
 $ cd libevent/
+$ ./autogen.sh
 $ ./configure && make && sudo make install
 $ cd ../tmux/
 $ ./autogen.sh
