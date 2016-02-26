@@ -1,4 +1,4 @@
-> **UNDER CONSTRUCTION** There's a lot of stuff that needs fixing in this.
+> :construction:  **UNDER CONSTRUCTION** There's a lot of stuff that needs fixing in this.  Also, don't use this until I fix the [Ruby](Ruby) tutorial because of the pluggins.
 
 **WeeChat** is an [IRC](IRC) client created by Sébastien Helleu
 
