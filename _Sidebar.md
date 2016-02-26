@@ -16,7 +16,7 @@
    * :up: [Node](Node)
    * [Vim](Vim)
    * :up: [Ruby](Ruby)
-   * [htop](Htop)
+   * :up: [htop](Htop)
    * [wavemon](Wavemon)
    * [weechat](Weechat)
    * [Qt5](Qt)
