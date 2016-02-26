@@ -17,8 +17,8 @@
    * [Vim](Vim)
    * :construction: [Ruby](Ruby)
    * :up: [htop](Htop)
-   * [wavemon](Wavemon)
-   * [weechat](Weechat)
+   * :construction: [wavemon](Wavemon)
+   * :construction: [weechat](Weechat)
    * [Qt5](Qt)
    * [wicd-curses](wicd-curses)
    * ~~[fbterm](fbterm) (256 colors without X!)~~
