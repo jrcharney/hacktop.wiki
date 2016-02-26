@@ -15,7 +15,7 @@
    * :up: [tmux](Tmux)
    * :up: [Node](Node)
    * [Vim](Vim)
-   * :up: [Ruby](Ruby)
+   * :construction: [Ruby](Ruby)
    * :up: [htop](Htop)
    * [wavemon](Wavemon)
    * [weechat](Weechat)
