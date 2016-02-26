@@ -21,7 +21,7 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 > :information_source: **Note:**  You can only add the `-j4` argumet if you are using a Raspberry Pi 2.
 
-> :information_source: **Note:**  Following installing `libevent`, you MUST run `sudo ldconfig`.  Check to make sure that `ldconfig -p | grep -i 'libevent'` to make sure it's added.  If you forget, don't worry.  You don't need to recompile.  Alternatively, you could reboot later.
+> :information_source: **Note:**  Following installing `libevent`, you MUST run `sudo ldconfig`.  Check to make sure that `ldconfig -p | grep -i 'libevent'` to make sure it's added.  If you forget, don't worry.  You don't need to recompile.  Alternatively, you could reboot later.  More than likely, anytime in a directory starts with `lib` or has something in it that starts with `lib` and has file that end with `.so`, `.la`, and `.lo`.
 
 ```
 $ cd ~/Software
