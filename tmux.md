@@ -6,7 +6,7 @@
 
 You will likely want to install [CMake](CMake) boefore doing this.  Also install the following
 
-> :wrench: TODO: This list may need a review, espeically after I decided to try downloading ncurses 6.0 from source.
+> :wrench: **TODO:** This list may need a review, especially after I decided to try downloading ncurses 6.0 from source.
 
 ```
 autoconf automake gawk m4 libncurses5 libncurses5-dev libtool libltdl-dev libssl-dev ncurses-base ncurses-bin ncurses-term libtinfo5 libtinfo-dev
