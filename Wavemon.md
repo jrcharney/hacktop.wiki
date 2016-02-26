@@ -5,7 +5,7 @@
 More than likely, you'll need to have [ncurses](tmux) installed first, so follow the tmux instructions.
 
 ```
-m4 libtool python flex bison build-essential libfl-dev
+automake autotools m4 libtool python flex bison build-essential libfl-dev
 ```
 
 ## Installation
