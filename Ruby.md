@@ -3,7 +3,7 @@
 You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.3.0 as of 12/25/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
 
 ## Prerequirements
-> **WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
+> :warning: **WARNING!** If you are running [tmux](tmux) inside the terminal you are using, exit that first!  Some of the `rbenv` installation stuff might not install right within it running.
 
 Use `apt-get` to make sure the following components are installed.
 
@@ -13,7 +13,7 @@ $ sudo apt-get install autoconf bison build-essential libssl-dev libyaml-dev lib
 
 ## Install ruby
 
-> **UPDATE**. Ignore what I said about rbenv.  It doesn't make ruby visible to any application like [Weechat] that could use it for plugins. **THIS SECTION WILL NEED A REWRITE!**
+> :up: **UPDATE:** Ignore what I said about rbenv.  It doesn't make ruby visible to any application like [Weechat] that could use it for plugins. **THIS SECTION WILL NEED A REWRITE!**
 
 In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).  However rbenv is just as bad.  The whole "shims" system is a sham.  You try to install other software like [weechat] plugins and it will try to install Debian/Ubuntu/Linux Mint/Raspbian's really old version of Ruby (1.9.3) Never mind that as of this last update Ruby's latest stable is 2.3.0.
 
@@ -43,17 +43,18 @@ It appears `ruby-install` still has some issues. Namely, using `--latest` is use
 
 We can't remove the older version of Ruby (1.9.3) because of the stuff that Raspbian depends on it, but we can trick it into using a newer version.  Hopefully **DEBIAN** will come to its senses as this is a problem that effects Ubuntu and Linux Mint as well.  So if you are installing `ruby` with the chruby/ruby-install setup,  you'll defintely want to use `sudo ruby-install`.
 
-**DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL**
+:warning: **DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL** :warning: 
 
 If you using [Java] with Ruby using jRuby, I highly recommend you install ORACLE'S VERSION of Java, not OpenJDK.  Oracle's is more up to date.  But if you do it using `ruby-install`, it will not stop, not even with CTRL+C and try to install the older OpenJDK from Raspbian.  You'll need to CTRL+Z then open `htop` to kill the 'apt-get' process, and then delete all the latest items that were recorded in `/var/log/apt/history.log` with `sudo apt-get remove` to roll back the stuff you didn't want to install in the first place.
 
-> **WARNING** DON'T FOLLOW ANY OF THE INSTRUCTIONS BELOW THIS BOX! I'm still writing up some better stuff. 2/20/16
+> :warning: **WARNING** DON'T FOLLOW ANY OF THE INSTRUCTIONS BELOW THIS BOX! I'm still writing up some better stuff. 2/20/16
 
 ```
 $ ruby-install --latest jruby             # 9.0.5.0, also install the oracle version of java to replace icedtea
 $ ruby-install --latest rbx               # 3.14, install rubinus
 ```
 
+```
 $ which ruby
 /home/pi/.rubies/ruby-2.3.0/bin/ruby
 $ which irb
@@ -119,7 +120,7 @@ Much like [Python](Python), Ruby has an interactive shell called `irb`.
 
 ## Gems worth installing
 
-TODO: Explain what at gem is.
+> :wrench: TODO: Explain what at gem is.
 
 * compass
 * sass
