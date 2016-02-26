@@ -57,3 +57,4 @@ While you can go to the GNU Savannah and use  `git clone git://git.savannah.gnu.
 * https://tmux.github.io/
 * https://github.com/tmux/tmux
 * https://www.linuxquestions.org/questions/linux-newbie-8/is-ldconfig-necessary-on-startup-399220/
+* http://archives.seul.org/libevent/users/Jun-2013/msg00025.html
