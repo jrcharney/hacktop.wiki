@@ -1,3 +1,5 @@
+> :construction: **UNDER CONSTRUCTION:** Aparently something isn't quite working right with the source version and the Feburary 2016 update.  I'll try to fix it soon.
+
 **Wavemon** is a [ncurses](tmux) based application that allows you to watch signal and noise levels, packet statisitics, device configuration, and network parameters of your wireless network hardware.  Basically, it allows for a more visual version of wireless status.  It's a shame it's not part of [htop](htop).
 
 ## Prerequirements
