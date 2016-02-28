@@ -7,7 +7,20 @@
 
 It would probably be ideal to install [i3](i3) first.  It is also recommended to compose a `~/.Xresources` file first to make `urxvt` usable.
 
+Obviously you'll want to make sure the following packages are installed.
+
+```
+autoconf autotools m4 perl
+```
+
 ## Installation
+
+```
+$ cd Software
+$ curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.22.tar.bz2 | tar xjv
+$ cd rxvt-unicode-9.22
+$ ./autogen.sh && ./configure && make -j4 && sudo make install # check to make sure we don't need sudo ldconfig
+```
 
 ### Composing the ~/.XResources file
 
@@ -17,7 +30,7 @@ It would probably be ideal to install [i3](i3) first.  It is also recommended to
 
 ### Copy and Paste
 
-> :warning: This may be obsolete?
+> :warning: This may be obsolete?  It might have been possible that selection, copy and paste features were added in this most recent version.
 
 ## See also
 * [i3](i3)
