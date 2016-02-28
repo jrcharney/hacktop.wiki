@@ -1,6 +1,6 @@
 > :construction: :new: This page is new! Which also means it is under construction.
 
-**urxvt**, or **rxvt-unicode** is a VT102 terminal emulator for the [X Windows System](X Windows System) forked by Marc Lehmann.  `urxvt` has many appealing features, such as transparency and 256 color support.  Features We'll attempt to enable.
+**urxvt**, or **rxvt-unicode** is a VT102 terminal emulator for the [X Windows System](X Windows System) forked from `rxvt` by Marc Lehmann.  `urxvt` has many appealing features, such as transparency and 256 color support.  Features We'll attempt to enable.
 
 ## Prerequirements
 `urxvt` appears to rely on [Perl](Perl).  Perl is installed by default, and is generally up to date.  The current version of Perl include with [Rapsbian](Raspbian) and most other Linux systems is v5.20 or v5.20.2.
