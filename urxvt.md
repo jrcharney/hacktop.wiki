@@ -9,8 +9,10 @@ It would probably be ideal to install [i3](i3) first.  It is also recommended to
 
 Obviously you'll want to make sure the following packages are installed.
 
+> :wrench: TODO: There may be more. Check the configuration step.
+
 ```
-autoconf autotools m4 perl
+autoconf automake autotools libtool m4 perl
 ```
 
 ## Installation
