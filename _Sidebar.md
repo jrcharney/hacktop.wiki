@@ -13,17 +13,17 @@
    * :up: [Python](Python)
    * :up: [CMake](CMake)
    * :up: [tmux](Tmux)
-   * :up: [Node](Node)
-   * [Vim](Vim)
-   * :construction: [Ruby](Ruby)
    * :up: [htop](Htop)
    * :construction: [wavemon](Wavemon)
-   * :construction: [weechat](Weechat)
-   * [Qt5](Qt)
-   * [wicd-curses](wicd-curses)
-   * ~~[fbterm](fbterm) (256 colors without X!)~~
+   * :up: [Node](Node)
+   * [Vim](Vim)
    * :new: [i3](i3) A better window manager
    * :new: [urxvt](urxvt) 256 color terminal!
+   * :construction: [Ruby](Ruby)
+   * :construction: [weechat](Weechat)
+   * [Qt5](Qt)
+   * ~~[wicd-curses](wicd-curses)~~
+   * ~~[fbterm](fbterm) (256 colors without X!)~~
 
 **Typical Utilities**
 
