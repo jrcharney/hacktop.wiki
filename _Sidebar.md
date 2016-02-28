@@ -22,8 +22,8 @@
    * [Qt5](Qt)
    * [wicd-curses](wicd-curses)
    * ~~[fbterm](fbterm) (256 colors without X!)~~
-   * [i3](i3) A better window manager
-   * [urxvt](urxvt) 256 color terminal!
+   * :new: [i3](i3) A better window manager
+   * :new: [urxvt](urxvt) 256 color terminal!
 
 **Typical Utilities**
 
