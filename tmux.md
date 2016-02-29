@@ -46,6 +46,8 @@ While you can go to the GNU Savannah and use  `git clone git://git.savannah.gnu.
 
 ## See Also
 * [Vim](Vim)
+* [Linux Toys](Linux Toys)
+* [Htop](htop)
 * [Powerline](Powerline)
 
 ## External Links
