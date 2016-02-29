@@ -3,17 +3,23 @@
 **urxvt**, or **rxvt-unicode** is a VT102 terminal emulator for the [X Windows System](X Windows System) forked from `rxvt` by Marc Lehmann.  `urxvt` has many appealing features, such as transparency and 256 color support.  Features We'll attempt to enable.
 
 ## Prerequirements
-`urxvt` appears to rely on [Perl](Perl).  Perl is installed by default, and is generally up to date.  The current version of Perl include with [Rapsbian](Raspbian) and most other Linux systems is v5.20 or v5.20.2.
+`urxvt` appears to rely on [Perl](Perl).  Perl is installed by default, and is generally up to date.  The current version of Perl include with [Rapsbian](Raspbian) and most other Linux systems is v5.20 or v5.20.2.  Still the library wasn't installed so install `libperl5.20` and `libperl-dev`.
 
-It would probably be ideal to install [i3](i3) first.  It is also recommended to compose a `~/.Xresources` file first to make `urxvt` usable.
+urxvt will look for X and `tic` (which is part of `terminfo`).  The best way to handle that is to install [tmux](tmux) before this.
 
-Obviously you'll want to make sure the following packages are installed.
+Basically here's what I've come up with.
 
 > :wrench: TODO: There may be more. Check the configuration step.
 
 ```
-autoconf automake autotools libtool m4 perl
+autoconf automake autotools libtool m4 perl libperl5.20 libperl-dev libstartup-notification0 libstartup-notification0-dev libtinfo-dev'
 ```
+
+~~It would probably be ideal to install [i3](i3) first.  It is also recommended to compose a `~/.Xresources` file first to make `urxvt` usable.~~  You'll need to install i3 AFTER `urxvt` if she wants.
+
+
+X11/Xft
+fontconfig
 
 ## Installation
 
