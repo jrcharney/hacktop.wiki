@@ -22,6 +22,7 @@
    * :up: [weechat](Weechat)
    * :new: [urxvt](urxvt) 256 color terminal!
    * :new: [i3](i3) A better window manager
+   * :new: [Ranger](ranger)
    * [Qt5](Qt)
    * ~~[wicd-curses](wicd-curses)~~
    * :radio: [Software Defined Radio](SDR)
