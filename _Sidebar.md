@@ -24,6 +24,7 @@
    * :new: [i3](i3) A better window manager
    * [Qt5](Qt)
    * ~~[wicd-curses](wicd-curses)~~
+   * :radio: [Software Defined Radio](SDR)
    * :video_game: [Linux Toys](Linux Toys)
 
 **Typical Utilities**
