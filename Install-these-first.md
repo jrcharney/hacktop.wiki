@@ -3,5 +3,5 @@
 > :wrench: **TODO**: This list will grow over time.
 
 ```
-autoconf bison build-essential gawk libffi-dev libgdbm3 libgdbm-dev libreadline-dev libreadline6-dev libssl-dev libyaml-dev zlib1g-dev 
+autoconf automake autotools bison build-essential flex gawk libffi-dev libfl-dev libgdbm3 libgdbm-dev libreadline-dev libreadline6-dev libssl-dev libtool libyaml-dev m4 zlib1g-dev
 ```
