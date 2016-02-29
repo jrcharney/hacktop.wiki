@@ -8,7 +8,7 @@ CMake will require the following software
 
 ## Installation
 
-> :memo: **NOTE:** Add `-j4` to the `make` step if you are using a Raspberry Pi 2 or 3.
+> :information_source: **NOTE:** Add `-j4` to the `make` step if you are using a Raspberry Pi 2 or 3.
 
 ```
 cd ~/Software
