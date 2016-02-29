@@ -24,13 +24,13 @@ fontconfig
 ## Installation
 
 ```
-$ cd Software
+$ cd ~/Software
 $ curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.22.tar.bz2 | tar xjv
 $ cd rxvt-unicode-9.22
-$ ./autogen.sh && ./configure && make -j4 && sudo make install # check to make sure we don't need sudo ldconfig
+$ ./autogen.sh && ./configure && make -j4 && sudo make install && sudo ldconfig
 ```
 
-### Composing the ~/.XResources file
+### Composing the ~/.Xresources file
 
 ### Setting urxvt up with i3
 
