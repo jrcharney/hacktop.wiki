@@ -15,7 +15,7 @@
    * :up: [CMake](CMake)
    * :up: [tmux and ncurses](Tmux)
    * :up: [htop](Htop)
-   * :construction: [wavemon](Wavemon)
+   * :up: [wavemon](Wavemon)
    * :up: [Node](Node)
    * [Vim](Vim)
    * :up: [Ruby](Ruby)
