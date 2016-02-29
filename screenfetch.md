@@ -27,6 +27,7 @@ $ screenfetch
 * [lsb_release](lsb_release)
 * [Archey](Archey)
 * The `uname -a` command.
+* [Linux Toys](Linux Toys)
 
 ## External links
 * https://github.com/KittyKatt/screenFetch
