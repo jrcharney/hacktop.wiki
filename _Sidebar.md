@@ -17,10 +17,10 @@
    * :construction: [wavemon](Wavemon)
    * :up: [Node](Node)
    * [Vim](Vim)
-   * :new: [i3](i3) A better window manager
-   * :new: [urxvt](urxvt) 256 color terminal!
    * :construction: [Ruby](Ruby)
    * :construction: [weechat](Weechat)
+   * :new: [urxvt](urxvt) 256 color terminal!
+   * :new: [i3](i3) A better window manager
    * [Qt5](Qt)
    * ~~[wicd-curses](wicd-curses)~~
    * ~~[fbterm](fbterm) (256 colors without X!)~~
