@@ -15,8 +15,6 @@ $ sudo apt-get install autoconf bison build-essential libssl-dev libyaml-dev lib
 
 ## Install ruby
 
-> :up: **UPDATE:** Ignore what I said about rbenv.  It doesn't make ruby visible to any application like [Weechat](Weechat) that could use it for plugins. **THIS SECTION WILL NEED A REWRITE!**
-
 In previous incarnations of my projects, I told you to go use [RVM](https://rvm.io/).  Considering all the places RVM decided to modify the `$PATH` variable, it was time for it to hit the road. (Check the other dot files in the home directory if you uninstalled RVM and make sure that RVM is not part of the `$PATH` in those files!)  It turns out a lot of people don't like RVM any more and have moved on to [rbenv](https://github.com/sstephenson/rbenv) and [ruby-build](https://github.com/sstephenson/ruby-build).  However rbenv is just as bad.  The whole "shims" system is a sham.  You try to install other software like [weechat] plugins and it will try to install Debian/Ubuntu/Linux Mint/Raspbian's really old version of Ruby (1.9.3) Never mind that as of this last update Ruby's latest stable is 2.3.0.
 
 This leaves us with [chruby](https://github.com/postmodern/chruby) as the Ruby manager. It's also important to note that [ruby-install](https://github.com/postmodern/ruby-install), the installer that complements `chruby` is decoupled and separate from chruby, so we will need to install that too.
