@@ -1,5 +1,3 @@
-> :construction: **UNDER RECONSTRUCTION:** This page DESPERATELY needs to be rewritten.  Don't use it until I can get to it.  I should have it fixed by this weekend. I apologize for this inconvenience. (2/26/2016) 
-
 **Ruby** is a is a dynamic, reflective, object-oriented, general-purpose programming language. It was designed and developed by Yukihiro "Matz" Matsumoto.
 
 You may have noticed that like with [Python](Python) that Ruby was installed on your Pi if you have a Pi 2. Well that version is super old. Practically everything that it relies uses version 1.9.1, despite there being a newer version (2.3.0 as of 12/25/2015).  There's also an easy way to install the new version and for both the old version and the new version to coexist.
