@@ -4,7 +4,7 @@
 
 ## Prerequirements
 
-More than likely, you'll need to have [ncurses](tmux) installed first, so follow the tmux instructions.
+More than likely, you'll need to have [ncurses](tmux) installed first, so follow the tmux instructions.  And also [Python](Python).
 
 ```
 automake autotools m4 libtool python flex bison build-essential libfl-dev
