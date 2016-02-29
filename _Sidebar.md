@@ -18,8 +18,8 @@
    * :construction: [wavemon](Wavemon)
    * :up: [Node](Node)
    * [Vim](Vim)
-   * :construction: [Ruby](Ruby)
-   * :construction: [weechat](Weechat)
+   * :up: [Ruby](Ruby)
+   * :up: [weechat](Weechat)
    * :new: [urxvt](urxvt) 256 color terminal!
    * :new: [i3](i3) A better window manager
    * [Qt5](Qt)
