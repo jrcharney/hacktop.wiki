@@ -27,9 +27,11 @@ Make is pretty much your standard software for building software, and the instru
 ```
 
 What happens here
-* `./configure` run a script that executes configuration. Some software projects don't have this.
-* 'make` which is the command that tells the software to look for a __makefile__ in the current diretory and use it to build software.  This file contains a list of `gcc` and/or `g++` commands for the most part.  A makefile allows for the person who downloads the software to automate this process rather than compile each file individually, much like a shell script. Multicore devices, like the Raspberry Pi 2, add the `-jn` argument where `n` is the number of processors you want to devote to completing this process. The advantage of doing this is that things are completed much sooner when you use `-j4`.  Older Raspberry Pis (Pre-Pi 2) can't use this option.
-* `sudo make install` is often the third and final step of the `./configure && make && sudo make install` trio.  It executes the `install` command that may be in the make file to move the software that we built into some place like `/usr/local`.  Because that directory is outside of the home directory, root access is required, hence the `sudo` command.
+
+*    `./configure` run a script that executes configuration. Some software projects don't have this.
+*    `make` which is the command that tells the software to look for a __makefile__ in the current diretory and use it to build software.  This file contains a list of `gcc` and/or `g++` commands for the most part. A makefile allows for the person who downloads the software to automate this process rather than compile each file individually, much like a shell script.
+    Multicore devices, like the Raspberry Pi 2, add the `-jn` argument where `n` is the number of processors you want to devote to completing this process. The advantage of doing this is that things are completed much sooner when you use `-j4`.  Older Raspberry Pis (Pre-Pi 2) can't use this option.
+*    `sudo make install` is often the third and final step of the `./configure && make && sudo make install` trio.  It executes the `install` command that may be in the make file to move the software that we built into some place like `/usr/local`.  Because that directory is outside of the home directory, root access is required, hence the `sudo` command.
 
 CMake projects are constructed a bit differently.  Generally you have to creat the `build/` directory, go to it, and then run a `cmake` command to execute the makefile in the parent directory like so.
 ```
