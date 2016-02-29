@@ -12,7 +12,7 @@
    * [Clone this repo](Git)
    * :up: [Python](Python)
    * :up: [CMake](CMake)
-   * :up: [tmux](Tmux)
+   * :up: [tmux and ncurses](Tmux)
    * :up: [htop](Htop)
    * :construction: [wavemon](Wavemon)
    * :up: [Node](Node)
