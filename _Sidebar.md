@@ -6,7 +6,7 @@
    * :heart:  [TLDR version](Install the Software#tldr)
    * :new:  [Windows version](Install the Software#doing-this-in-windows)
 3. :up: [Setup your Raspberry Pi](Setup your Raspberry Pi)
-   * :up: [Enable WiFi](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#enable-wifi)
+   * :up: [Enable WiFi](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#enable-wifi) :signal_strength: 
    * [Do a firmware update!](https://github.com/jrcharney/hacktop/wiki/Setup-your-Raspberry-Pi#do-a-firmware-update)
 4. [Download the Missing Parts](Download the Missing Parts)
    * [Clone this repo](Git)
