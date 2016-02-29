@@ -19,7 +19,7 @@ $ sudo apt-key adv --keyserver keys.gnupg.net --recv-keys 11E9DE8848F2B65222AA75
 $ sudo bash -c "echo 'deb https://weechat.org/raspbian jessie main' >/etc/apt/sources.list.d/weechat.list"
 $ sudo bash -c "echo 'deb-src https://weechat.org/raspbian jessie main' >>/etc/apt/sources.list.d/weechat.list"
 $ sudo apt-get update
-$ sudo apt-get install weechat-curses weechat-plugins
+$ sudo apt-get install weechat-curses weechat-plugins weechat-doc weechat-scripts
 ```
 
 `weechat-plugins` is optional, but highly recommended.  Because the current version of Raspbian came with a version of [Ruby](Ruby), there is a good chance that the version that you installed will likely be ignored in favor of the version that is in the Debian Jessie repo. In a perfect world, Matz would learn how to create a `/etc/apt/sources.list.d/ruby.list` file such that updating ruby would be easy rather than having to put up with RVM or Rbenv.
