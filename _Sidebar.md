@@ -25,6 +25,7 @@
    * [Qt5](Qt)
    * ~~[wicd-curses](wicd-curses)~~
    * ~~[fbterm](fbterm) (256 colors without X!)~~
+   * :video_game: [Linux Toys](Linux Toys)
 
 **Typical Utilities**
 
