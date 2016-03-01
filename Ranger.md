@@ -2,8 +2,21 @@
 
 **Ranger** is a console file manager with [vi](Vim) key bindings. It provides a minimalistic and nice [curses](tmux) interface with a view on the directory hierarchy. It ships with `rifle`, a file launcher that is good at automatically finding out which program to use for what file type.
 
-What piques my interest with this program is that it looks like a vim-alternative to w3m's emacs interface.
+## Prerequirements
 
+Obviously, [Python](Python) and [Ncurses](tmux) are required.  To really get the most out of this, you should get [urxvt](urxvt).
+
+## Installation
+
+The binary version that comes with Raspbian is 1.6.1-1.  The current stable is 1.7.2.
+
+```
+$ cd ~/Software
+$ git clone https://github.com/hut/ranger
+$ cd ranger
+```
+
+## Usage
 ## See Also
 * [i3](i3)
 * [urxvt](urxvt)
