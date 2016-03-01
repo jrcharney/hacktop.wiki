@@ -6,6 +6,12 @@
 
 Obviously, [Python](Python) and [Ncurses](tmux) are required.  To really get the most out of this, you should get [urxvt](urxvt).
 
+You'll also want to install these packages
+
+```
+w3m w3m-img
+```
+
 ## Installation
 
 The binary version that comes with Raspbian is 1.6.1-1.  The current stable is 1.7.2.
