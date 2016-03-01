@@ -2,9 +2,9 @@ This page is dedicated to **fonts**, or the typeface.
 
 There is a difference between the Console Font and the Terminal Font.  You should only change the latter, which I will discuss later in this article.
 
-## Console Font
+## Console Fonts
 
-> :no_entry: **DO NOT CHANGE THIS!** This section just explains how it is done.  It can also be useful to undo mistakes.
+> :no_entry: **DO NOT CHANGE THIS!** This section just explains how it is done.  This section can also be useful to undo mistakes.  See [Terminal Fonts](https://github.com/jrcharney/hacktop/wiki/Fonts#terminal-fonts) for the stuff that is OK to change.
 
 While it is possible to change the font of the terminal (and by "terminal" that I mean the raw terminal, or console, that is not in some terminal emulator program like [urxvt](urxvt) ), changing these settings is NOT recommended.  However, knowing about how to manipulated still is useful.
 
@@ -72,7 +72,7 @@ The default boot/kernel font is TerminusBold.
 
 To see the list of characters available, type `sudo showconsolefont`.  For an ASCII table, try using `man ascii`.
 
-## Terminal Font
+## Terminal Fonts
 
 If you are going to change the font, change it for the Terminal Emulator program you are using.  You have access to the console, but you are in an environment were it is safe to manipulate fonts.  I'll go into detail with that in the [urxvt](urxvt) article where we will also change the settings for colors too.
 
