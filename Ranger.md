@@ -20,9 +20,11 @@ The binary version that comes with Raspbian is 1.6.1-1.  The current stable is 1
 $ cd ~/Software
 $ git clone https://github.com/hut/ranger
 $ cd ranger
+$ sudo make install
 ```
 
 ## Usage
+
 ## See Also
 * [i3](i3)
 * [urxvt](urxvt)
