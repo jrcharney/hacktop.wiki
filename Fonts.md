@@ -108,6 +108,15 @@ Generally, user installed fonts go in `/usr/local/share/fonts/`.
 
 ## Which fonts should I install?
 
+> :wrench: **TODO:** Add more font packages to this list.
+
+`sudo apt-get install` these packages.
+
+```
+fonts-liberation                  # Fonts with the same metrics as Times, Arial, and Courier
+ttf-mscorefonts-installer         # Installer for Microsoft TrueType core fonts
+```
+
 ## See Also
 * [urxvt](urxvt)
 * [toilet](Linux Toys)
