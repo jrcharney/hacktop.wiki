@@ -106,7 +106,7 @@ sudo apt-get install toilet toilet-fonts
 Also consider installing some of the other pacakges from Caca Labs for some more ASCII art fun.
 
 ```
-sudo apt-get libcaca0 libcaca-dev caca-utils
+sudo apt-get install libcaca0 libcaca-dev caca-utils
 ```
 
 ### Usage
