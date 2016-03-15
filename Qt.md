@@ -24,6 +24,8 @@ sudo apt-get update && sudo apt-get upgrade
 
 The list of prerequired packages got to be very long, so [I wrote a script](https://github.com/jrcharney/hacktop/blob/master/qt/aptget_install_qt5_pkgs.sh) help download them all.
 
+Even if you installed [Ruby](Ruby) before hand, you'll still be asked to install some Ruby packages from the repo, which is OK.
+
 ```
 $ cd ~/Software
 $ git clone https://github.com/jrcharney/hacktop
@@ -45,6 +47,10 @@ Next, we need to edit the `qtbase/configure`. In the command mode of vim, type `
 
 The part of the `qtbase/configure` file we want to edit will look something like this.
 
+> :wrench: **TODO:** I may need to update this section.  Things have changed.
+
+Somewhere near line 815, you should see this
+
 ```
 # flags for libdbus-1
 QT_CFLAGS_DBUS=
@@ -53,7 +59,10 @@ QT_LIBS_DBUS=
 # flags for Glib (X11 only)
 QT_CFLAGS_GLIB=
 QT_LIBS_GLIB=
+```
 
+
+```
 # flags for GStreamer (X11 only)
 QT_CFLAGS_GSTREAMER=
 QT_LIBS_GSTREAMER=
@@ -81,7 +90,7 @@ gnueabihf/glib-2.0/include/ -I/usr/include/libxml2/"
 QT_LIBS_GSTREAMER=
 ```
 
-The other change to `qtbase/config` is to look for the `QT_CFLAGS_FONTCONFIG` section. (ESC then type `:/QT_CFLAGS_FONTCONFIG` then press enter).  It should jump to the part of the file that looks kind of like this.
+The other change to `qtbase/configure` is to look for the `QT_CFLAGS_FONTCONFIG` section. (ESC then type `:/QT_CFLAGS_FONTCONFIG` then press enter).  It should jump to the part of the file that looks kind of like this.
 
 ```
 # auto-detect FontConfig support
@@ -115,7 +124,7 @@ Normally, when we do the `./configure && make && sudo make install` process, we 
 # The original instructions wanted all the output to be sent to files using `&>`.
 # It made more sense to pipe them through a tee command, that is `| tee`.
 # Configure (This will take a few hours on the B+. Ditto for the Pi 2. At least a couple on the Pi 2.)
-$ ./configure -v -opengl es2 -device linux-rasp-pi-g''+ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 | tee output_configure.log
+$ ./configure -v -opengl es2 -force-pkg-config -device linux-rasp-pi-g++ -device-option CROSS_COMPILE=/usr/bin/ -opensource -confirm-license -optimized-qmake -reduce-exports -release -qt-pcre -make libs -prefix /usr/local/qt5 2>&1 | tee output_configure.log
 # Make (This will take two days on the Pi B+.  Use `-j4` on the Pi 2 and it will be done in about five hours.)
 $ make | tee output_make.log
 # Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
@@ -132,8 +141,8 @@ Otherwise, open `~/.bashrc` and add the export command with a text editor. This 
 
 ```
 export PATH="/usr/local/qt5/bin:$PATH"       # This will put the qt5 path before /usr/bin but after the ~/.rbenv path
-export PATH="$HOME/.rbenv/bin:$PATH"         # This still puts ~/.rbenv at the beginning where rbenv likes to be.
-eval "$(rbenv init -)"  
+# export PATH="$HOME/.rbenv/bin:$PATH"         # This still puts ~/.rbenv at the beginning where rbenv likes to be.
+# eval "$(rbenv init -)"  
 # export PATH="$PATH:/usr/local/qt5/bin"     # DON'T DO THIS!
 ```
 
@@ -204,3 +213,4 @@ $ ls -lh output*
 * [KDE](K Desktop Environment)
 * [Atom](Atom editor)
 * [GQRX](GQRX)
+

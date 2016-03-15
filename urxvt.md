@@ -23,18 +23,22 @@ fontconfig
 
 ## Installation
 
+It is super important that you add `--enable-256-color` to get 256 colors to work.  Don't tinker with `~/.bashrc` to get it to work, it won't work.  Don't tinker wioth `~/.tmux.conf` either because that won't work.)  If you didn't do that, recompile `urxvt` 
+
 ```
 $ cd ~/Software
 $ curl -SL http://dist.schmorp.de/rxvt-unicode/rxvt-unicode-9.22.tar.bz2 | tar xjv
 $ cd rxvt-unicode-9.22
-$ ./autogen.sh && ./configure && make -j4 && sudo make install && sudo ldconfig
+$ ./autogen.sh && ./configure --enable-256-color && make -j4 && sudo make install && sudo ldconfig
 ```
+
+> :wrench: **TODO:** See if I can/should use `--enable-xft` and `--enable-transparency` on a Raspberry Pi 2.
 
 ### Composing the ~/.Xresources file
 
 ### Setting urxvt up with i3
 
-`i3` opens terminal emulators using <kbd>Alt</kbd>+<kbd>Enter</kbd>.  Raspbian still uses LXTerminal which programs like [weechat](WeeChat) have issues with because they use the <kbd>F*</kbd> keys.  To set this as the default terminal, we need to edit `~/.xinitrc`.
+`i3` opens terminal emulators using <kbd>Alt</kbd>+<kbd>Enter</kbd>.  Raspbian still uses LXTerminal which programs like [weechat](WeeChat) have issues with because they use the <kbd>F#</kbd> keys.  To set this as the default terminal, we need to edit `~/.xinitrc`.
 
 ### Copy and Paste
 
