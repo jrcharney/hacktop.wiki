@@ -23,7 +23,8 @@
    * :new: [urxvt](urxvt) 256 color terminal!
    * :new: [i3](i3) A better window manager
    * :new: [Ranger](ranger)
-   * [Qt5](Qt)
+   * :up: [Qt5](Qt)
+   * :new: [Chromium](Chromium)
    * ~~[wicd-curses](wicd-curses)~~
    * :radio: [Software Defined Radio](SDR)
    * :video_game: [Linux Toys](Linux Toys)
