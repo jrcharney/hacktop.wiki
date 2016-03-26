@@ -51,12 +51,12 @@ Build failed
 
 In this case, that failure is a good thing because it means we have Apache Ant installed!
 
-
+```
 $ curl -SL http://www-us.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz | tar xvz
 $ sudo mv apache-maven-3.3.9 /opt/
 $ whereis mvn                       # mvn: ... /opt/apache-maven-3.3.9/bin/mvn
 $ which mvn                         # returns nothing
-
+```
 
 ## See Also
 * [Java](Java)

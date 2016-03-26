@@ -1,10 +1,10 @@
-> :under_construction: **NEW PAGE!** This is a new page, so things may change, as they are under construction.
+> :construction: **NEW PAGE!** This is a new page, so things may change, as they are under construction.
 
 **JRuby** is an implementation of the [Ruby](Ruby) programming language using the [Java](Java) Virtual Machine (JVM).  So as you would imaging, before installing this, you should probably install both Ruby and Java.
 
 ## Installation
 
-> :under_construction: **This section is undergoing a rewrite.**
+> :construction: **This section is undergoing a rewrite.**
 
 You'll want to install Ruby using `ruby-install` which I had explained on my [Ruby](Ruby) page.  You will also need to install Oracle's Java Development Kit which I explaned on my [Java](Java) page.  And for good measure, let's install [Apache Ant](Ant).
 
@@ -24,7 +24,6 @@ $ sudo ln -s /opt/rubies/jruby-9.0.5.0/bin/jruby /usr/local/bin/jruby
 $ jruby --version
 jruby 9.0.5.0 (2.2.3) 2016-01-26 7bee00d Java HotSpot(TM) Client VM 25.73-b02 on 1.8.0_73-b02 +jit [linux-arm]
 ```
-
 
 
 ## See Also

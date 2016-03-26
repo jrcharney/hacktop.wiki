@@ -1,4 +1,4 @@
-> :under_construction: **UNDER CONSTRUCTION!** This is a new page. As such, it is under construction.
+> :construction: **UNDER CONSTRUCTION!** This is a new page. As such, it is under construction.
 
 > :info: This page is part of a series on [Data Science](Data Science).
 
@@ -17,7 +17,7 @@ $ java -Dfile.encoding=utf-8 -Xms256M -Xmx1024M -jar tabula.jar
 
 In [Chromium](Chromium), open https://127.0.0.1:8080/ or use another computer to access Tabula at port 8080.
 
-Press >kbd>Ctrl</kbd>+<kbd>C</kbd> to close Tabula.
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to close Tabula.
 
 ```
 gem install bundler

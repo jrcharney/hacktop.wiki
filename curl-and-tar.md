@@ -1,4 +1,4 @@
-Throughout this wiki, I've been showing how to download stuff using the utilities __curl__ and __tar__ such that we can avoid 
+Throughout this wiki, I've been showing how to download stuff using the utilities **curl** and **tar** such that we can avoid 
 
 ## Curl and Tar
 Just as using [Git](git) command like `git clone`, `git pull`, `git checkout` downloads a set of files like they are as a directory, I like to let `curl` and `tar` emulate that behavior when downloading something.  And such stuff is put into my `~/Software` folder when ever it is a git repo or compressed archive that isn't of my own handy work.  (PROTIP: This is a good practice.  Put your stuff in `~/Projects` and other people's stuff in `~/Software`, and put it inside another folder if you get something from GitHub or BitBucket to remember who makes it (i.e. `/Software/jrcharney/rigel`.)
@@ -46,8 +46,13 @@ The solution to this problem is to remove the `/download` part before you run it
 curl -SL http://sourceforge.net/projects/levent/files/libevent/libevent-2.1/libevent-2.1.5.beta.tar.gz | tar xzv
 ```
 
+### When can't you curl?
+
+Piping `curl` to `tar` seems like it can uncompress anything, until you run into `.zip` files where you can't use `tar` for `.zip` files, and `unzip` which is used to unzip `.zip` files doesn't play well with `curl` or `wget`.
+
+
 ## Tar only
-__Tar__ is used for _archiving_, that is bundling a set of files together.  When using [GCC](GCC)'s `gcc` or `g++` to archive, the program `ar` is used to archive a set of files together which some people call a _library_.  If such a library is compiled, it is often called a _shared object_.  Tar is not used for that purpose.
+**Tar** is used for _archiving_, that is bundling a set of files together.  When using [GCC](GCC)'s `gcc` or `g++` to archive, the program `ar` is used to archive a set of files together which some people call a _library_.  If such a library is compiled, it is often called a _shared object_.  Tar is not used for that purpose.
 
 Tar is used for archiving, but often it is paired up with a compression program like `gzip`, `bzip2`, or `xz`.
 
@@ -84,7 +89,7 @@ Creating a compressed archive is the inverse of our decompress-unarchive procedu
 ```
 tar -cJvf project.tar.xz project/
 ```
-Instead of the directory `project/` we can add a set of files, but lately most of the stuff put into a __tarball__, as these files are sometimes called, are put into a folder first.  Which is a good practice.
+Instead of the directory `project/` we can add a set of files, but lately most of the stuff put into a **tarball**, as these files are sometimes called, are put into a folder first.  Which is a good practice.
 
 There are other procedures for adding files and making changes to tarballs, but for [simplicity](Keep It Simple Stupid), it's so much easier to make changes to that directory and creating a new tarball.
 
