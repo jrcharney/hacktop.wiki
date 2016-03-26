@@ -21,8 +21,12 @@ I'm not sure why the postmodern guys would suggest doing a download of a `.zip` 
 
 So we're going to tweak those instructions.  We're also going to do what we can to make the newer version of 
 
+> NOTE: I'm still trying to understand where I should put this. I don't know why when I put ruby into `/opt/rubies/' it didn't just put everything into a `ruby-2.3.0` folder.
+
 ```
 $ cd ~/Software
+$ cd mkdir rubies
+$ sudo mv rubies /opt/
 $ git clone https://github.com/postmodern/chruby
 $ git clone https://github.com/postmodern/ruby-install
 $ cd chruby
@@ -32,9 +36,14 @@ $ cd ruby-install
 $ sudo make install
 $ exit                                   # leave the shell then log back in
 $ cd ~/Software/ruby-install
-$ sudo ruby-install --system ruby 2.3.0  # See the note below about this step.
+$ sudo ruby-install --prefix /opt/rubies/ruby-2.3.0/ ruby 2.3.0  #--system ruby 2.3.0  # See the note below about this step.
+# I'm starting to think adding "sudo" might not have been such a good idea, 
+# especially since all the stuff we added is now owned by root instead of pi.
+# This next command should fixt that.
+$ sudo chown -R pi:pi /opt/rubies/ruby-2.3.0/
 $ sudo reboot                            # Confirm the changes made by chruby
 # INSTALL EVERYTHING ELSE AS GEMS!  These will be stored in /usr/local/source/ruby-2.3.0/gems or ~/.gems
+# actually it would be /usr/local/lib/ruby/gems/2.3.0
 # ...
 # Test to see if Ruby and IRB work
 $ which ruby
@@ -70,7 +79,7 @@ It appears `ruby-install` still has some issues. Namely, using `--latest` is use
 
 We can't remove the older version of Ruby (1.9.3) because of the stuff that Raspbian depends on it, but we can trick it into using a newer version.  Hopefully **DEBIAN** will come to its senses as this is a problem that effects Ubuntu and Linux Mint as well.  So if you are installing `ruby` with the chruby/ruby-install setup,  you'll defintely want to use `sudo ruby-install`.
 
-:warning: **DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL** :warning: 
+> :warning: **DO NOT INSTALL JRUBY THROUGH RUBY-INSTALL** :warning: See [JRuby](JRuby) for how to install that.
 
 If you using [Java] with Ruby using jRuby, I highly recommend you install ORACLE'S VERSION of Java, not OpenJDK.  Oracle's is more up to date.  But if you do it using `ruby-install`, it will not stop, not even with CTRL+C and try to install the older OpenJDK from Raspbian.  You'll need to CTRL+Z then open `htop` to kill the 'apt-get' process, and then delete all the latest items that were recorded in `/var/log/apt/history.log` with `sudo apt-get remove` to roll back the stuff you didn't want to install in the first place.
 
@@ -133,7 +142,8 @@ As usual, `commit` then `push`.
 * [GCC](GCC) - `gcc` and `g++`
 * [Java](Java)
 * [Don't Repeat Yourself](Don't Repeat Yourself)
-* [Janus](Janus)
+* ~~[Janus](Janus)~~
+* [Tabula](Tabula)
 
 ## External Links
 * https://www.ruby-lang.org/

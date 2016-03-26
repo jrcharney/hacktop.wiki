@@ -126,31 +126,22 @@ $ ./configure -v -opengl es2 -force-pkg-config -device linux-rasp-pi-g++ -device
 $ make | tee output_make.log
 # Make Install (This will take a few hours on the B+. About a half hour on the Pi 2.)
 $ sudo make install | tee output_make_install.log
+$ sudo bash -c 'echo "export PATH=/usr/local/qt5/bin:\$PATH" > /etc/profile.d/qt.sh'
 ```
 
-If you did not [Ruby](Ruby) via rbenv, you can add the qt5 path this way, 
-
-```
-$ echo 'export PATH="/usr/local/qt5/bin:$PATH"' >> ~/.bashrc
-```
-
-Otherwise, open `~/.bashrc` and add the export command with a text editor. This path MUST be before /usr/bin in the path or the other version of qt will be used.
-
-```
-export PATH="/usr/local/qt5/bin:$PATH"       # This will put the qt5 path before /usr/bin but after the ~/.rbenv path
-# export PATH="$HOME/.rbenv/bin:$PATH"         # This still puts ~/.rbenv at the beginning where rbenv likes to be.
-# eval "$(rbenv init -)"  
-# export PATH="$PATH:/usr/local/qt5/bin"     # DON'T DO THIS!
-```
-
-Remember, you just need to add that first line before those other two lines if you have a custom Ruby set up installed.
-
-And just to remind you why NOT to add that last line (which I've commented out), if you add the path for your local install after, and if your system has some binary that you don't want to use, it will pick the `/usr/bin` path first before the path that you wanted in in the `/usr/local/qt5/bin` or `/usr/local/bin`.
+>    *TIP*: You could heredoc that `sudo bash -c` line.  It's more useful for multi line.  Just be sure to escape your dollar signs like this `\$`, so `bash` won't process them.
+    ```
+    sudo bash -c 'cat > /etc/profile.d/qt.sh << EOF
+    export PATH=/usr/local/qt5/bin:\$PATH
+    EOF'
+    ```
 
 Let's wrap this up.
+
 ```
-# Run ~/.bashrc
-$ source ~/.bashrc
+# Let's source this file.  If it doesn't add to your $PATH, you can open a new terminal.
+$ source /etc/profile.d/qt.sh
+# If that doesn't work. Open a new termnal.
 # And to make sure everything works, let's ask where qmake is.
 $ whereis qmake
 qmake: /usr/bin/qmake /usr/local/qt5/bin/qmake
