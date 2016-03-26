@@ -1,4 +1,4 @@
-> :under_construction: **NEW PAGE!** This is a new page. As such, there may be errors.
+> :construction: **NEW PAGE!** This is a new page. As such, there may be errors.
 
 **Apache Ant** is a software tool for automating software build processes.  It is a build automation utility much like [make](make) or [cmake](CMake), but it appears to apply to [Java](Java) projects and it nees an [XML](XML) file called `build.xml` in the directory `ant` is to be run in, in order to work.
 
