@@ -27,6 +27,8 @@ Installing Git has pretty much been done for you on most Debian or Fedora based 
 	eol = lf
 [color]
 	ui = true
+[push]
+	default = simple
 ```
 
 I'll eventually post some curl instructions to download that dummy file for you to fill out the name and email fields later.
@@ -35,6 +37,10 @@ Alternatively, you can use
 ```
 $ git config --global user.name "John Doe"
 $ git config --global user.email johndoe@example.com
+$ git config --global push.default simple
+$ git config --global core.editor vim
+$ git config --global core.eol lf
+$ git config --global color.ui true
 $ git config --list                                      # see settings that were set
 ```
 
