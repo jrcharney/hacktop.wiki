@@ -19,7 +19,9 @@ This leaves us with [chruby](https://github.com/postmodern/chruby) as the Ruby m
 
 I'm not sure why the postmodern guys would suggest doing a download of a `.zip` file when it is so much easier just to CLONE IT and do a `git pull` for upgrades later!  
 
-So we're going to tweak those instructions.  We're also going to do what we can to make the newer version of 
+So we're going to tweak those instructions and make some major changes.
+
+For starters, it is a pain in the butt trying to install `.gem` files locally because every ruby manager wants it done there way, either in some `~/.gem` directory or somewhere that is more systemwide than local, so we're going to fix that.  You also need to explicty put ruby it its own folder.  `chruby` will recognize that you haver various versions of ruby in the directory `/opt/rubies', but if you are not explict with saying where in that directory, it will scatter those files to several directories.  This will be useful for when we install [JRuby](JRuby) later.  I'm also hoping this will resolve some issue with gem installtion because I really want to use Jekyll, but like every other project that is out there, it seems to be written for the people who worked on the software not for the people who want to work with the software.  Another thing we will do is add a file to `/etc/profile.d/` called `ruby.sh` which will add our ruby path to the path.  This worked quite well for [Java](Java) and I figure using it for JRuby would be just as effective.
 
 > NOTE: I'm still trying to understand where I should put this. I don't know why when I put ruby into `/opt/rubies/' it didn't just put everything into a `ruby-2.3.0` folder.
 
@@ -36,7 +38,11 @@ $ cd ruby-install
 $ sudo make install
 $ exit                                   # leave the shell then log back in
 $ cd ~/Software/ruby-install
-$ sudo ruby-install --prefix /opt/rubies/ruby-2.3.0/ ruby 2.3.0  #--system ruby 2.3.0  # See the note below about this step.
+$ ruby-install --prefix /opt/rubies/ruby-2.3.0/ ruby 2.3.0	# DO NOT ADD SUDO! A
+
+# ruby-install --system ruby 2.3.0  # See the note below about this step.
+
+
 # I'm starting to think adding "sudo" might not have been such a good idea, 
 # especially since all the stuff we added is now owned by root instead of pi.
 # This next command should fixt that.
@@ -47,17 +53,17 @@ $ sudo reboot                            # Confirm the changes made by chruby
 # ...
 # Test to see if Ruby and IRB work
 $ which ruby
-/usr/local/bin/ruby
+# /usr/local/bin/ruby
 $ which irb
-/usr/local/bin/irb
+# /usr/local/bin/irb
 $ which gem
-/usr/local/bin/gem
+# /usr/local/bin/gem
 $ ruby --version
-ruby 2.3.0p0 (2015-12-25 revision 53290) [arm7l-linux-eabihf]
+# ruby 2.3.0p0 (2015-12-25 revision 53290) [arm7l-linux-eabihf]
 $ irb --version
-irb 0.9.6(09/06/30)
+# irb 0.9.6(09/06/30)
 $ gem --version
-2.5.1
+# 2.5.1
 $ gem list
 
 *** LOCAL GEMS ***
@@ -73,6 +79,21 @@ psych (2.0.17)
 rake (10.4.2)
 rdoc (4.2.1)
 test-unit (3.1.5)
+
+$ gem install bundler             # A lot of projects use this one!
+```
+
+To get the version of `ruby` and the other in `/opt/rubies/` working, we need to make a `ruby.sh` file in `/etc/profile.d/`
+
+```
+$ sudo vim /etc/profile.d/ruby.sh
+```
+
+Then in vim write
+
+```
+export RUBY_HOME=/opt/rubies/ruby-2.3.0
+export PATH=$RUBY_HOME/bin:$PATH
 ```
 
 It appears `ruby-install` still has some issues. Namely, using `--latest` is useless! If you use `--latest` it will install the oldest version of the newer Ruby versions can install rather than the newest version that you wanted. **Be literal with the version!** The second point about this step is that it will install any version of ruby to `/home/pi/.rubies/` along with the other things.  This is OK if you are developing for Ruby, but if you are trying to upgrade from 1.9.3, and tell all the future software to use the newer version of ruby, you will need to use the `--system` argument to put this newer version in `/usr/local/` where it will override the 1.9.3. version in `/usr/`, assuming that in your `$PATH` variable, `/usr/local/bin` appears before `/usr/bin`, which it should!  If you don't use the `--system` variable, it will add to the path ~~/home/pi/.rubies/2.3.0/bin~~ before `/usr/local/bin` and `/usr/bin`.
@@ -89,6 +110,7 @@ Much like [Python](Python), Ruby has an interactive shell called `irb`.
 ## Gems worth installing
 
 > :wrench: TODO: Explain what at gem is.
+
 
 * compass
 * sass
