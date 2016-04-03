@@ -3,7 +3,7 @@
 **Scala** is a functional object-oriented language.
 
 ## Prerequrments
-Scala requirest two things: [Java](Java) and [Apache Ant](Apache Ant).  I've got instructions for both.  Use them.  There's also a [Ruby](Ruby) gem, but let's not worry about that right now. [curl](curl and tar) is required for the `./pull-binary-lib.sh` scrit.
+Scala requirest two things: [Java](Java) and [Apache Ant](Apache Ant).  I've got instructions for both.  Use them.  There's also a [Ruby](Ruby) gem, but let's not worry about that right now. [curl and tar](curl and tar) are required.
 
 ## Installation
 
