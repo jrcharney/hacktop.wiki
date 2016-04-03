@@ -60,14 +60,97 @@ I wish the Erlang folks would have considered putting Rebar3 in `/usr/local` and
 
 I didn't install documentation for Erlang because of how this installation instructions were written and how the installation was structured.
 
+## Hello World
+
+Much like [Scala](Scala), Erlang has several way you can write your code.
+
+### In the shell
+Notice that lines in Erlang end with a period.
+
+```
+$ erl -noshell -eval 'io:fwrite("Hello, world!\n"), init:stop().'
+Hello, World!
+```
+
+### As a shell script
+
+Use a text editor to make `hello.sh`
+
+```
+#! /usr/bin/env escript
+% HelloWorld.erl.sh
+main(_) -> io:fwrite("Hello, world!\n").
+```
+
+Run it like this
+
+```
+$ chmod u+x hello.erl.sh
+$ ./hello.erl.sh
+Hello, World!
+```
+
+### Compile it and Execute it
+
+Of course, most people would prefer to work with erlang like they would with Scala or Java: Compilation and Execution
+
+```
+% hello.erl
+-module(hello).
+-export([start/0]).
+
+start() ->
+	io:fwrite("Hello, world!\n").
+```
+
+Compile and execute. `erlc hello.erl` creates `hello.beam`.
+
+```
+$ erlc hello.erl
+$ erl -noshell -s hello start -s init stop
+Hello, world!
+```
+
+That is completely nasty. It works, but I think that `erl` step could have been nicer.  I'll have to look up a better version of this later.
+
+> TODO: Find a better `erl` compile command or a better `hello.erl` file.
+
+### REPL
+Erlang does have a [REPL](REPL). To leave it press <kbd>Ctrl</kbd>+<kbd>\</kbd> (backslash) or use `init:stop()`.
+
+It turns out in this example, yo need to write `hello.erl` first, which is why this section followed the previous section.
+
+```
+$ erl
+Erlang/OTP 18 [erts-7.3] [source-523e048] [smp:4:4] aync-threads:10] [hipe] [kernel-poll:false]
+
+Eshell V7.3 (abort with ^G)
+1> c(hello).
+{ok,hello}
+2> hello:start().
+Hello, world!
+ok
+3>			% Ctrl+\
+```
+
+## Other things to note
+* Erlang's EDoc documentation generator is inspired by Javadoc, but uses the same style of comments used in PostScript
+
 ## See Also
 * [Ruby](Ruby)
 * [Haskell](Haskell)
 * [Scala](Scala)
 * [Haxe](Haxe)
+* [TeX](TeX)
+* [Ghostscript](Ghostscript)
+* [Clojure](Clojure)
+* [Lisp](Lisp)
 
 ## Links
 * http://www.erlang.org/
 * http://www.rebar3.org/
 * https://github.com/erlang/otp/
 * https://github.com/erlang/rebar3/
+* https://erlangcentral.org/wiki/index.php?title=Hello_World
+* http://erlang.org/doc/apps/edoc/chapter.html
+

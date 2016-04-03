@@ -1,6 +1,6 @@
 > :construction: **NEW PAGE!**
 
-**Scala** is a functional object-oriented language.
+**Scala** is a Scalable Language. It is a functional object-oriented language intended to be compiled into Java bytecode (`.class` files).
 
 ## Prerequrments
 Scala requirest two things: [Java](Java) and [Apache Ant](Apache Ant).  I've got instructions for both.  Use them.  There's also a [Ruby](Ruby) gem, but let's not worry about that right now. [curl and tar](curl and tar) are required.
