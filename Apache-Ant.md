@@ -67,6 +67,7 @@ $ which mvn                         # returns nothing
 * [Apache Maven](Apache Maven)
 * [Apache Ivy](Apache Ivy)
 * [Apache Tomcat](Apache Tomcat)
+* [SBT](Scala)
 
 ## Links
 * http://ant.apache.org/

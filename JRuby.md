@@ -20,7 +20,18 @@ $ mkdir rubies
 $ sudo mv rubies /opt     # This way we have permission to the /opt/rubies directory
 $ cd /opt/rubies
 $ curl -SL https://s3.amazonaws.com/jruby.org/downloads/9.0.5.0/jruby-bin-9.0.5.0.tar.gz | tar xvz
-$ sudo ln -s /opt/rubies/jruby-9.0.5.0/bin/jruby /usr/local/bin/jruby
+$ sudo vim /etc/profile.d/jruby.sh
+```
+
+In Vim, we create a shell script with two lines in it defining the JRuby home and the path that JRuby is at.  This worked out for Java and Ruby so it is worth using for JRuby.
+
+```
+export JRUBY_HOME=/opt/rubies/jruby-9.0.5.0
+export PATH=$JRUBY_HOME/bin:$PATH
+```
+
+
+# $ sudo ln -s /opt/rubies/jruby-9.0.5.0/bin/jruby /usr/local/bin/jruby
 $ jruby --version
 jruby 9.0.5.0 (2.2.3) 2016-01-26 7bee00d Java HotSpot(TM) Client VM 25.73-b02 on 1.8.0_73-b02 +jit [linux-arm]
 ```
@@ -29,6 +40,7 @@ jruby 9.0.5.0 (2.2.3) 2016-01-26 7bee00d Java HotSpot(TM) Client VM 25.73-b02 on
 ## See Also
 * [Java](Java)
 * [Ruby](Ruby)
+* [Scala](Scala)
 * [Tabula](Tabula)
 
 ## JRuby Links

@@ -57,7 +57,8 @@ TODO: Show instructions for compiling and executing.
 * [Node](Node)
 * [Haskell](Haskell)
 * [OCAML](OCAML)
-* [JRuby](JRuby) (This also covers Apache Ant and Maven)
+* [JRuby](JRuby)
+* [Scala](Scala) (You defintely have to read this one!)
 
 ## External Links
 * http://java.com/en/download/
