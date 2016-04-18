@@ -40,6 +40,7 @@ You will be able to use Tabula at http://127.0.0.1:8080/
 * [Ruby](Ruby)
 * [JRuby](JRuby)
 * [Apache Ant](Apache Ant)
+* [Apache Maven](Apache Maven)
 
 ## Links
 

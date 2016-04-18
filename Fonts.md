@@ -117,6 +117,21 @@ fonts-liberation                  # Fonts with the same metrics as Times, Arial,
 ttf-mscorefonts-installer         # Installer for Microsoft TrueType core fonts
 ```
 
+## Other stuff to try
+
+
+Show the font paths
+
+```
+$ xset q | sed -n -e '/Font Path/,+1p' | sed -n -e 's/,/\n  /g;p'  # two spaces in that secnd sed command
+```
+
+fc-scan
+
+fc-cache
+
+fc-list
+
 ## See Also
 * [urxvt](urxvt)
 * [toilet](Linux Toys)

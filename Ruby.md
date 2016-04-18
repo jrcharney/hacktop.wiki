@@ -186,6 +186,8 @@ As usual, `commit` then `push`.
 * https://github.com/wayneeseguin/rvm
 * https://github.com/carlhuda/janus
 
+* http://bundler.io/
+
 ## Github pages/Jekyll links
 * http://jekyllrb.com/
 * http://jekyllrb.com/docs/deployment-methods/

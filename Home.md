@@ -34,3 +34,29 @@ Basically there are four things you need to do if you want to do this project:
 * [Ruby on Rails](Ruby on Rails) - At least not yet. Lot's of people still like to use Rails for MVC and Agile style development.
 * [MEAN Stack](MEAN) - At least not yet. I'm not a fan of using Angluar.js.  Express is nice.  And I would like to look into [Coffeescript](Coffeescript) along with [JSON](JSON), [JQuery](JQuery), and maybe [MongoDB](MongoDB), but a lot of it seems like a lot of stuff that isn't [KISSable](Keep It Simple Stupid).
 * [LAMP Stack](LAMP) - LAMP is so last decade, what with [NGinx](NGinx), [Node](Node), and [Jekyll](Jekyll).
+
+## Files That need work.
+
+These were Staged for commit recently, but never added yet because I haven't completed something or there's some part that is a cog of some step. This includes the following files.
+
+* [Fonts](Fonts) - I'm trying to understand how to look at fonts for terminals before setting them but there's no font program I can look at.
+* [GQRX](GQRX) - Ground zero for the whole SDR thing which for some reason wants LLVM
+* [Haskell](Haskell) - I've heard much about this. But once it became a necessary peice of the whole LLVM/Clang process, I just had to get it.
+* [LLVM and Clang](LLVM and Clang) - This is probably the most challenging process, especially since the binaries in the Debian repo are too old for what we need.  The other problem: installing LLVM and Clang from source is unbelievably taxing on the hardware, which is why a lot of people cross compile.  The other issue is what settings need to be added for the ARM architecture.  To talk about this on ##Linux in Freenode is like asking if there is a Fight Club in the Night Vale Dog Park. (Do not talk about the Dog Park!)
+* [Other Packages](Other packages) - All sorts of fun stuff to install.  Let your geek flag wave high!
+* [Python](Python) - The important parts should be ready.  I forget why I didn't stage this for commit.
+* [Ruby](Ruby) - Same reason as Python.
+* [Vim](Vim) - And Vim too.
+
+These were untracked recently, I forget why.
+
+* [Apache Thrift](Apache Thrift)
+* [The FAQ](FAQ)
+* [Haxe](Haxe)
+* [Powerline](Powerline) - Somebody asked about that recently
+* [Software Defined Radio](GQRX) - This file will now be used with [GQRX](GQRX)
+* [Sound](Sound) - Of course what good is that last page if we don't work on this page?
+
+Whatever the reasons, I need to clear my head of some stuff. Send an issue if I goofed up on something.
+
+Remember, what I am doing is a service both to you as well as to myself.  Not all problems will be resolved, but the ones that effect me will certainly.

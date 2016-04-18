@@ -83,15 +83,93 @@ Most people recommend the binary installation `sudo apt-get install gnuradio`). 
 
 OK, enough with the chit-chat!  Let's get coding.
 
-As attractive as [PyBombs](http://gnuradio.org/redmine/projects/pybombs/wiki) and 
+As attractive as [PyBombs](http://gnuradio.org/redmine/projects/pybombs/wiki) looks, let's not do that.
+
+Let's assume you've installed [cmake](Cmake) and [Qt](Qt) installed using our directions. To make things easier, do not install [Python 3](Python) yet.  I know. It's weird but just don't.  The GNU Radio guys, AND the Volk audio guys, didn't bother to port their software to work with Python 3 yet.  Never mind that this is 2016 and even a Raspberry Pi can run Python 3.
+
+You could install the Boost libraries using `git clone --recursive https://github.com/boostorg/boost' (We need to use `--recursive` because of all the subpackages in it), but we'll give Raspbian the benefit of the doubt.
+
+We'll also need to install a few Python packages using `pip`, but not with `pip` if you installed Python 3.  If you did, you'll need to be more explicit and say `pip2.7` so that it doesn't use `pip3.5`.  (Again, blame the GNU Radio guys).  Don't forget to upgrade it with `sudo pip2.7 install --upgrade pip` if asked. Again, be explicit in what version.
+
+Probably the most complicated thing we need to do is set the `PYTHONPATH` variable.  I much prefer to set these kinds of variables in `/etc/profile.d/` in a file called `python.sh` because they can be applied systemwide.  However, when we do this, we will need to open a new terminal for it to take place.
+
+Don not install `python-cheetah` from `apt-get`!  Install it using `pip` so that it installed at `/usr/local/` where `cmake` can find it.
+
+In fact, let's install our Python stuff with 'pip` and everything else either from source or with `apt-get`.
+
+Let's start by doing `sudo vim /etc/profile.d/python.sh`.
+
+```
+export PYTHONPATH=/usr/local/lib/python2.7/dist-packages
+```
+
+Open a new terminal when you've done this so that it applies to the shell.
+
+
+lxml, pygtk, numpy, wx fftw thrift? volk_compile_utils.py? 
+gsl-config SDL
+libgsm libcodec2 portaudio-2.0 orc-0.4?
+SSE?
+
+
+
+PyQt4 Qwt
+"Found unsuitable Qt version "5.6.0" from /usr/local/qt4/bin/qmake"
+Disableding gr-qtgui support						# Fine by me!
+
+There's still a lot of archaic crap that makes up these instructions.  And yes, I did mean crap.  For instance, spending some time on [Freenode](WeeChat), the guys in the [#Python](Python) channel think that using Cheetah was unnecessary.  And even though I said "You should install Qt5" and everyone seems to agree on that, GNU Radio will reply how it `Found unsuitable Qt version "5.6.0" from /usr/local/qt4/bin/make` and make you install Qt4 from the repo.  Then there is all the Documentation that is included which the compiler spends more time on that rather than the software and that take up over a gig of space.  For these reasons, we're not installing the documentation as you can just as easily look at it online or if you have a smartphone view it on that browser.
+
+I'm hoping to avoid installing `gr-qtgui`, but that does doesn't seem likely.  I want to give [wx](https://www.wxwidgets.org/) a try especially since they moved to GitHub last year (2015) and came out with a new version of their software about a month ago (February 2016) which looks decent.
+
+There's a good chance that those thing will need to be installed as Python modules because every time I run the `cmake` command with their repo counterpart, `cmake` can't seem to find them.
+
+lxml >-1.3.6, pygtk >=2.10.0, numpy, thrift volk_compile_utils.py? 
+Could NOT file GSL (missing GSL_INCLUDE_DIRS GSL_LIBRARY_DIRS)
+Mo package thrift. Binary thrift not found. TRY_SHM_VMCIRCBUF set to ON.			I'm starting to think maybe I don't need Thrift.
+Could not fined SDL (missing SDL_LIBRARY SDL_INCLUDE_DIR)
+
+
+wx fftw thrift
+portaudio-2.0 (portaudio.h not compatible (requires API 2.0)
+
+If you are having issues installing stuff with `pip`, try upgrading the setup tools either with `sudo pip2.7 install --upgrade setuptools` or `sudo easy_install -U setuptools`.
+
+You can't install PyGtk using `pip` or `easy_install`.  You'll get the "egg-info" error (error code 1), and a warning about how "Building PyGTK using distutils is only supported on windows" and that you need to read the "INSTALL file"
+
+The package `libevent-dev` is needed, however, if you install `libevent` with the [tmux](tmux) installation instructions I have provided, you won't need to install that.  I recommend the `tmux` instructions.
+
+I also recommend installing [Ruby](Ruby), [Java](Java), [Ant](Apache Ant), [Maven](Apache Maven), and [Apache Thrift](Apache Thrift).  Thrift is needed for `gr-ctrlport`.
+
+```
+$ sudo apt-get update && sudo apt-get upgrade
+$ sudo apt-get install libboost-all-dev swig libcppunit-dev libvolk-dev gsl-bin libzmq3-dev libusb-1.0-0-dev libsdl2-dev libuhd-dev libcomedi-dev libportaudio-dev fftw-dev libfftw3-dev libjack-dev libjack0 libqwt-dev libgsl0-dev libgsl0ldbl libgsm1 libgsm1-dev libgsm-tools libcodec2-0.4 libcodec2-dev libportaudio-dev liborc-0.4-0 liborc-0.4-dev auomake bison flex g++ git libssl-dev libtool make pkg-config libbit-vector-perl libclass-accessor-class-perl libcarp-clan-perl
+$ sudo pip2.7 install Cheetah lxml numpy thrift pygtk 	# don't use pip if it points to pip3.5.
+$ cd Software/
+
+$ cd ..
+$ git clone --recursive https://github.com/gnuradio/gnuradio/
+$ cd gnuradio
+$ mkdir build
+$ cd build
+$ cmake -Wno-dev -DENABLE_DOXYGEN=OFF -DENABLE_SPHINX=OFF -DENABLE_GRQTGUI=OFF ..
+$ make -j4
+$ make test
+$ sudo make install
+```
+
+> :note: NOTE: Some how after my first run of `make -j4` failed, I tried using `make clean` to undo anything, and it installed a bunch of Ruby Gems with Bundler.  It installed, `daemons`, `diff-lcs`, `evenmachine`, `rack`, `rspec-core`, `rspec-mocks`, `rspec-expectations`, `rack-test`, `thin`, and `rspec`.  To learn where they were plut, type `bundle show [gemname]`.  Hopefully when you install it correctly, it will install these gems without making you feel like you screwed up something.
 
 ## GQRX 
 GQRX provides a graphical user interface for GNU Radio.  This is the part that requires the Qt5 install.
 
-
+```
+$ cd Software/
+$ git clone https://github.com/csete/gqrx/
+```
 
 ## See Also
 * [Qt](Qt) - We need Qt5's version of `qmake`.
+* [tmux](tmux) - For `libevent`.
 
 ## External Links
 * http://gqrx.dk/
@@ -99,3 +177,6 @@ GQRX provides a graphical user interface for GNU Radio.  This is the part that r
 * https://github.com/gnuradio/gnuradio
 * http://gnuradio.org/redmine/projects/gnuradio/wiki/InstallingGRFromSource
 * http://gnuradio.org/redmine/projects/gnuradio/wiki/BuildGuide
+* https://thrift.apache.org/
+* https://github.com/apache/thrift
+* https://thrift.apache.org/docs/install/debian

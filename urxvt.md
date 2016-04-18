@@ -68,11 +68,15 @@ Remember that if you change this, you will need to leave X.  If you are using [i
 
 ### Copy and Paste
 
-> :warning: This may be obsolete?  It might have been possible that selection, copy and paste features were added in this most recent version.
+Not sure if there's anything special that I needed to add to the `~/.Xresoures` file, but it appears newer versionos of URXVT now support Copy and Paste.
 
-We will need to install `xclip` to 
+Use the mouse to select multiple lines or part of a single line and then press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> to copy.
 
-xsel
+To paste, use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>.  It may take a secondif you have a lot of stuff open.
+
+Unfortunately there is no Select All it seems.  Although having a Select All and a Select None would be great.
+
+This works across multiple urxvt terminals, at least it did when I was using [i3](i3) in [Vim](Vim), of which don't forget to bein in INSERT MODE in Vim when you do this.
 
 ### What can't urxvt use?
 

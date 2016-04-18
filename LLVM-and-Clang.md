@@ -16,7 +16,26 @@ Another thing the internet is loaded with is Cross-Compiling instructions.  Asid
 The repo currently has LLVM 3.7 even though 3.8 is the most current.  As much as I would like to get 3.8, I'm content with getting the 3.7 stuff.
 
 ```
-$ apt-get install clang-3.7 clang-3.7-doc clang-3.7-examples libclang-3.7-dev libclang-common-3.7-dev libclang1-3.7 liblldb-3.7 liblldb-3.7-dev libllvm-3.7-ocaml-dev libllvm3.7 lldb-3.7 llvm-3.7 llvm-3.7-dev llvm-3.7-examples llvm-3.7-runtime llvm-3.7-tools binfmt-support python-clang-3.7 python-lldb-3.7 libobjc-4.9-dev libobjc4 libjsoncpp0
+$ apt-get install clang clang-3.7 clang-3.7-doc clang-3.7-examples libclang-dev libclang-3.7-dev libclang-common-dev libclang-common-3.7-dev libclang1 libclang1-3.7 liblldb-3.7 liblldb-3.7-dev libllvm-ocaml-dev libllvm-3.7-ocaml-dev libllvm3.7 lldb-3.7 llvm llvm-3.7 llvm-dev llvm-3.7-dev llvm-3.7-examples llvm-runtime llvm-3.7-runtime llvm-3.7-tools binfmt-support python-clang-3.7 python-lldb-3.7 libobjc-4.9-dev libobjc4 libjsoncpp0 dragonegg llvm-gcc libc++-dev libc++1 libc++abi1 libc++abi-dev
+```
+
+
+You will need to install [CMake](CMake), [Python](Python), [libncurses5-dev](tmux) aswell as these packages
+
+```
+$ sudo apt-get install binfmt-support libobjc-4.9-dev lobobjc4 libjsoncpp0 libffi-dev swig libedit-dev
+```
+
+This will install some LLVM 3.5 compenents and GCC 4.8 components, never mind that 3.8.0 is the most recent as of April 4, 2016.  If I had more time or a better understanding of cross-compilation, I would invest more time in installing 3.8.0 from source.
+
+
+
+
+```
+$ cd ~/Software
+$ mkdir llvm
+$ cd llvm
+$ 
 ```
 
 ## Usage

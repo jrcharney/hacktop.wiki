@@ -8,6 +8,8 @@
 
 ## Installing Vim
 
+We will need to add a `./configure` step to this with interpretors for [Perl](Perl), [Python](Python) (2 and 3), and [Ruby](Ruby).  If you haven't installed them according to my instructions, consider doing so before installing Vim.  You may consider using [Nano](Nano) for editing.  We need the interpretors for [Powerline](Powerline) or other plugins if you feel like installing them.
+
 ```
 $ cd ~/Software
 $ git clone https://github.com/vim/vim.git
@@ -18,13 +20,14 @@ $ git fetch                                 # fetch anything new
 $ git merge                                 # merge it
 # Now for the building instructions.
 $ cd src
-$ make distclean                 # Only do this if you've built Vim before. Ideally, run this when upgrading.
-$ make && sudo make install
+$ make distclean                 # Only do this if you've built Vim before. Ideally, run this when upgrading or recompiling.
+$ ./configure --enable-perlinterp --enable-pythoninterp --enable-python3interp --enable-rubyinterp
+$ make -j4 && sudo make install
 ```
 
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
 
-When `vim` is done installing, it will kikely be located at `/usr/local/bin/vim`.
+When `vim` is done installing, it will likely be located at `/usr/local/bin/vim`.
 
 ## ~/.vimrc
 **You need a `~/.vimrc` file to set up vim correctly!**  For your convenience, [this file](https://github.com/jrcharney/hacktop/blob/master/vim/.vimrc) has been added to this repo for you to copy to your home directory.  Ideally, if you have administrative privileges, copy it to `/root` as well.  Once you've downloaded it, you can edit it to your heart's content.

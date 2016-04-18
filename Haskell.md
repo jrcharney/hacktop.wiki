@@ -27,6 +27,25 @@ sudo make install  # no make, we can skip to the make install
 
 Here's what I know is installed: `ghc`, `ghci`, and `haddock`.  Haskell is ready to roll!
 
+What it didn't install was **Cabal**, Haskell's system for building and packaging Haskell libraries and programs.  What we really should have installed with the **Haskell Platform** which is a combination of the GHC compiler and core libraries, plus additional tools and libraries covering a range of common programming tasks.
+
+However, you just can't get the Haskell Platform and install it.  Oh no.  They had to make it complicated.  Like the need to install [LLVM](LLVM) (which if you have the time and understanding of cross-compilation, you should that from source).  The Haskell Platform came with `cabel-install-tool`, but it did not come with Cabel.
+
+```
+$ cd ~/Software/haskell
+$ curl -SL https://www.haskell.org/cabal/release/cabal-1.22.8.0/Cabal-1.22.8.0.tar.gz | tar xvz
+$ cd Cabal-1.22.8.0
+```
+
+The `README` file does contain instructions for just one user and for `root`.  It if it done `root` style, it applies to any user.  We'll do this `root` style like always so that it is put into `/usr/local`.
+
+```
+$ ghc -threaded --make Setup
+$ ./Setup configure           # Aaaand there is a Segmentation fault. x_x
+$ ./Setup build
+$ sudo ./Setup install
+```
+
 ## Hello World
 
 > TODO: I really want to add this.
@@ -44,4 +63,6 @@ Here's what I know is installed: `ghc`, `ghci`, and `haddock`.  Haskell is ready
 * https://www.haskell.org/
 * https://www.haskell.org/ghc/
 * https://www.haskell.org/cabal/
+* https://www.haskell.org/platform/
 * https://github.com/commercialhaskell/stack/
+* https://halcyon.sh/

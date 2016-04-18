@@ -8,14 +8,14 @@ Erlang's bread and butter is **OTP**, a set of erlang libraries and design princ
 
 ## Why is this of any concern?
 
-When I was installing Apache Thrift for [GNU Radio](GRQX), one of the add on options was for Erlang.  We'll want to install OTP and **Rebar3**, Erlang's build too.
+When I was installing [Apache Thrift](Apache Thrift) for [GNU Radio](GRQX), one of the add on options was for Erlang.  We'll want to install OTP and **Rebar3**, Erlang's build too.
 
 ## Prerequirments
 
 What you'll defintely need
 
 * GNU `make`
-* A C compler like `gcc` or `clang`. (The latter of which really is nothing to write home about.)
+* A C compler like [GCC](GCC) or [Clang](LLVM and Clang)
 * Perl 5 (which you should have on your system if you ae using Linux or UNIX.)
 * GNU `m4`
 * `ncurses`, `termcap`, or `termlib`.  To make this easy, follow the instructions for [Tmux](Tmux) installation.
@@ -145,6 +145,7 @@ ok
 * [Ghostscript](Ghostscript)
 * [Clojure](Clojure)
 * [Lisp](Lisp)
+* [LLVM and Clang](LLVM and Clang)
 
 ## Links
 * http://www.erlang.org/

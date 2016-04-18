@@ -16,7 +16,7 @@ If you have, don't download them. DO however download the next set of packages. 
 
 ```
 sudo apt-get update && sudo apt-get upgrade -y
-sudo apt-get install libncursesw5-dev libgdbm-dev libsqlite3-dev tk-dev libssl-dev 
+sudo apt-get install libncursesw5-dev libgdbm-dev libsqlite3-dev tk-dev libssl-dev libreadline-dev 
 ```
 
 This will also install
@@ -27,8 +27,12 @@ libfontconfig1-dev libice-dev libpthread-stubs0-dev libsm-dev libssl-doc libtinf
 
 I think there may be a spelling error somewhere, but whatever is in this list, let `apt-get` download those too!
 
+> :warning: **IMPORTANT!** If you want to use the up and down arrow keys in the python prompt to scroll back to a previous line, you **must** have `libreadline-dev` installed, or else arrow keys will not process when python is compiled.
+
 ### Download and Make
 We'll do this for Python 2 and 3.
+
+> :note: **NOTE:** If you plan on installing [GNU Radio](GQRX), don't install these local Pythons until AFTER.  If you didn't follow this instruction, it's OK. This blockquote warning is more of an advisory rather than a recommendation.  Still, the GNU Radio guys haven't gotten with the program yet by using Python 3.
 
 ```
 $ cd ~/Software
@@ -41,6 +45,7 @@ $ cd Python-3.5.1
 $ ./configure && make -j4 && sudo make install
 ```
 
+We may need to add a file to `/etc/profile.d/` especially if you don't install Python in `/usr/local`.  I'll discuss that in the GQRX article where it is more relevant.
 
 ### Test Everything
 
@@ -152,6 +157,9 @@ To see what was installed or upgraded for pip chekc out `/usr/local/lib/python3.
 
 ## GPIO
 While other languages can work with [GPIO](GPIO), especially [Ruby](Ruby) and [Node](Name), Raspberry Pi likes Python.
+
+## See also
+* [GQRX](GQRX)
 
 ## External Links
 * https://www.raspberrypi.org/documentation/usage/python/more.md
