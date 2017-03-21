@@ -271,40 +271,40 @@ I'll admit most of my audience is still using Windows.  And for that reason, thi
 On the other hand, if you are in that situation where Windows is your only option, consider using this method.
 
 For burning our Raspbian .iso to our MicroSD card, we need three things:
-1. An Class 10/U1 Micro USB card, preferibly at least 32 GB or larger. (I usually use a 64 GB)
+1. An Class 10/U1 Micro USB card, preferibly at least 32 GB or larger. I usually use a 64 GB.
 2. A Micro SD USB card reader. I have some kind of [5-in-1 card reader made by Gear Head](http://www.amazon.com/Gear-Head-Series-5-In-One-CR6800/dp/B003FMUPLE) that was $6 at Micro Center.  You can also use the Micro SD card reader on your computer but I recommend using some sort of method were you can stick the Micro SD card into an SD card adapter because for some reason it seems to work better.  Also, this doesn't seem to work if you plug it into the micro SD card slot.  It needs to be a USB adapter.
-3. A copy of the Raspbian .img either downloaded from a .zip file a zip file thorough a .torrent file.  I prefer [Deluge] as my BitTorrent Client.
+3. A copy of the Raspbian .img either downloaded from a .zip file a zip file thorough a .torrent file.  I prefer [Deluge](http://deluge-torrent.org/) as my BitTorrent Client.
 4. A mounting utility. In this tutorial, I'll be using [Rufus](https://rufus.akeo.ie/).
 
 With our items at hand, let's proceed to the assembly.
 
 1.    Do not put the Micro SD USB adapter in the slot yet.  **Open Rufus first!**  Rufus will look like this.
 
-    ![Rufus1](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus1.png)
+![Rufus1](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus1.png)
 
 2.    Now plug in the Micro SD USB adapter with the Micro SD card in it. Rufus will look like this. Also don't forget to close the window `F:\` appears in when it shows up.
 
-    ![Rufus2](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus2.png)
+![Rufus2](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus2.png)
 
 3.    We need to change some options. Change it so that it looks like this. But don't click the checkbox for "Create a bootable image" just yet or we won't be able to set the other settings.
 
-    ![Rufus3](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus3.png)
+![Rufus3](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus3.png)
 
 4.    When that is done, you may now click on "Create bootable image". Remember to set it to "DD image".
 
-    ![Rufus4](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus4.png)
+![Rufus4](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus4.png)
 
 5.    Don't forget to click on the Disk Icon next to the dropdown menu you set to "DD image" to tell Rufus what image to burn after formatting.  Our image is located in `D:\Torrents\2016-02-09-raspbian-jessie\2016-02-09-raspbian-jessie.img`. When everything looks like this we will be ready! (Notice the bottom!)
 
-    ![Rufus5](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus5.png)
+![Rufus5](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus5.png)
 
 6.    Click "Start". You will be prompted as to whether or not you want to destroy the image. Click OK to confirm.
 
-    ![Rufus6](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus6.png)
+![Rufus6](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus6.png)
 
 7.    In about five or six minutes, `F:\` will pop up.  When that happens, right clicking on `F:\` icon, and select "Eject".
 
-    ![Rufus7](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus7.png)
+![Rufus7](https://raw.githubusercontent.com/jrcharney/hacktop/master/img/rufus7.png)
 
 8.    Proceed to the next set of instructions: [**Setup your Raspberry Pi &raquo;**](Setup your Raspberry Pi)
 
