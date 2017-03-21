@@ -1,8 +1,8 @@
 # SD Card formatting and image mounting
 
-**[Click here](Install the Software#tldr) for the TLDR version of these instructions.**
+**[Click here](#tldr) for the TLDR version of these instructions.**
 
-**[Click here](Install the Software#doing-this-in-windows) for the Windows version of these instructions**
+**[Click here](#doing-this-in-windows) for the Windows version of these instructions**
 
 ***
 
