@@ -14,6 +14,7 @@
    * ~~[Python](Python)~~ (It's taken care of)
    * :up: [CMake](CMake)
    * :up: [Node](Node)
+   * :new: [Expect](Expect) (Tcl/Tk is not dead!)
    * :up: [tmux and ncurses](Tmux)
    * :up: [htop](Htop)
    * :up: [wavemon](Wavemon)
