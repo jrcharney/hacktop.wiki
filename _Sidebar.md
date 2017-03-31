@@ -11,7 +11,7 @@
 4. [Download the Missing Parts](Download the Missing Parts)
    * [Clone this repo](Git)
    * :new: [Install these first](Install these first)
-   * ~~ [Python](Python) ~~ (It's taken care of)
+   * ~~[Python](Python)~~ (It's taken care of)
    * :up: [CMake](CMake)
    * :up: [Node](Node)
    * :up: [tmux and ncurses](Tmux)
