@@ -2,19 +2,12 @@
 
 ## Prerequirements
 
-CMake will require the following software
-
-> :x: **OOPS!** I think I may have forgotten to add something here, assuming the position that it is in in this list, you may want to install [Python](Python) before it.
+CMake likely requires Python.  Raspbian has Python 2 and 3 included.
 
 ## Installation
 
-> :information_source: **NOTE:** Add `-j4` to the `make` step if you are using a Raspberry Pi 2 or 3.
-
-```
-cd ~/Software
-git clone https://cmake.org/cmake.git
-cd cmake
-./configure && make -j4 && sudo make install
+```console
+$ sudo apt-get install cmake
 ```
 
 ## Building with CMake instead of Make
