@@ -33,6 +33,8 @@ $ ./configure --enable-luainterp --enable-perlinterp --enable-pythoninterp --ena
 $ make -j4 && sudo make install
 ```
 
+💔 Sadly some of the the features I wanted didn't enable I'll fix this soon.
+
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
 
 ⚠️ Do not use the `--with-tclsh` argument for the `./configure` file. It will run in a continuous loop.
