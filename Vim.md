@@ -2,15 +2,22 @@
 
 **Vim**, or "vi improved", is my go-to text editor.  While many people prefer the simplicy of [Nano](Nano) or the extensiblity of [Emacs](Emacs), Vim has been, my preferred text editor since even before I started using [Linux](Linux).
 
+Vim 8 came out in 2016, however if you try to install `vim-nox` which includes the interpretors that the `vim` package does not enable that you'll want if you use plugins, your still going to need to install from source because Raspbian still has Vim 7.4.
+
 ## Before Installing Vim
 1. Install [Python](Python). A lot of new plugins depend on a bit of Python, and you will also need to do so to use Mercurial to get Vim.
 2. ~~Install [Mercurial](Mercurial).~~ **[Vim has a GitHub now!](https://github.com/vim/vim)** You don't need Mercurial...for now. But if you want to go ahead, but use the [Vim Mercurial instructions](http://www.vim.org/mercurial.php) later.  This wiki will use the Vim Git instructions.
+3. Install gawk.
+4. I also recommend installing Perl (which you don't need to do because it comes with Vim), [Ruby](Ruby) (2.1 or greater, which Raspbian has), [Tcl/Tk](Expect), and [Lua](Lua).  Many of Vim's plugins use these languages.
+5. Install the Ruby headers (`ruby-dev`).
+
+lua-dev?  (libtolua-dev?)
 
 ## Installing Vim
 
-We will need to add a `./configure` step to this with interpretors for [Perl](Perl), [Python](Python) (2 and 3), and [Ruby](Ruby).  If you haven't installed them according to my instructions, consider doing so before installing Vim.  You may consider using [Nano](Nano) for editing.  We need the interpretors for [Powerline](Powerline) or other plugins if you feel like installing them.
+We will need to add a `./configure` step to this with interpretors for [Perl](Perl), [Python](Python) (2 **and** 3), and [Ruby](Ruby) (it will likely come with 2.1, which is OK), and [Lua](https://www.lua.org/).  If you haven't installed them according to my instructions, consider doing so before installing Vim.  You may consider using [Nano](Nano) for editing.  We need the interpretors for [Powerline](Powerline) or other plugins if you feel like installing them.
 
-```
+```console
 $ cd ~/Software
 $ git clone https://github.com/vim/vim.git
 $ cd vim
@@ -21,11 +28,14 @@ $ git merge                                 # merge it
 # Now for the building instructions.
 $ cd src
 $ make distclean                 # Only do this if you've built Vim before. Ideally, run this when upgrading or recompiling.
-$ ./configure --enable-perlinterp --enable-pythoninterp --enable-python3interp --enable-rubyinterp
+$ ./configure --help             # See any options available
+$ ./configure --enable-luainterp --enable-perlinterp --enable-pythoninterp --enable-python3interp --enable-rubyinterp --enable-tclinterp 
 $ make -j4 && sudo make install
 ```
 
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
+
+⚠️ Do not use the `--with-tclsh` argument for the `./configure` file. It will run in a continuous loop.
 
 When `vim` is done installing, it will likely be located at `/usr/local/bin/vim`.
 
