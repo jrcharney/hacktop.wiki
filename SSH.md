@@ -38,10 +38,10 @@ For Linux and Mac users, you can use OpenSSH.
 
 > ⚠️ WARNING! If you haven't set up your Rapsberry Pi to accept exFAT yet run this command first before plugging it in: `sudo apt-get install exfat-fuse exfat-utils`. The best part is you won't need to reboot the Pi.
 
-4. This step is for the Administrator.  Copy the contents of `id_rsa.pub` to a file called `authorized_keys` which should be in the user's `.ssh` directory on the server, that is `/home/pi/.ssh` on the Raspberry Pi. In other words, copy the file contents from `/media/sdcard/id_rsa.pub` to `/home/pi/.ssh/authorized_keys`.  The cool “hacker” way would have been to do this oneliner:
+4. This step is for the Administrator.  Copy the contents of `id_rsa.pub` to a file called `authorized_keys` which should be in the user's `.ssh` directory on the server, that is `/home/pi/.ssh` on the Raspberry Pi. In other words, copy the file contents from `/media/pi/0123-4567/id_rsa.pub` to `/home/pi/.ssh/authorized_keys`.  The cool “hacker” way would have been to do this oneliner:
 
 ```
-cat /media/sdcard/id_rsa.pub >> /home/pi/.ssh/authorized_keys
+cat /media/pi/0123-4567/id_rsa.pub >> /home/pi/.ssh/authorized_keys
 ```
 
 Where the contents of the `id_rsa.pub` file are appended to the end of `authorized_keys` without opening a text editor like [Vim](vim).
