@@ -44,6 +44,8 @@ For Linux and Mac users, you can use OpenSSH.
 cat /media/pi/0123-4567/id_rsa.pub >> /home/pi/.ssh/authorized_keys
 ```
 
+> 📓 NOTE: If it gives you any lip about `/home/pi/.ssh/authorized_keys` not exiting, just run this command `mkdir /home/pi/.ssh`.  It wants a folder first.
+
 Where the contents of the `id_rsa.pub` file are appended to the end of `authorized_keys` without opening a text editor like [Vim](vim).
 
 5. Once the administrator has copied that file to your home on the server, try accessing the shell from your computer, which is called the client.  To access the server the first time, type 
