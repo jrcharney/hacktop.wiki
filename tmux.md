@@ -4,6 +4,8 @@
 
 ## Prerequirements
 
+> 🚧 This page need some work. New instructions have given some better insight as to how to install stuff.
+
 You will likely want to install [CMake](CMake) boefore doing this.  Also install the following
 
 > :wrench: **TODO:** This list may need a review, especially after I decided to try downloading ncurses 6.0 from source.
@@ -12,10 +14,10 @@ You will likely want to install [CMake](CMake) boefore doing this.  Also install
 autoconf automake gawk m4 libtool libltdl-dev libssl-dev libtinfo5 libtinfo-dev
 ```
 
-Because we are installing ncurses from source, it might not be necessary to install these package from the repo. YMMV.
+It's not necessary to install ncurses or libevent from source, so we can do this.
 
 ```
-libncurses5 libncurses5-dev ncurses-base ncurses-bin ncurses-term
+libncurses5 libncurses5-dev ncurses-base ncurses-bin ncurses-term libevent-dev
 ```
 
 Also, you don't need `gettext` unless you have some internationalization needs.
@@ -31,24 +33,11 @@ While Debian does have a binary version of it, it's too old.  So let's download 
 
 ```
 $ cd ~/Software
-$ curl -SL http://invisible-mirror.net/archives/ncurses/ncurses-6.0.tar.gz | tar xzv
-$ git clone https://github.com/libevent/libevent
-$ git clone https://github.com/tmux/tmux
-$ cd libevent/
-$ ./autogen.sh && ./configure && make -j4 && sudo make install && sudo ldconfig
-$ cd ncurses-6.0
+$ curl -SL https://github.com/tmux/tmux/releases/download/2.3/tmux-2.3.tar.gz | tar xzv
+$ cd tmux-2.3
 $ ./configure && make -j4 && sudo make install
-$ cd ../tmux/
-$ ./autogen.sh && ./configure && make -j4 && sudo make install
 ```
 Once that is done, you can run `tmux`.
-
-## Why can't I git ncurses?
-
-The guys running the ncurses project have stated that although they are free software, they aren't open source.
-
-While you can go to the GNU Savannah and use  `git clone git://git.savannah.gnu.org/libtool.git`, the ncurses folks have turned off that option.
-
 
 ## See Also
 * [Vim](Vim)
