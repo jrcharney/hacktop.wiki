@@ -8,11 +8,19 @@ Vim 8 came out in 2016, however if you try to install `vim-nox` which includes t
 1. Install [Python](Python). A lot of new plugins depend on a bit of Python, and you will also need to do so to use Mercurial to get Vim.
 2. ~~Install [Mercurial](Mercurial).~~ **[Vim has a GitHub now!](https://github.com/vim/vim)** You don't need Mercurial...for now. But if you want to go ahead, but use the [Vim Mercurial instructions](http://www.vim.org/mercurial.php) later.  This wiki will use the Vim Git instructions.
 3. Install gawk.
-4. I also recommend installing Perl (which you don't need to do because it comes with Vim), [Ruby](Ruby) (2.1 or greater, which Raspbian has), [Tcl/Tk](Expect), and [Lua](Lua).  Many of Vim's plugins use these languages.
-5. Install the Ruby headers (`ruby-dev`).
+4. Instal [Lua](Lua). (`sudo apt-get install lua5.1 lua5.2`)  We have to install `lua5.1` because for some reason, the Vim configure script will not recognize `lua5.2`. So if you are thinking of installing Lua 5.3 from source, you might want to rethink that plan.
+5. I also recommend installing Perl (which you don't need to do because it comes with Vim), [Ruby](Ruby) (2.1 or greater, which Raspbian has), [Tcl/Tk](Expect), and [Lua](Lua).  Many of Vim's plugins use these languages.
+7. Install the Ruby headers (`ruby-dev`).
+8. Install the Perl headers (`libperl-dev`).
+9. Install the Python headers (`libpython-dev libpython3-dev`)
+10. Install the Expect and Tcl/Tk headers (`tcl-dev tk-dev tcl-expect-dev`)
+11. Install the Lua headers (`liblua5.1-dev liblua5.2-dev`)
 
-lua-dev?  (libtolua-dev?)
+Basically here's a summary of every thing that probably should be installed in a single `apt-get` command.
 
+```console
+sudo apt-get install gawk lua5.1 lua5.2 liblua5.1-0 liblua5.2-0 liblua5.1-dev liblua5.2-dev ruby-dev libperl-dev libpython-dev libpython3-dev tcl-dev tk-dev tcl-expect-dev auto-tools-dev libltdl-dev libreadline-dev libreadline6-dev libtool libtool-bin
+```
 ## Installing Vim
 
 We will need to add a `./configure` step to this with interpretors for [Perl](Perl), [Python](Python) (2 **and** 3), and [Ruby](Ruby) (it will likely come with 2.1, which is OK), and [Lua](https://www.lua.org/).  If you haven't installed them according to my instructions, consider doing so before installing Vim.  You may consider using [Nano](Nano) for editing.  We need the interpretors for [Powerline](Powerline) or other plugins if you feel like installing them.
@@ -32,8 +40,6 @@ $ ./configure --help             # See any options available
 $ ./configure --enable-luainterp --enable-perlinterp --enable-pythoninterp --enable-python3interp --enable-rubyinterp --enable-tclinterp 
 $ make -j4 && sudo make install
 ```
-
-💔 Sadly some of the the features I wanted didn't enable I'll fix this soon.
 
 If you don't have any local changes, you can use `git pull` instead of `git fetch` and `git merge`.  But there are a few changes that look really cool that make using `git fetch` and `git merge` the better choice. (Unless of course someone can tell me otherwise.)
 
