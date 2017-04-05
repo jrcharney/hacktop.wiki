@@ -107,3 +107,9 @@ This should be the only line in that command. **DO NOT PRESS ENTER!** It will ad
 7. Use the Up and Down buttons to move the task with similar Putty task if you have them.
 8. Click on Save settings.
 9. When you click on the green plus sign to open an menu to create a new console, go to the Putty item and select RaspberryPi.  If all goes well, you'll be able to use you Raspberry Pi in that program.
+
+## Links
+* https://www.raspberrypi.org/documentation/remote-access/ssh/
+* https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md
+* https://www.raspberrypi.org/documentation/remote-access/ssh/scp.md - Secure Copy
+* https://www.raspberrypi.org/documentation/remote-access/vnc/README.md - VNC
