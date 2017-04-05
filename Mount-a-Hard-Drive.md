@@ -105,4 +105,5 @@ Browse around with `ls -l --color=always $PATH | less -eFMXR`.  You could also u
 * http://titanfusion.net/how-to-mount-and-unmount-a-hard-drive-in-linux/
 * http://www.tldp.org/HOWTO/Hard-Disk/Upgrade/mount.html
 * http://www.linux-sxs.org/storage/fedora2ubuntu.html
+* https://www.howtogeek.com/235655/how-to-mount-and-use-an-exfat-drive-on-linux/
 
