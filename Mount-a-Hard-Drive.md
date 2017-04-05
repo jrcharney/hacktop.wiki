@@ -101,6 +101,15 @@ $ sudo uname /dev/mapper/ubuntu-root /mnt/disk
 
 Browse around with `ls -l --color=always $PATH | less -eFMXR`.  You could also use [ranger](Ranger) inside of `xterm`.
 
+## exFAT
+Probably not related to this page, but probably is, let's say you have a thumbdrive you borrowed from windows and want to plug it in a new windows system.  You get a message saying it can't read exFAT file format.  Linux has got your back.  Unplug that thumbdrive if it is still plugged in and run this command to install exFAT support.
+
+```console
+sudo apt-get install exfat-fuse exfat-utils
+```
+
+Once done, you can plug your thumbdrive back in with out restarting and use the File Manger or the the console to access the exFAT file system.
+
 ## Links
 * http://titanfusion.net/how-to-mount-and-unmount-a-hard-drive-in-linux/
 * http://www.tldp.org/HOWTO/Hard-Disk/Upgrade/mount.html
