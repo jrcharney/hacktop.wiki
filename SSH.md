@@ -54,6 +54,8 @@ Where the contents of the `id_rsa.pub` file are appended to the end of `authoriz
 ssh -vvv -i ~/.ssh/id_rsa pi@mycomputer
 ```
 
+More than likely you will need to use the IP address of your Pi rather than its hostname. 
+
 6. Since this is your first time you may be asked a yes or no question. Type in yes. Do not type just "y" but the full word "yes".
 
 From that point on, you can just access the server using this command:
