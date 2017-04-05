@@ -25,10 +25,12 @@ Windows users will need to download [PuTTY](http://www.chiark.greenend.org.uk/~s
 
 # Passwordless SSH
 
-Let's say your Pi and your computer have a good relationship (OK, there's prbably a better reason for this).  So much so, your host device (the Pi) will give you permission any time you want to come over.
+Let's say your Pi and your computer have a good relationship (OK, there's probably a better reason for this).  So much so, your host device (the Pi) will give you permission any time you want to come over.
 
 ## Linux and Mac
 For Linux and Mac users, you can use OpenSSH.
+
+> ⚠️ **WARNING: Windows users, start here!** Now would be a good time to install [Chocolatey](https://chocolatey.org/) for Windows, then use `choco install Cmder` to install [Cmder](http://cmder.net/) and `choco install putty` to install [Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/)
 
 1. You'll want to have OpenSSH installed. OpenSSH is an open source program for using the Secure Shell (SSH) protocol. If you have Linux or MacOSX, you should have this installed already.  However, if you are running Windows, you'll want to get it from installing the Git Bash shell that comes with Git for Windows.  I'll have instructions for doing this with PuTTY later.
 2. In Bash, run the command `ssh-keygen` to generate two files: `id_rsa` and `id_rsa.pub`.  These files are your private key (`id_rsa`) and public key (`id_rsa.pub`) files.  The will be saved in a hidden directory `~/.ssh`. The directory is hidden because on UNIX systems, files and directories that start with a period (`.`) are hidden. To see the hidden directory, type `ls -la ~`.  Note, that `~` is the alternate name of your home directory `/home/$USERNAME` where `$USERNAME` is your username.  On your system, your username may be different from the username that is on the server.  However, on a Raspberry Pi you are `pi`.
