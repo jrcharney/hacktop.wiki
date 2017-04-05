@@ -15,12 +15,15 @@ Vim 8 came out in 2016, however if you try to install `vim-nox` which includes t
 9. Install the Python headers (`libpython-dev libpython3-dev`)
 10. Install the Expect and Tcl/Tk headers (`tcl-dev tk-dev tcl-expect-dev`)
 11. Install the Lua headers (`liblua5.1-dev liblua5.2-dev`)
+12. Also consider installing all this [ncurses](tmux) stuff if it hasn't been installed. You'll definitely need it when we install tmux later FROM SOURCE! (`libncurses5 libncurses5-dev ncurses-base ncurses-bin ncurses-term`)
+13. And this stuff too. `autoconf automake m4 libssl-dev libtinfo5 libtinfo-dev`
 
 Basically here's a summary of every thing that probably should be installed in a single `apt-get` command.
 
 ```console
-sudo apt-get install gawk lua5.1 lua5.2 liblua5.1-0 liblua5.2-0 liblua5.1-dev liblua5.2-dev ruby-dev libperl-dev libpython-dev libpython3-dev tcl-dev tk-dev tcl-expect-dev auto-tools-dev libltdl-dev libreadline-dev libreadline6-dev libtool libtool-bin
+sudo apt-get install gawk lua5.1 lua5.2 liblua5.1-0 liblua5.2-0 liblua5.1-dev liblua5.2-dev ruby-dev libperl-dev libpython-dev libpython3-dev tcl-dev tk-dev tcl-expect-dev auto-tools-dev libltdl-dev libreadline-dev libreadline6-dev libtool libtool-bin libncurses5 libncurses5-dev ncurses-base ncurses-bin ncurses-term autoconf automake m4 libssl-dev libtinfo5 libtinfo-dev
 ```
+
 ## Installing Vim
 
 We will need to add a `./configure` step to this with interpretors for [Perl](Perl), [Python](Python) (2 **and** 3), and [Ruby](Ruby) (it will likely come with 2.1, which is OK), and [Lua](https://www.lua.org/).  If you haven't installed them according to my instructions, consider doing so before installing Vim.  You may consider using [Nano](Nano) for editing.  We need the interpretors for [Powerline](Powerline) or other plugins if you feel like installing them.
