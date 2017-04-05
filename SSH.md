@@ -59,5 +59,42 @@ ssh kevin@displaysthatpay.com
 
 If you are a Windows user, you may like using PuTTY over the Git Bash program to access SSH.  While there is nothing wrong with using Git Bash, one of the advantages of PuTTY is that it can remember your SSH settings and you can enable features like 256 colors.  Of course, the boss will likely want you to use programs with graphical user interface (GUI) instead of a textual user interface (TUI).  I know, it’s kind of a bummer, especially if you’re a fan of doing everything in Vim.  But don’t let that get you down.  Follow these steps to establish PuTTY.
 
-1.	Get PuTTY. They have a .msi file to install it. Use that.
+💔 Sorry, there should be images here. I'll find some way to post images later to illustrate what is going on.
 
+1. Get PuTTY. They have a .msi file to install it. Use that.
+2. Once it is installed, click on the search bar (or Window Key + R) and type in `PuTTYGen` to open the PuTTY key generator.
+3. We need to convert `id_rsa` to a file called `id_rsa.ppk`.  Click the Load button and look for the `id_rsa` file in the `.ssh` folder.  This should be in `C:\Users\kevin\.ssh` and it should be visible.  Note that in my screenshots, I’ve already done this but follow along anyway.  Don’t forget to look at **ALL FILES** not just the `.ppk` files! Select it and click open.
+4. You will then get an notice. Press OK.
+5. Click on Save Private Key.
+6. You'll get a prompt asking why you didn't enter a key passphrase. Basically, it wants to know why you didn't add a password.  We don't need to. Click Yes when you see the warning box.
+7. Save the file as `id_rsa.ppk` and click Save.  You an can save it as something else somewhere else if you want, but just for the sake of clarity and organization, put it in the `.ssh` folder.
+8. Close PuTTYgen.
+9. Open PuTTY.
+10. In this step, you will need to do a few things:
+  a. In the Host Name field, enter your username (`pi`) and the site you plan to connect to (the pi's hostname), like you would for OpenSSH.
+  b. Let’s save these settings by typing in "RaspberryPi" into the Saved Sessions field, then click save.
+11. In the Left column, Go to Connections -> SSH -> Auth. We want to load our Private Key in the "Private key for authentication field". Click Browse.
+12. Find the `id_rsa.ppk` file again.
+13. (There was supposed to be an illustration here describing what happens)
+14. Just for our sake, click on Session, select the "RaspberryPi" saved session to load those settings and click Save again.
+15. We should be ready, click Open.  If you get a prompt click on Yes. Other than that, you should have the same outcome as the OpenSSH way.  To close the SSH, type `exit`. 
+
+### PuTTy inside Cmder
+If you are using Cmder, you can add your PuTTY connection to your Pi to your list of predefined tasks.
+
+1. Open Cmder.
+2. Window Key + Alt + T to open ConEmu's Settings in the Startup > Task tab.
+3. Click on the `+` to add a new Predefined Task
+4. Name your task something like "Putty::RaspberryPi"
+5. Make sure the "Taskbar jump lists" is the only checkbox checked.
+6. You do not need to apply any task parameters, but you do need to write a command.  In the command field, write
+
+```
+putty.exe -new_console:t:"RaspberryPi" -load "RaspberryPi"
+```
+
+This should be the only line in that command. **DO NOT PRESS ENTER!** It will add another line at the end and ConEmu will assume you want to open a second terminal. We don't want that!
+
+7. Use the Up and Down buttons to move the task with similar Putty task if you have them.
+8. Click on Save settings.
+9. When you click on the green plus sign to open an menu to create a new console, go to the Putty item and select RaspberryPi.  If all goes well, you'll be able to use you Raspberry Pi in that program.
